@@ -6,7 +6,7 @@ export const azar=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=
 export const mezcla=(...n)=>{let h=2166136261;for(const v of n)h=Math.imul(h^(v|0),16777619)^(h>>>13);return h|0};
 export const lim=(v,a,b)=>v<a?a:v>b?b:v,suave=(a,b,v)=>{v=lim((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 export async function carga(avisa=()=>{}){
-  const [j,b,at]=await Promise.all([fetch('datos/mapa.json?v=6').then(r=>r.json()),fetch('datos/suelo.bin?v=6').then(r=>r.arrayBuffer()),fetch('datos/atajos.json?v=5').then(r=>r.json()).catch(()=>({cam:[],sal:[]}))]);avisa(.5);
+  const [j,b,at]=await Promise.all([fetch('datos/mapa.json?v=7').then(r=>r.json()),fetch('datos/suelo.bin?v=7').then(r=>r.arrayBuffer()),fetch('datos/atajos.json?v=6').then(r=>r.json()).catch(()=>({cam:[],sal:[]}))]);avisa(.5);
   const n=j.gx*j.gz;Object.assign(M,j,{H:new Int16Array(b,0,n),Z:new Uint8Array(b,2*n,n),BZ:Float32Array.from(new Int8Array(b,3*n,n),v=>v/100)});
   // Caminos: puntos cada 5 m como mucho, con longitud acumulada
   M.cam=j.cam.map(([c,w,nom,ref,fl,a,b,m,f],id)=>{const p=[f[0]/10,f[1]/10];let x=f[0],z=f[1],X=p[0],Z=p[1];for(let i=2;i<f.length;i+=2){x+=f[i];z+=f[i+1];const nx=x/10,nz=z/10,k=Math.max(1,Math.ceil(Math.hypot(nx-X,nz-Z)/5.5));for(let q=1;q<=k;q++)p.push(X+(nx-X)*q/k,Z+(nz-Z)*q/k);X=nx;Z=nz}
