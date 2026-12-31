@@ -25,7 +25,7 @@ export class Voz{
       let r=0;for(const m of this.cj){const t=y*m.g+m.a*m.y+m.b*m.z;m.z=m.y;m.y=t;r+=t}
       this.no+=(w-this.no)*(.05+.10*R/6000);this.ad+=(this.no-this.ad)*.02;const ai=(this.no-this.ad)*va*v.adm*(.12+.9*c)*(.35+R/4500);
       this.tf+=(2200+this.bo*5200)/sr;if(this.tf>1)this.tf-=1;const tu=v.tur?Math.sin(this.tf*6.28318)*.012*v.tur*this.bo*this.bo+(this.no-this.ad)*.05*v.tur*this.bo:0;
-      let s=y*1.25+r*.9+b*.6+ai*1.6+tu;this.dc+=(s-this.dc)*.0016;s-=this.dc;s*=(.74+.42*c)*Math.sqrt(2200/(R+700))*(v.vol||1);o[n]=s/(1+Math.abs(s)*.5)}}}
+      let s=y*1.25+r*.9+b*.6+ai*1.6+tu;this.dc+=(s-this.dc)*.0016;s-=this.dc;s*=(.74+.42*c)*Math.sqrt(2200/(R+700))*(v.vol||1);o[n]=s/(1+Math.abs(s)*.5)}if(!(Math.abs(o[o.length-1])<9)){/* un cálculo estropeado dejaría mudo todo el juego: se empieza de nuevo */o.fill(0);for(const k of['a1','a2','l1','l2','l3','dc','dx','ka','lp','hp','no','ad','tf','ph','ca','bo'])this[k]=0;this.rpm=900;this.d1.fill(0);this.d2.fill(0);for(const m of[...this.bl,...this.cj])m.y=m.z=0}}}
 if(typeof registerProcessor!='undefined')registerProcessor('motor',class extends AudioWorkletProcessor{
   static get parameterDescriptors(){return['rpm','carga','turbo'].map((name,i)=>({name,defaultValue:i?0:850,automationRate:'k-rate'}))}
   constructor(o){super();this.m=new Voz(o.processorOptions,sampleRate);this.vivo=true;this.port.onmessage=()=>this.vivo=false}
