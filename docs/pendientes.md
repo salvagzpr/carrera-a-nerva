@@ -3,9 +3,11 @@
 - Probar la tele con una real, y la foto y las repeticiones en el móvil.
 - Tercera versión: que Salvador y los demás digan cómo van la fluidez, el volante y el sonido de los motores en sus móviles.
 - Resto de Nerva: solo la calle Pizarro va casa por casa; el centro y las calles de entrada usan el surtido.
-- Cuarta versión: probar en los móviles la voz del copiloto, la vibración y la fluidez en las salidas de Sevilla, que llevan más edificios.
+- Cuarta versión: probar en los móviles la voz, la vibración y la fluidez en las salidas de Sevilla, que llevan más edificios.
 - Música: que Salvador o el autor digan si prefieren otros minutos (`docs/musica.md`).
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.
 - Icono en la aplicación Logos del móvil de Salvador: falta la línea `{"repo": "carrera-a-nerva"}` en `aplicaciones-android/logos/aplicaciones.json`. Al añadirla se publica al momento otra versión de Logos; esperar a que haya probado el juego y lo pida. Ya está en `notas-aplicaciones/catalogo.json` y en `ops/docs/inventario.md`.
 - `js/calles.js` ya no se usa (lo sustituye `js/frentes.js`): se puede borrar.
+- Un móvil no tenía ni motor ni música: confirmar con «Probar sonido» si queda arreglado y qué móvil es.
+- Oír en varios móviles reales si la música va a la vez.

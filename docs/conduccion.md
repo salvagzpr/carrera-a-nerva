@@ -17,6 +17,8 @@
 ## Mandos táctiles
 
 - **Volante fijo:** manda la distancia del dedo al centro del aro, con 24 px de margen al apoyar. El libre, que aparece bajo el dedo, sigue en Ajustes.
+- **Fácil (de serie desde el 31/12/2026):** soltar el pulgar del gas para derrapar o lanzar cansaba. El coche acelera solo y toda la mitad derecha es del pulgar: mantener arma el derrape, que entra al girar; un toque de menos de 230 ms usa el objeto; bajar 34 px frena y da marcha atrás. Sin objeto no se espera al toque y el derrape se arma al momento. En la cuenta atrás, pulsar cuenta como pisar el gas. Se puso una vez a todos (`aj.v=2`), también a quien tenía ajustes guardados.
+- **Golpe hacia arriba en la palanca:** 42 px en menos de 170 ms lanza el objeto sin soltar el gas.
 - **Palanca:** el punto medio sigue al dedo, así que basta deslizar unos 30 px para pasar de acelerar a frenar. Los pedales separados siguen en Ajustes.
 - **Derrape en la palanca**, sin botón, pedido por Salvador el 31/12/2026 para ver más pantalla: acelerando, 32 px a la izquierda lo activa y volver 40 lo suelta. Mientras dura, el gas queda a fondo. El botón solo sale con los pedales en botones.
 - Con el dedo no se añade suavizado: antes había dos seguidos y se notaba retardo.

@@ -8,9 +8,11 @@
 - **Repetición:** diez posiciones por segundo de cada coche en `Cinta`; los momentos los apunta `anota()`.
 - **Foto del podio:** delante del ayuntamiento de Nerva, para compartir.
 - **Rebufo:** a menos de 19 m detrás de otro coche y en su línea, empuja un poco y se carga en 1,2 s; al salirse para adelantar, da un tirón de un segundo y 30 puntos. `rebufo()` en `js/juego.js`. No vale con el tráfico.
-- **Copiloto (`js/copiloto.js`):** canta giros, curvas y sucesos con la voz en español del propio móvil. Si el móvil no tiene voz en español, calla. Se quita en Ajustes.
+- **Voz con guasa (`js/copiloto.js`):** al principio cantaba giros y curvas; se quitó el 31/12/2026 porque cansaba, y para orientarse queda el cartel de arriba. Ahora solo comenta porrazos, trompos, saltos, derrapes largos, multas y averías. Las frases son propias, de humor andaluz, con la voz del móvil: no se usan grabaciones ni se imita la voz de nadie. Se barajan para no repetir y hay un tiempo mínimo entre ellas.
 - **Vibración:** golpes, campo, derrape cargado, saltos, dados, salida y meta. Se quita en Ajustes. En iPhone el navegador no la ofrece.
 - **Fiesta de llegada:** al llegar, el coche se para y salen en el cajón los que ya han llegado, en su orden; se actualiza si llega alguien más. A los seis segundos, la clasificación. `festeja()` y `cuadroFiesta()`. Quien ha llegado y está parado no estorba a los demás.
 - **Salida perfecta:** pisar el acelerador en los 1,25 s antes del «¡Arsa!» da un tirón y 50 puntos. Antes, ninguna penalización.
 - **Por los pelos:** pasar a menos de 1,15 m de un vehículo del tráfico, a más de 61 km/h y sin tocarlo, da un empujoncito y 25 puntos, una vez por vehículo. Medido con el piloto automático: seis en cinco minutos.
 - **Con objetos o solo correr** (`op.obj`): el segundo quita cajas, gatos, policías, persecución y gasolina. El tráfico se elige aparte. Lo decide quien organiza la sala.
+- **Sin tráfico:** botón en el menú y casilla en la sala. Lo que se elige se recuerda.
+- **Carteles:** en carrera, fondo al 30-35 % y letra entera con sombra.
