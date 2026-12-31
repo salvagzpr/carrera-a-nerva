@@ -1,5 +1,12 @@
 # Novedades
 
+## 31/12/2026 · Séptima versión
+
+- Cuestas de verdad en las cinco salidas y en Nerva, con el modelo del terreno del IGN: en Nerva, casi 20 metros de desnivel alrededor de la meta; en La Puebla, la bajada al río.
+- Tejados y azoteas con antenas, chimeneas, depósitos, placas y máquinas de aire.
+- Nerva: todas las calles de hormigón tostado, postes de madera con su cable y barandillas en las calles en cuesta.
+- Julio César: naranjos grandes que casi se tocan y aparcamiento con raya azul. Canal: arboleda alta a los dos lados. Bordillo amarillo en Gañanes y señales en las esquinas.
+
 ## 31/12/2026 · Sexta versión
 
 - Derrape con el volante: con el gas pisado, gira hasta sacar el pulgar del aro. Hasta el borde, gira sin derrapar. Con flechas, dos toques; inclinando, inclinar de más.

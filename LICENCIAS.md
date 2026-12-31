@@ -6,6 +6,8 @@
 
 La planta y las alturas de los edificios de las salidas y de Nerva proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. No tienen valor oficial.
 
+El relieve de las salidas y de Nerva deriva del Modelo Digital del Terreno de 5 m del [Instituto Geográfico Nacional](https://www.ign.es) (CC BY 4.0, scne.es), transformado para el juego.
+
 El relieve procede de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), de Mapzen y Tilezen, con los [créditos de sus fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 ## Coches
