@@ -13,3 +13,7 @@
 - El aviso de versión nueva (`controllerchange`) puede llegar antes de que el arranque lo espere: se apunta con una variable desde el primer momento.
 - Tras regenerar el mapa: `node fuente/atajos.mjs`, `node pruebas/geometria.mjs`, `python3 pruebas/carrera.py` y subir los `?v=` de `datos/`.
 - Al subir por la web de GitHub, comprobar que han entrado los archivos antes de confirmar: el selector cambia y un envío vacío no avisa.
+- `node --check` no detecta nombres repetidos en un `.js` con `import`: hay que copiarlo como `.mjs`.
+- Una prueba que compara con NaN dice «bien» sin comprobar nada: mirar antes que la física da números.
+- No editar la carpeta mientras corren las pruebas: probar sobre una copia.
+- El sombreado de las fachadas lee la franja por su número: usa `F0`, no un número escrito a mano.

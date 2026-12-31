@@ -1,7 +1,9 @@
 # Pendientes
 
 - Probar la tele con una real, y la foto y las repeticiones en el móvil.
-- Caddy: confirmar con el permiso de circulación si es de 75 o 105 CV. En el juego lleva 105.
+- Tercera versión: que Salvador y los demás digan cómo van la fluidez, el volante y el sonido de los motores en sus móviles.
+- Resto de Nerva: solo la calle Pizarro está hecha a mano; seguir por las calles de entrada y el centro.
+- Música: que Salvador o el autor digan si prefieren otros minutos (`docs/musica.md`).
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.
 - Icono en la aplicación Logos del móvil de Salvador: falta la línea `{"repo": "carrera-a-nerva"}` en `aplicaciones-android/logos/aplicaciones.json`. Al añadirla se publica al momento otra versión de Logos; esperar a que haya probado el juego y lo pida. Ya está en `notas-aplicaciones/catalogo.json` y en `ops/docs/inventario.md`.

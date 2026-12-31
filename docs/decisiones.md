@@ -4,13 +4,15 @@ Del 31/12/2026.
 
 - **Carrera de 7 a 8 minutos**, pedido por Salvador el 31/12/2026; antes eran 12 a 15. Se redujo la escala del mapa de 0,27 a 0,095, y se mantuvo el tamaño de Nerva.
 - **Repositorio público**, aprobado por Salvador.
-- **Enanos de jardín:** se pidieron «enanos» a los que pitar. Se han hecho como figuras de jardín, para no convertir en blanco a personas.
+- **Gatos en vez de enanos de jardín**, pedido por Salvador en la tercera versión. En las anteriores, los «enanos» pedidos se hicieron como figuras de jardín, para no convertir en blanco a personas.
 - **«Vaca» del coche:** se ha entendido como baca. La vaca animal es un objeto.
 - **«Milano»:** se ha entendido como el ave.
-- **Compensar distancias activado:** hay 4 km de juego entre la salida más cercana y la más lejana.
+- **Compensar distancias activado:** hay 1,5 km de juego entre la salida más cercana y la más lejana.
 - **Sin cuentas ni servidor:** intermediarios públicos y conexión directa. Descartada la página de Claude: obliga a tener cuenta y no admite conexión directa.
 - **Diseño:** rótulos de calle de azulejo con una letra por pieza y botones con forma de señal de carretera.
 - **Aceptado el 31/12/2026:** paisaje por zonas, lugares, tráfico, clima, persecución, daños visibles, repetición, etapas, atajos y las dos vistas de tele.
 - **No aceptado:** cabezudos de feria, vista interior y radio.
 - **Caras de futbolistas en los enanos:** descartado; son personas reales y sería una burla.
+- **Música con el reproductor de SoundCloud**, no con el archivo: la pista no es descargable y tiene los derechos reservados. Si su autor da el archivo y el permiso, puede guardarse en el juego y sonaría también sin red.
+- **Muerte por choque fuerte o precipicio**, pedida por Salvador: 3,6 s fuera y se reaparece en el sitio.
 - **Detalle alto por defecto**, pedido por Salvador; quien vaya lento pone «Baja».
