@@ -18,5 +18,6 @@ Del 31/12/2026.
 - **Detalle alto por defecto**, pedido por Salvador; quien vaya lento pone «Baja».
 - **Lo que toca en las cajas, en una esquina:** en el centro tapaba la carretera. Pedido por Salvador tras jugar; la jugabilidad de la tercera versión les ha gustado mucho y hay que seguir por ahí.
 - **Edificios del Catastro** en las salidas y Nerva: el mapa abierto apenas los traía. Datos públicos, con su cita en `LICENCIAS.md`.
-- **Grito de salida**, `SALE` en `js/juego.js`: lo eligió Salvador; no cambiarlo.
+- **Gritos de salida**, `SALE` en `js/juego.js`: los eligió Salvador, los tres; no cambiarlos.
+- **Saltos y placas de turbo**, pedidos por Salvador el 31/12/2026, «tipo Mario Kart». Los objetos de las cajas los va a elegir él: esperar su lista.
 - 31/12/2026: el derrape pasa a la mano del volante. Descartados: botón propio (tapaba y pedía un tercer dedo), pulgar del gas a la izquierda (se soltaba el gas) y acelerar solo (no gustó).

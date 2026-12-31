@@ -11,7 +11,7 @@
 - La caché guardada servía la versión vieja en la primera visita tras publicar, y en una sala podían mezclarse versiones. Ahora el arranque pregunta por `sw.js` y recarga antes del menú. Por eso hay que subir siempre `C` en `sw.js` y el `?v=` de `juego.js`.
 - Con la pantalla del ordenador apagada, Chrome dibuja un fotograma por segundo: las medidas de fluidez no valen; medir cada dibujo con `readPixels`.
 - El aviso de versión nueva (`controllerchange`) puede llegar antes de que el arranque lo espere: se apunta con una variable desde el primer momento.
-- Tras regenerar el mapa: `node fuente/atajos.mjs`, `node pruebas/geometria.mjs`, `python3 pruebas/carrera.py` y subir los `?v=` de `datos/`.
+- Tras regenerar el mapa: `node fuente/atajos.mjs`, `node pruebas/saltos.mjs --quita`, `node pruebas/geometria.mjs`, `python3 pruebas/carrera.py` y subir los `?v=` de `datos/`.
 - Al subir por la web de GitHub, comprobar que han entrado los archivos antes de confirmar: el selector cambia y un envío vacío no avisa.
 - `node --check` no detecta nombres repetidos en un `.js` con `import`: hay que copiarlo como `.mjs`.
 - Una prueba que compara con NaN dice «bien» sin comprobar nada: mirar antes que la física da números.
