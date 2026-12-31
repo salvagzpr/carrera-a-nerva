@@ -24,6 +24,9 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cuatro calles
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
 - `docs/funcionamiento.md`: reglas, objetos y archivos.
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
+- `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
+- `docs/jugabilidad.md`: tráfico, policía, daños, atajos, etapas y repetición.
+- `docs/tele.md`: pantalla partida y retransmisión.
 - `docs/coches.md`: física y ficha de cada coche, con lo confirmado y lo aproximado.
 - `docs/red.md`: partida en línea.
 - `docs/rendimiento.md`: cómo se evitan los parones.
