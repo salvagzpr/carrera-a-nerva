@@ -112,6 +112,7 @@ float rh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract(
     else if(vTi<2.5)c=mix(foto2(p*.27,2.,.3)*vec3(.40,.30,.19),foto2(p*.24,0.,.3)*vec3(.34,.29,.14),smoothstep(.5,.75,n));
     else if(vTi<3.5)c=foto2(p*.5,5.,.2)*vec3(.55,.40,.22);
     else if(vTi<4.5)c=foto2(p*.5,9.,.2)*mix(vec3(.10,.26,.17),vec3(.30,.13,.085),step(.5,fract(floor(p.x/60.)*.37)));
+    else if(vTi>5.5){/* plaza solada: losa clara con cintas blancas y rozas de albero en los alcorques */vec2 q=fract(p/.4),j=fract(p/vec2(6.,5.));float ju=step(.96,max(q.x,q.y));c=foto2(p*.42,7.,.2)*vec3(.52,.47,.40)*(1.-.35*ju);c=mix(c,foto2(p*.42,7.,.2)*vec3(.78,.76,.70),step(.9,max(j.x,j.y)));}
     else c=vec3(.10,.40,.52)*(.9+.2*rn(p*2.));
     diffuseColor.rgb=c*(1.-mojado*.3);`)};return m}
 let mHoja;

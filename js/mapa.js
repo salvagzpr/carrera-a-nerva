@@ -1,12 +1,12 @@
 // El mapa: carreteras reales de OpenStreetMap a escala reducida, relieve y consultas rápidas (altura, carretera más próxima, distancia a la meta).
-import {levanta} from './calles.js';
+import {reparte} from './frentes.js';
 export const M={};
 const CEL=48;                         // lado de la casilla para buscar carreteras
 export const azar=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const mezcla=(...n)=>{let h=2166136261;for(const v of n)h=Math.imul(h^(v|0),16777619)^(h>>>13);return h|0};
 export const lim=(v,a,b)=>v<a?a:v>b?b:v,suave=(a,b,v)=>{v=lim((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 export async function carga(avisa=()=>{}){
-  const [j,b,at]=await Promise.all([fetch('datos/mapa.json?v=4').then(r=>r.json()),fetch('datos/suelo.bin?v=4').then(r=>r.arrayBuffer()),fetch('datos/atajos.json?v=3').then(r=>r.json()).catch(()=>({cam:[],sal:[]}))]);avisa(.5);
+  const [j,b,at]=await Promise.all([fetch('datos/mapa.json?v=5').then(r=>r.json()),fetch('datos/suelo.bin?v=5').then(r=>r.arrayBuffer()),fetch('datos/atajos.json?v=4').then(r=>r.json()).catch(()=>({cam:[],sal:[]}))]);avisa(.5);
   const n=j.gx*j.gz;Object.assign(M,j,{H:new Int16Array(b,0,n),Z:new Uint8Array(b,2*n,n),BZ:Float32Array.from(new Int8Array(b,3*n,n),v=>v/100)});
   // Caminos: puntos cada 5 m como mucho, con longitud acumulada
   M.cam=j.cam.map(([c,w,nom,ref,fl,a,b,m,f],id)=>{const p=[f[0]/10,f[1]/10];let x=f[0],z=f[1],X=p[0],Z=p[1];for(let i=2;i<f.length;i+=2){x+=f[i];z+=f[i+1];const nx=x/10,nz=z/10,k=Math.max(1,Math.ceil(Math.hypot(nx-X,nz-Z)/5.5));for(let q=1;q<=k;q++)p.push(X+(nx-X)*q/k,Z+(nz-Z)*q/k);X=nx;Z=nz}
@@ -29,7 +29,7 @@ export async function carga(avisa=()=>{}){
   M.verde=(j.verde||[]).map(([t,...l])=>({t,l:l.map(pol)}));M.val=(j.val||[]).map(([t,d])=>({t,p:pol(d)}));for(const v of M.val)for(let i=0;i<v.p.length-2;i+=2){const dx=v.p[i+2]-v.p[i],dz=v.p[i+3]-v.p[i+1],L=Math.hypot(dx,dz);if(L>.2)tapa({x:v.p[i]+dx/2,z:v.p[i+1]+dz/2,a:Math.atan2(dz,dx),w:L,d:v.t==2?.5:.2,f:1,s:9})}
   M.rver=new Map();for(const v of M.verde){let a=1e9,b=1e9,c=-1e9,e=-1e9;const p=v.l[0];for(let i=0;i<p.length;i+=2){a=Math.min(a,p[i]);c=Math.max(c,p[i]);b=Math.min(b,p[i+1]);e=Math.max(e,p[i+1])}v.p=p;v.bb=[a,b,c,e];v.x=(a+c)/2;v.z=(b+e)/2;for(let i=Math.floor(a/32);i<=Math.floor(c/32);i++)for(let q=Math.floor(b/32);q<=Math.floor(e/32);q++){const k=i*4096+q;(M.rver.get(k)||M.rver.set(k,[]).get(k)).push(v)}}
   // calles hechas a mano
-  M.nCalles=levanta(M,{via,borde,dentro,azar,registra:ponEdif,quita:vale=>{const f=M.casas.filter(vale);if(!f.length)return;M.casas=M.casas.filter(o=>!f.includes(o));for(const l of M.rcas.values())for(let i=l.length-1;i>=0;i--)if(f.includes(l[i]))l.splice(i,1)}});
+  M.nCalles=reparte(M,{via,borde,dentro,azar,tapa,registra:ponEdif,quita:vale=>{const f=M.casas.filter(vale);if(!f.length)return;M.casas=M.casas.filter(o=>!f.includes(o));for(const l of M.rcas.values())for(let i=l.length-1;i>=0;i--)if(f.includes(l[i]))l.splice(i,1)}});
   avisa(1);return M}
 /** Registra un edificio de planta real: paredes que chocan, caja y rejilla. */
 function ponEdif(o){const p=o.p,n=p.length/2;let x=0,z=0,a=1e9,b=1e9,c=-1e9,e=-1e9;for(let i=0;i<n;i++){x+=p[i*2]/n;z+=p[i*2+1]/n;a=Math.min(a,p[i*2]);c=Math.max(c,p[i*2]);b=Math.min(b,p[i*2+1]);e=Math.max(e,p[i*2+1])}Object.assign(o,{x,z,bb:[a,b,c,e]});for(let i=0;i<n;i++){const k=(i+1)%n,X=p[i*2],Z=p[i*2+1],dx=p[k*2]-X,dz=p[k*2+1]-Z,L=Math.hypot(dx,dz);if(L>.3)tapa({x:X+dx/2,z:Z+dz/2,a:Math.atan2(dz,dx),w:L,d:.3,f:o.f,s:9})}for(let u=Math.floor(a/32);u<=Math.floor(c/32);u++)for(let v=Math.floor(b/32);v<=Math.floor(e/32);v++){const k=u*4096+v;(M.rpol.get(k)||M.rpol.set(k,[]).get(k)).push(o)}M.edif.push(o)}
