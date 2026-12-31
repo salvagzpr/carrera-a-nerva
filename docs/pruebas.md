@@ -18,3 +18,5 @@ Resultado del 31/12/2026, cuarta versión: superadas geometría, física, objeto
 Sin tarjeta gráfica, con cuatro ventanas, cada imagen tarda cerca de un segundo: las esperas de las pruebas son largas por eso. No lanzar otra cosa a la vez.
 
 Sin probar en esta versión: móviles reales, tele real, iPhone, inclinación, mando de consola y el sonido de oído.
+
+Resultado del 31/12/2026, quinta versión: superadas geometría, objetos, cinco carreras, mandos fáciles, golpe de palanca y música simulada entre dos móviles. Sala: encuentro, salida, posiciones, objetos y reconexión, bien. Con cuatro ventanas, la entrada tardía falló una vez con el ordenador saturado (un segundo por imagen); repetida con dos, entrada tardía, relevo de quien organiza y llegada, bien. En Chrome real con batería, 36 imágenes por segundo en Julio César, con motor y SoundCloud sonando. Sin probar en móviles reales.
