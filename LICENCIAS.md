@@ -17,10 +17,19 @@ Versiones aligeradas de los modelos de [Garaje](https://github.com/salvagzpr/gar
 
 La licencia es la que declaran sus autores; no se ha comprobado que toda la obra sea suya. Las marcas son de sus titulares; este proyecto no tiene relación con ellos.
 
+## Texturas
+
+- Suelos, asfalto y fachadas (`texturas/suelos.webp`, `relieve.webp`): fotografías de [Poly Haven](https://polyhaven.com/license) y [ambientCG](https://docs.ambientcg.com/license/), CC0, recortadas e igualadas de color.
+- Ramas, hojas y cortezas (`texturas/hojas.webp`): de [EZ-Tree](https://github.com/dgreenheck/ez-tree), de Daniel Greenheck, MIT.
+
+## Música
+
+- «Intertidal», de pmorales, se escucha desde [SoundCloud](https://soundcloud.com/user-823469233-535750242/intertidal) con su reproductor oficial. Todos los derechos son de su autor; el audio no está en este repositorio.
+
 ## Programas y letras
 
 - [three.js](https://threejs.org) y [meshoptimizer](https://github.com/zeux/meshoptimizer), MIT. Texto en `vendor/LICENSE-three.txt`.
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), de Kazuhiko Arase, MIT.
 - Overpass y Alegreya SC, SIL Open Font License 1.1, tomadas de [Fontsource](https://fontsource.org).
 
-Todo lo demás (figuras, texturas, sonidos y código) es propio.
+Todo lo demás (figuras, sonidos y código) es propio.

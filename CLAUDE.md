@@ -2,7 +2,7 @@
 
 Normas comunes de los proyectos personales: leer antes el `CLAUDE.md` de `salvagzpr/ops` (privado). Si hay conflicto, prevalecen las de este archivo.
 
-Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cuatro calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales.
+Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cinco calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales.
 
 - Publicado en: https://salvagzpr.github.io/carrera-a-nerva/
 - Datos: no guarda datos en ningún servidor. Preferencias, en el navegador de cada uno.
@@ -11,6 +11,8 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cuatro calles
 ## Normas propias
 
 - Sin nombres de amigos, ni de quién es cada coche o cada calle de salida.
+- Sin números de portal en el juego, el código ni los documentos.
+- La música es de su autor: se reproduce con el reproductor oficial de SoundCloud. No descargar ni copiar el audio al repositorio.
 - Todo gratis y sin servidor propio. Lo que llega por la red se comprueba antes de usarlo.
 - La fluidez va antes que la imagen: nada pesado en un solo fotograma. Véase `docs/rendimiento.md`.
 - La rotonda de la Venta del Alto se conserva, con su control de policía: es un requisito.
@@ -24,9 +26,14 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cuatro calles
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
 - `docs/funcionamiento.md`: reglas, objetos y archivos.
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
+- `docs/calles.md`: calle Pizarro y salidas, hechas a mano.
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
+- `docs/texturas.md`: fotos de suelo y fachadas, hojas y coches ligeros; cómo regenerarlas.
+- `docs/siniestros.md`: golpes, muerte, reaparición y precipicios.
+- `docs/musica.md`: qué suena, cuándo y cómo cambiar el minuto.
 - `docs/jugabilidad.md`: tráfico, policía, daños, atajos, etapas y repetición.
 - `docs/tele.md`: pantalla partida y retransmisión.
+- `docs/conduccion.md`: arcade y realista, volante, palanca, derrape y suelo.
 - `docs/coches.md`: física y ficha de cada coche, con lo confirmado y lo aproximado.
 - `docs/red.md`: partida en línea.
 - `docs/rendimiento.md`: cómo se evitan los parones.

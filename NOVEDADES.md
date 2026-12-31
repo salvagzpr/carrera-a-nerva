@@ -1,5 +1,26 @@
 # Novedades
 
+## 31/12/2026 · Tercera versión
+
+- Suelos, fachadas y cortezas con texturas de fotografía, y árboles nuevos con ramas y hojas de foto.
+- Las cinco salidas y Nerva se levantan con los edificios, parques, árboles y comercios reales del mapa.
+- La meta pasa a la calle Pizarro de Nerva, con sus casas bajas, tapias, naranjos y calzada clara. Las cinco calles de salida se parecen a las de verdad.
+- Paisaje homogéneo de la Venta del Alto al desvío de El Castillo de las Guardas; después, sierra con barrancos hasta Nerva.
+- Un choque muy fuerte o una caída por un barranco te deja fuera unos segundos y reapareces donde fue.
+- Conducción arcade: gira al momento, no hace trompos y derrapa con facilidad. La realista queda en Ajustes.
+- Volante fijo en su sitio y palanca para el pulgar derecho: arriba acelera, abajo frena, a la izquierda derrapa.
+- Ya no se atraviesan paredes, árboles ni tractores, y el coche no se hunde ni flota en el campo.
+- Un motor distinto por coche: diésel con traqueteo, gasolina de tres y de cuatro cilindros.
+- Cada coche lleva su nombre propio, que es también el del piloto. Ya no se escribe apodo.
+- Dados que se rompen, aviso grande de lo que ha tocado y un objeto en reserva.
+- Botón para mirar atrás y flecha para volver al camino.
+- Gasolina a 5 céntimos el litro, con el importe al repostar, y gasta casi la mitad.
+- Polvo y terrones en el campo, y humo y chispas al derrapar.
+- La calidad de imagen se mide en cada móvil al empezar, para que vaya fluido.
+- Gatos en lugar de enanos de jardín.
+- Música de la sesión Intertidal en la portada y al declarar ganador.
+- Nueva salida, San Juan de la Salle, la habitual de la Caddy.
+
 ## 31/12/2026 · Segunda versión
 
 - Paisaje nuevo: arrozales, girasoles, olivares, dehesa, pinares y mina de colores, con árboles de hojas, hierba, vallas, quitamiedos y tendidos.
