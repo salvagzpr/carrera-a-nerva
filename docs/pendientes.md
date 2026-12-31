@@ -1,5 +1,8 @@
 # Pendientes
 
+- La Puebla: que Salvador y los de allí digan qué calles no se parecen y si los circuitos gustan. Lo que falta está al final de `docs/puebla.md`.
+- Objetos de las cajas: Salvador va a dar la lista de los que quiere. No cambiarlos antes.
+- Gritos de salida con voz, si el amigo que puso la suya los graba.
 - Probar la tele con una real, y la foto y las repeticiones en el móvil.
 - Tercera versión: que Salvador y los demás digan cómo van la fluidez, el volante y el sonido de los motores en sus móviles.
 - Resto de Nerva: solo la calle Pizarro va casa por casa; el centro y las calles de entrada usan el surtido.

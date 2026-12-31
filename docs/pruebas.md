@@ -4,6 +4,9 @@ Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Pyth
 
 - `node pruebas/geometria.mjs`: las cinco rutas llegan, sin casas ni edificios en medio, atajos sin precipicios, y con gasolinera cada 2,8 km como mucho.
 - `node pruebas/saltos.mjs`: cada salto a tres velocidades; nadie acaba fuera de la carretera ni contra algo.
+- `node pruebas/puebla.mjs`: los cuatro circuitos cierran, sin edificios en medio, con su ancho mínimo y sin calles ladeadas.
+- `python3 pruebas/vueltas.py`: una carrera de dos vueltas por circuito con piloto automático y tres rivales.
+- `python3 pruebas/sala-puebla.py`: dos ventanas con mapas distintos acaban en la misma sala, el mismo mapa y la misma carrera.
 - `node pruebas/fisica.mjs`: volante, aceleración, frenada, derrape, muros y árboles a 10, 20 y 60 imágenes por segundo, y tráfico.
 - `python3 pruebas/objetos.py`: dados, cada objeto, reserva, mirar atrás y flecha.
 - `python3 pruebas/carrera.py`: cinco carreras completas con piloto automático, una por coche.
