@@ -4,16 +4,16 @@ import {NodeIO,Document} from '@gltf-transform/core';import {ALL_EXTENSIONS,EXTM
 import {MeshoptDecoder,MeshoptEncoder,MeshoptSimplifier} from 'meshoptimizer';import * as T from 'three';import {mergeVertices,mergeGeometries} from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 await Promise.all([MeshoptDecoder.ready,MeshoptEncoder.ready,MeshoptSimplifier.ready]);
 const dir=process.argv[2],solo=process.argv[3];const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder,'meshopt.encoder':MeshoptEncoder});
-const COL={plastico:0x303438,oscuro:0x1a1d20,negro:0x14171a,goma:0x212427,surco:0x070809,grismate:0x878d92,interior:0x3a4045,asientos:0x4b5359,techo:0x8d9191,salpicadero:0x2a2f33,madera:0x33383c,asiento:0x2f3337,cromo:0xd4d9dc,espejo:0xcfd8dd,reflector:0xdfe5e8,fondopiloto:0xb9a7a7,acero:0x8e9498,aluminio:0x9ea4a7,fundicion:0x4b4e50,llanta:0x3a3e42,llantaplata:0xc4cacd,disco:0x8f9497,blanco:0xe3e6e6,matricula:0xffffff,ambar:0xe87a12,led:0xffffff,ledrojo:0xff3b30,azul:0x1d426b};
+const COL={plastico:0x303438,oscuro:0x1a1d20,negro:0x14171a,goma:0x212427,surco:0x070809,grismate:0x878d92,interior:0x3a4045,asientos:0x4b5359,techo:0x8d9191,salpicadero:0x2a2f33,madera:0x33383c,asiento:0x2f3337,cromo:0xd4d9dc,espejo:0xcfd8dd,reflector:0xdfe5e8,fondopiloto:0xb9a7a7,acero:0x8e9498,aluminio:0x9ea4a7,fundicion:0x4b4e50,llanta:0x3a3e42,llantaplata:0xc4cacd,disco:0x8f9497,blanco:0xe3e6e6,matricula:0xffffff,ambar:0xe87a12,led:0xffffff,ledrojo:0xff3b30,azul:0x1d426b,plastico2:0x62686c,gris:0x878d92};
 // grupo de cada material
-const gr=m=>m=='pintura'?'pintura':/vidrio(coche|humo)?$/.test(m)&&m!='rojovidrio'?'vidrio':m=='faro'||m=='reflector'?'faro':m=='rojovidrio'||m=='ledrojo'?'piloto':m=='matricula'?'matricula':/llanta/.test(m)?'llanta':/cromo|espejo/.test(m)?'cromo':'mate';
+const gr=m=>/^pintura/.test(m)?'pintura':/vidrio(coche|humo)?$/.test(m)&&m!='rojovidrio'?'vidrio':m=='faro'||m=='reflector'?'faro':m=='rojovidrio'||m=='ledrojo'?'piloto':m=='matricula'?'matricula':/llanta/.test(m)?'llanta':/cromo|espejo/.test(m)?'cromo':'mate';
 const PRES={pintura:9000,vidrio:900,faro:900,piloto:700,matricula:20,llanta:900,cromo:900,mate:5200,rmate:1100,rllanta:1500};
-const CFG={'406':{},p208:{},expert:{pl:0x62686c},berlingo:{pl:0x474c50},caddy:{pl:0x2c2f32}};
+const CFG={'406':{},p208:{},expert:{pl:0x62686c},berlingo:{pl:0x34383c},caddy:{pl:0x2c2f32}};
 for(const n in CFG){if(solo&&solo!=n)continue;let d;try{d=await io.read((n=='caddy'?'fuente':dir+'/modelos')+'/'+n+'.glb')}catch(e){console.log(n,'no está',e.message);continue}
   const G={};const box=new T.Box3();const nods=new Set();
   for(const nd of d.getRoot().listNodes()){const me=nd.getMesh();if(!me)continue;let nm=nd.getName();nods.add(nm);const M=new T.Matrix4().fromArray(nd.getWorldMatrix());
-    if(/bajos|vano|suspension|escape|motor|correa|bateria|aceite/i.test(nm)&&nm!='bajos')continue;
-    for(const p of me.listPrimitives()){const mt=p.getMaterial()?.getName()||'negro',rue=/neumatic|freno|rueda/.test(nm);if(/disco|pinza|pastilla|acero|muelle/.test(mt)&&rue)continue;
+    if(nm=='carga'||nm=='baca')continue;/* la carga no se ve al correr y la baca es del tuneo */if(/bajos|vano|suspension|escape|motor|correa|bateria|aceite/i.test(nm)&&nm!='bajos')continue;
+    for(const p of me.listPrimitives()){const mt=p.getMaterial()?.getName()||'negro',letra=mt.startsWith('txt_'),rue=/neumatic|freno|rueda/.test(nm);if(letra)continue;if(/disco|pinza|pastilla|acero|muelle/.test(mt)&&rue)continue;
       const P=p.getAttribute('POSITION'),N=p.getAttribute('NORMAL'),K=p.getAttribute('COLOR_0'),U=p.getAttribute('TEXCOORD_0'),c=P.getCount(),pa=new Float32Array(c*3),na=new Float32Array(c*3),ca=new Float32Array(c*3),e=[],g=gr(mt),col=new T.Color(mt=='plastico'&&CFG[n].pl||COL[mt]||0x303438);
       const ua=g=='matricula'?new Float32Array(c*2):null;
       for(let i=0;i<c;i++){P.getElement(i,e);pa.set(e.slice(0,3),i*3);if(N){N.getElement(i,e);na.set(e.slice(0,3),i*3)}let a=1;if(K){K.getElement(i,e);a=e[0]}if(g=='mate')ca.set([col.r*a,col.g*a,col.b*a],i*3);else ca.set([a,a,a],i*3);if(ua&&U){U.getElement(i,e);ua.set(e.slice(0,2),i*2)}}
