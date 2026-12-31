@@ -1,6 +1,12 @@
 // Todo el sonido se calcula en el momento: motores (js/motor.js), neumáticos, lluvia, claxon y efectos. Sin archivos.
 import {VOZ} from './motor.js';
 let hilo=null,ax=null,sal,mot,rue,llu,vie,cla=null,timbre,ruidoB;export let mudo=false;
+/* Voces grabadas: se cargan una vez y suenan tal cual, por el mismo volumen que el resto */
+const voces=new Map();let vozA=null;
+export async function cargaVoces(l){if(!ax||cargaVoces.ya)return;cargaVoces.ya=1;for(const n of l)try{const b=await(await fetch('voces/'+n+'.m4a')).arrayBuffer();voces.set(n,await new Promise((r,f)=>{const p=ax.decodeAudioData(b,r,f);p?.catch?.(f)}))}catch{}}
+export const callaVoz=()=>{try{vozA?.stop()}catch{}vozA=null};
+/** Devuelve lo que dura, o 0 si no puede sonar. */
+export function di(n){const b=voces.get(n);if(!b||!ax||ax.state!='running')return 0;callaVoz();const s=ax.createBufferSource(),g=ax.createGain();s.buffer=b;g.gain.value=2.1;s.connect(g).connect(sal);s.start();s.onended=()=>{if(vozA==s)vozA=null};vozA=s;return b.duration}
 export const ponMudo=v=>{mudo=v;if(sal)sal.gain.setTargetAtTime(v?0:.8,ax.currentTime,.05)};
 /* iPhone: sin esto, el interruptor de silencio apaga el juego aunque el volumen esté alto */
 const sesion=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}};
