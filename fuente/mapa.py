@@ -11,20 +11,22 @@ from shapely.affinity import rotate,translate
 from shapely.strtree import STRtree
 from scipy.ndimage import map_coordinates,gaussian_filter
 D,OUT=sys.argv[1:3];M=json.load(open(D+'/osm.json'));Z=json.load(open(D+'/zonas.json'));random.seed(7)
-S=.095;VS=.235
+S=.096;VS=.235
 KX,KY,X0,Y0=88200,111000,-6.66*88200,37.24*111000
 geo=lambda la,lo:(lo*KX-X0,la*KY-Y0)
 NER=M['plaza'];VEN=geo(37.6362,-6.1477)
-CEN=[(NER,.642,1000)]+[(M['st'][k],.47,360) for k in('pez','gan','jul','can')]+[(VEN,.50,260)]
+KS=[k for k in('pez','gan','jul','can','cad') if k in M['st']]
+META=(10026,50692)  # punto de la calle Pizarro donde está la meta
+CEN=[(NER,.655,1000)]+[(M['st'][k],.63,470) for k in KS]+[(VEN,.50,260)]
 ORI=np.array([33000.,26000.])
 def warp(p):
     p=np.asarray(p,float);q=(p-ORI)*S
     for c,a,R in CEN:
         d=p-np.array(c,float);r2=(d**2).sum(-1,keepdims=True);q=q+a*d/(1+r2/R**2)
     return q*np.array([1,-1])
-def unwarp(q):
+def unwarp(q,n=300):
     q=np.asarray(q,float);p=q*np.array([1,-1])/S+ORI
-    for _ in range(60):p=p+(q-warp(p))*np.array([1,-1])/ .55
+    for _ in range(n):p=p+(q-warp(p))*np.array([1,-1])/ .78
     return p
 def dil(p):
     p=np.asarray(p,float);g=np.zeros(p.shape[:-1])
@@ -152,10 +154,13 @@ for t,r,p,a,b in cad:
     R.append(dict(c=CL.index(h),w=w,n=nm(name),ref=nm(ref),fl=(4 if br=='1' else 0)|(8 if link else 0)|(2 if h=='motorway' and not link else 0),a=a,b=b,p=p,m=r))
 ln=lambda p:sum(math.dist(u,v) for u,v in zip(p,p[1:]))
 # distancia hasta la meta
-goal=min(NX,key=lambda i:math.dist(NX[i],P[nid[find(0)]] if 0 else tuple(warp(NER))) if any(True for _ in[0]) else 0)
+gp=tuple(warp(NER));mp=tuple(warp(META));pz=[e for e in R if 'Pizarro' in nom[e['n']]];print('tramos de Pizarro',len(pz))
+e=min(pz,key=lambda e:LineString(e['p']).distance(Point(mp)));l=LineString(e['p']);sm=min(max(l.project(Point(mp)),.5),l.length-.5);c=l.interpolate(sm);goal=nxt[0];nxt[0]+=1;NX[goal]=(c.x,c.y)
+ac=0;A=[e['p'][0]];k=1
+while k<len(e['p']) and ac+math.dist(e['p'][k-1],e['p'][k])<sm-.2:ac+=math.dist(e['p'][k-1],e['p'][k]);A.append(e['p'][k]);k+=1
+R.append(dict(e,a=goal,p=[(c.x,c.y)]+e['p'][k:]));e['b']=goal;e['p']=A+[(c.x,c.y)];mp=(c.x,c.y)
 used=set()
 for e in R:used|={e['a'],e['b']}
-gp=tuple(warp(NER));goal=min(used,key=lambda i:math.dist(NX[i],gp))
 G=defaultdict(list)
 for e in R:
     e['L']=ln(e['p']);G[e['a']].append((e['b'],e['L']));G[e['b']].append((e['a'],e['L']))
@@ -169,8 +174,13 @@ while H:
 R=[e for e in R if e['a'] in dist and e['b'] in dist]
 used={x for e in R for x in(e['a'],e['b'])};idx={n:i for i,n in enumerate(sorted(used))}
 sal={}
-for s in('pez','gan','jul','can'):
+for s in KS:
     q=tuple(warp(M['st'][s]));i=min(used,key=lambda i:math.dist(NX[i],q));sal[s]=i;print(s,'a la meta',round(dist[i]/1000,2),'km de juego')
+# las calles por las que pasa el camino más corto de cada salida son principales
+for s in KS:
+    u=sal[s]
+    while u!=goal:
+        e=min((e for e in R if u in(e['a'],e['b'])),key=lambda e:e['L']+dist[e['b'] if e['a']==u else e['a']]);e['m']=1;u=e['b'] if e['a']==u else e['a']
 # ---------- Relieve ----------
 AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';dec=lambda s:np.array([AB.index(s[i])*64+AB.index(s[i+1])-40 for i in range(0,len(s),2)],float)
 H0=dec(M['H']).reshape(193,230);NH=dec(M['NH']).reshape(61,61)
@@ -182,6 +192,7 @@ def elev(U):
     a=map_coordinates(H0,[U[...,1]/300,U[...,0]/300],order=1,mode='nearest')
     c=(U-np.array(NER))/50+30;b=map_coordinates(NH,[c[...,1],c[...,0]],order=1,mode='nearest');m=np.clip((np.minimum(c,60-c).min(-1))/8,0,1);return a*(1-m)+b*m
 HH=gaussian_filter(np.maximum(elev(U),-5),1.6)*VS
+BZ=np.zeros((gz,gx),np.int8)
 # agua y zonas
 def poli(f):
     p=[(f[0],f[1])]
@@ -231,6 +242,24 @@ for e in R:
     if not e['m']:continue
     for u,v in zip(e['p'][::4],e['p'][4::4]):gr.append(abs(alt(*u)-alt(*v))/max(5,math.dist(u,v)))
 print('pendiente p50/p95/max',np.percentile(gr,[50,95,100]).round(3))
+# ---------- Barrancos: de El Castillo de las Guardas a Nerva, la carretera va a media ladera ----------
+from scipy.spatial import cKDTree
+cas=next(p for p in M['place'] if 'Castillo de las Guardas' in p[0]);cq=warp((cas[2],cas[3]));rt=[];u=sal['jul'];S0=0
+while u!=goal:
+    e=min((e for e in R if u in(e['a'],e['b'])),key=lambda e:e['L']+dist[e['b'] if e['a']==u else e['a']]);l=LineString(e['p']);fw=e['a']==u
+    for k in np.arange(0,l.length,2.5):c=l.interpolate(k if fw else l.length-k);rt.append((c.x,c.y,S0+k,e['c'],1 if e['fl']&1 else 0))
+    S0+=l.length;u=e['b'] if fw else e['a']
+rt=np.array(rt);kc=int(np.hypot(rt[:,0]-cq[0],rt[:,1]-cq[1]).argmin());sc=rt[kc,2];print('El Castillo a',round(S0-sc),'m de la meta')
+ini,fin=sc+60,S0-760;LT=300;lado=[1,-1,-1,1,-1,1,1,-1,1,-1]
+kd=cKDTree(rt[:,:2]);dd,ii=kd.query(np.stack([XX.ravel(),ZZ.ravel()],1))
+for n_,(d_,i_) in enumerate(zip(dd,ii)):
+    if d_>190 or not ini<rt[i_,2]<fin:continue
+    j_,k_=divmod(n_,gx)
+    if ZN[j_,k_] in(5,6,7):continue
+    a_=rt[max(0,i_-2)];b_=rt[min(len(rt)-1,i_+2)];tx,tz=b_[0]-a_[0],b_[1]-a_[1];s_=(XX[j_,k_]-rt[i_,0])*tz-(ZZ[j_,k_]-rt[i_,1])*tx
+    f_=(rt[i_,2]-ini)/LT;am=min(1,1.9*math.sin(math.pi*(f_%1)),(fin-rt[i_,2])/60);BZ[j_,k_]=round(100*am*(1 if s_*lado[int(f_)%len(lado)]>0 else -1))
+for j_,k_ in zip(*np.nonzero((ZN==5)|(ZN==6)|(ZN==7))):BZ[max(0,j_-2):j_+3,max(0,k_-2):k_+3]=0
+print('tramo de sierra',round(fin-ini),'m; celdas de barranco',int((BZ<0).sum()))
 # ---------- Casas ----------
 B=[];BP=[];BG=defaultdict(list)
 def libre(q,m=.6):
@@ -319,29 +348,161 @@ def ruta_gas(ini):
         L+=l.length;u=e['b'] if fw else e['a']
     return n
 print('gasolineras',len(F),'+',hueco(),'+',[ruta_gas(sal[k]) for k in sal])
-# edificios reales de Nerva
-rn=0
+# ---------- Entorno real: edificios con su planta, árboles, comercios, zonas verdes y vallas ----------
+from shapely.ops import unary_union
+from shapely.geometry import MultiPolygon,GeometryCollection
+from shapely.prepared import prep
+def medios(t):
+    v=[int(a) for a in t.split(',')];p=[(v[0]/2,v[1]/2)]
+    for i in range(2,len(v),2):p.append((p[-1][0]+v[i]/2,p[-1][1]+v[i+1]/2))
+    return p
+C0={k:tuple(M['st'][k]) for k in KS};C0['ner']=NER
+lugar=lambda p:min(C0,key=lambda k:math.dist(C0[k],p))
+ENT=[]
+for l in open(D+'/entorno.txt').read().split('\n'):
+    q=l.split('|')
+    if len(q)>2 and q[0] in 'BTRAVCM':p=medios(q[-1]);ENT.append((lugar(p[0]),q,p))
+CAL=[LineString(e['p']).buffer(e['w']+1.75,quad_segs=3) for e in R];TC=STRtree(CAL);CA0=[LineString(e['p']).buffer(e['w']+.35,quad_segs=3) for e in R]
+def fuera(g,cal=CAL):
+    k=TC.query(g,predicate='intersects')
+    return g.difference(unary_union([cal[i] for i in k])) if len(k) else g
+def trozos(g,t=Polygon):
+    if g.is_empty:return []
+    return [q for q in(g.geoms if hasattr(g,'geoms') else [g]) if isinstance(q,t)]
+HITOS=[q for b,q in zip(B,BP) if b is None];TH=STRtree(HITOS)
+ED=[];EP=[]
+def edificio(p,lu,pl,tipo,nombre,uso):
+    if len(p)<3 or tipo in('roof','ruins','construction','tent','transformer_tower','carport'):return
+    g=Polygon(warp(np.array(p,float))).buffer(0)
+    if g.is_empty or g.area<7:return
+    g=fuera(g);k=TH.query(g,predicate='intersects')
+    if len(k):g=g.difference(unary_union([HITOS[i].buffer(.4) for i in k]))
+    for q in trozos(g):
+        q=q.simplify(.22);
+        if q.area<9 or q.area>9000 or q.length>q.area*3:continue
+        if pl:n=pl
+        elif lu=='jul':n=random.choice([3,3,4,4,5]) if q.area>30 else 2
+        elif lu in('ner','gan'):n=random.choice([1,2,2]) if q.area<160 else 2
+        elif lu=='pez':n=2 if q.area<70 else random.choice([4,5])
+        else:n=4 if q.area>45 else 1
+        if tipo in('industrial','warehouse','storage_rental','service') or lu!='jul' and q.area>900 and not pl:st=4;n=min(n,2)
+        elif tipo in('church','chapel') or uso=='place_of_worship':st=5;n=3
+        elif tipo in('school','public','civic','hospital','university','train_station'):st=6;n=min(max(n,2),4)
+        elif lu in('ner','gan'):st=0
+        elif lu=='jul':st=2 if n<=4 else 3
+        elif lu=='pez' and n<=2:st=1
+        else:st=3
+        ED.append([st,int(min(max(n,1),11)),q]);EP.append(q)
+for lu,q,p in ENT:
+    if q[0]=='B':edificio(p,lu,int(float(q[1])) if q[1].replace('.','').isdigit() else 0,q[2],q[3],q[5])
+n0=len(ED);TE=STRtree(EP)
 for f in M['build']:
     if f[1] in('Ayuntamiento de Nerva','Parroquia de San Bartolomé'):continue
-    q=np.array(poli(f[3]),float)
-    if len(q)<3:continue
-    g=Polygon(warp(q)).buffer(0)
-    if g.is_empty or g.area<14:continue
-    r=g.minimum_rotated_rectangle;c=list(r.exterior.coords);w=math.dist(c[0],c[1]);d=math.dist(c[1],c[2]);a=math.atan2(c[1][1]-c[0][1],c[1][0]-c[0][0]);m=r.centroid
-    if max(w,d)>60:continue
-    for esc in(1,.88,.76):
-        q=rect(m.x,m.y,a,w*esc,d*esc)
-        if libre(q,.35):
-            near=math.dist((m.x,m.y),gp)<1100;pon(m.x,m.y,a,w*esc,d*esc,f[0] or random.choice([1,2,2]),0 if near else 1,q);rn+=1;break
-print('edificios reales',rn)
-print('venta',[h for h in HIT if h['t']=='venta'])
+    q=poli(f[3])
+    if len(q)<3 or len(TE.query(Point(warp(np.array(Polygon(q).centroid.coords[0]))),predicate='intersects')):continue
+    edificio([(float(a),float(b)) for a,b in q],'ner',f[0] or 0,'',f[1],'')
+print('edificios con planta real',n0,'+',len(ED)-n0)
+TE=STRtree(EP);PEN=[prep(q) for q in EP]
+def dentro(x,z,no=-1):
+    pt=Point(x,z);return [i for i in TE.query(pt,predicate='intersects') if i!=no]
+# cada fachada: 0 medianera, 1 a la calle, 2 a un patio o lateral
+CAR=[]
+for i,(st,n,q) in enumerate(ED):
+    q=Polygon(q.exterior);ED[i][2]=q
+    c=list(q.exterior.coords)[:-1]
+    if not q.exterior.is_ccw:c=c[::-1]   # con z hacia el sur, ccw en (x,z): el exterior queda a la derecha
+    fl=''
+    for a,b in zip(c,c[1:]+c[:1]):
+        L=math.dist(a,b) or 1;nx,nz=(b[1]-a[1])/L,-(b[0]-a[0])/L;m=((a[0]+b[0])/2+nx*.7,(a[1]+b[1])/2+nz*.7)
+        if dentro(*m,i):fl+='0'
+        else:fl+='1' if len(TR.query(Point(m).buffer(4.6),predicate='intersects')) else '2'
+    CAR.append((c,fl));BG_=q.bounds
+    for x in range(int(BG_[0]//40),int(BG_[2]//40)+1):
+        for y in range(int(BG_[1]//40),int(BG_[3]//40)+1):BG[x,y].append(len(B))
+    B.append(None);BP.append(q.buffer(-.05))
+# zonas verdes y deportivas
+VT={'park':0,'garden':0,'flowerbed':0,'grass':0,'village_green':0,'greenfield':1,'recreation_ground':1,'dog_park':1,'brownfield':2,'playground':3,'pitch':4,'swimming_pool':5,'plaza':6}
+VE=[];VP=[]
+for lu,q,p in ENT:
+    if q[0]!='A' or q[1] not in VT or len(p)<3:continue
+    g=fuera(Polygon(warp(np.array(p,float))).buffer(0)).simplify(.3)
+    for h in trozos(g):
+        if h.area<6 or h.area>30000:continue
+        VE.append((VT[q[1]],h,lu));VP.append(h)
+TV=STRtree(VP)
+# árboles, uno a uno; los que caen en la calzada (las calles son más anchas a esta escala) se apartan al borde
+AT=['naranjo','platanero','palmera','jacaranda','ficus','encina','cipres'];ARB=[];ya=set()
+def arbol(t,x,z):
+    i=TR.nearest(Point(x,z));l=LineString(R[i]['p']);s=l.interpolate(l.project(Point(x,z)));d=math.dist((x,z),(s.x,s.y));m=R[i]['w']+.75
+    if d<m:
+        if d<.05:return
+        x,z=s.x+(x-s.x)*m/d,s.y+(z-s.y)*m/d
+        if len(TR.query(Point(x,z).buffer(.3),predicate='intersects')):return
+    k=(round(x/1.7),round(z/1.7))
+    if k in ya or dentro(x,z):return
+    ya.add(k);ARB.append((AT.index(t),x,z))
+def especie(e,lu,x,z):
+    e=e.lower();h=(int(x*7)^int(z*13))%10
+    for a,b in(('citrus','naranjo'),('platanus','platanero'),('palm','palmera'),('jacar','jacaranda'),('ficus','ficus'),('grevil','cipres'),('needle','cipres')):
+        if a in e:return b
+    if lu=='gan':return ['naranjo','naranjo','platanero','palmera','jacaranda','naranjo','platanero','ficus','naranjo','palmera'][h]
+    return ['platanero','platanero','naranjo','platanero','jacaranda','platanero','ficus','platanero','naranjo','platanero'][h]
+for lu,q,p in ENT:
+    if q[0]=='T':
+        x,z=warp(np.array(p[0]));arbol(especie(q[1],lu,x,z),float(x),float(z))
+    elif q[0]=='R':
+        l=LineString(warp(np.array(p)))
+        for s in np.arange(.5,l.length,4.2):c=l.interpolate(s);arbol(especie(q[1],lu,0,0),c.x,c.y)
+nA=len(ARB);hay=STRtree([Point(a[1],a[2]) for a in ARB])
+for t,h,lu in VE:
+    if t!=0 or h.area<60 or len(hay.query(h,predicate='intersects')):continue
+    a,b,c,d=h.bounds;ph=prep(h.buffer(-.8))
+    for _ in range(int(h.area/38)):
+        x,z=random.uniform(a,c),random.uniform(b,d)
+        if ph.contains(Point(x,z)):arbol(especie('',lu,x,z),x,z)
+print('árboles',nA,'+',len(ARB)-nA,'verdes',len(VE))
+# vallas, muros y setos
+BT={'b_wall':0,'b_retaining_wall':0,'b_fence':1,'b_hedge':2};VAL=[]
+for lu,q,p in ENT:
+    if q[0]!='A' or q[1] not in BT or len(p)<2:continue
+    g=fuera(LineString(warp(np.array(p,float))).simplify(.25),CA0)
+    for l in trozos(g,LineString):
+        if l.length>1.5:VAL.append((BT[q[1]],list(l.coords)))
+# rótulos: cada comercio, en la fachada a la calle más próxima
+RT={'bar':0,'pub':0,'cafe':1,'restaurant':2,'fast_food':2,'pharmacy':3,'bank':4,'s_bakery':5,'s_pastry':5,'s_clothes':6,'s_shoes':6,'s_boutique':6,'s_supermarket':7,'s_convenience':7,'s_greengrocer':7,'s_hairdresser':8,'s_beauty':8,'s_kiosk':9,'s_lottery':9,'s_tobacco':10,'ice_cream':11,'s_butcher':12,'s_seafood':12,'s_hardware':13,'dentist':14,'doctors':14,'clinic':14,'s_optician':14,'s_jewelry':15,'s_books':9,'s_stationery':9,'marketplace':12}
+ROT=[];ocu=defaultdict(list)
+for lu,q,p in ENT:
+    if q[0]!='C' or not(q[1] in RT or q[1][:2]=='s_'):continue
+    x,z=map(float,warp(np.array(p[0])));mj=None
+    for i in TE.query(Point(x,z).buffer(9),predicate='intersects'):
+        c,fl=CAR[i]
+        for k,(a,b) in enumerate(zip(c,c[1:]+c[:1])):
+            if fl[k]!='1' or math.dist(a,b)<2.2:continue
+            l=LineString([a,b]);d=l.distance(Point(x,z))
+            if mj is None or d<mj[0]:mj=(d,i,k,l.project(Point(x,z)),l.length,a,b)
+    if not mj:continue
+    d,i,k,s,L,a,b=mj;w=min(3.6,L-.5);s=min(max(s,w/2+.2),L-w/2-.2)
+    if any(abs(o-s)<(w+v)/2+.15 for o,v in ocu[i,k]):continue
+    ocu[i,k].append((s,w));nx,nz=(b[1]-a[1])/L,-(b[0]-a[0])/L;t=s/L
+    ROT.append((RT.get(q[1],16),a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,math.atan2(nx,nz),w))
+# mobiliario
+MT={'bench':0,'waste_basket':1,'recycling':2,'waste_disposal':2,'fountain':3,'shelter':4,'post_box':5};MOB=[]
+for lu,q,p in ENT:
+    if q[0] not in 'MC' or q[1] not in MT:continue
+    x,z=map(float,warp(np.array(p[0])))
+    if len(TR.query(Point(x,z).buffer(.7),predicate='intersects')) or dentro(x,z):continue
+    MOB.append((MT[q[1]],x,z))
+print('vallas',len(VAL),'rótulos',len(ROT),'mobiliario',len(MOB))
+rn=0
 urbT=STRtree([q for q,_ in urb]);indT=STRtree([q for q,_ in ind])
 CS={k:warp(M['st'][k]) for k in M['st']}
+REA=[(warp(M['st'][k]),min(math.dist(warp(M['st'][k]),warp((M['st'][k][0]+410*math.cos(q),M['st'][k][1]+410*math.sin(q)))) for q in range(6))) for k in('jul','pez','cad') if k in M['st']]
+real=lambda x,z:any(math.dist((x,z),c)<r for c,r in REA)  # donde los edificios están todos en el mapa no se inventa ninguno
 def zona(x,z):
     if math.dist((x,z),gp)<760:return 'nerva'
-    for k,r in(('jul',420),('pez',420),('can',420),('gan',420)):
+    for k,r in((k,420) for k in KS):
         if math.dist((x,z),CS[k])<r:return k
-    u=unwarp(np.array([x,z]));la,lo_=(u[1]+Y0)/KY,(u[0]+X0)/KX
+    i_=min(max(int(round((x-lo[0])/CE)),0),gx-1);j_=min(max(int(round((z-lo[1])/CE)),0),gz-1);u=U[j_,i_];la,lo_=(u[1]+Y0)/KY,(u[0]+X0)/KX
     if 37.335<la<37.435 and -6.012<lo_<-5.92:return 'sev'
     if len(urbT.query(Point(x,z),predicate='intersects')):return 'pueblo'
     if len(indT.query(Point(x,z),predicate='intersects')):return 'ind'
@@ -354,10 +515,11 @@ for i in orden:
         s=2.
         while s<l.length-2:
             c=l.interpolate(s);z=zona(c.x,c.y)
+            if real(c.x,c.y):s+=8;continue
             if not z or(z=='nerva' and e['c']<=3 and math.dist((c.x,c.y),gp)>400):s+=14;continue
             if z in('nerva','gan'):w=random.uniform(6,9.5);d=random.uniform(8,11);f=random.choice([1,2,2,2,3] if z=='nerva' else [1,2,2,2]);st=0;gap=0;ac=1.5
             elif z=='jul':w=random.uniform(9,15);d=11;f=random.choice([3,4,4,5]);st=2;gap=0;ac=1.6
-            elif z in('pez','can','sev'):w=random.uniform(15,26);d=12;f=random.choice([4,5,6,8] if z!='can' else [3,4,5,7]);st=3;gap=random.choice([0,0,7]);ac=2.6
+            elif z in('pez','can','cad','sev'):w=random.uniform(15,26);d=12;f=random.choice([4,5,6,8] if z!='can' else [3,4,5,7]);st=3;gap=random.choice([0,0,7]);ac=2.6
             elif z=='pueblo':
                 if e['c']<3 and random.random()<.4:s+=18;continue
                 w=random.uniform(7,11);d=9;f=random.choice([1,2,2]);st=1;gap=random.choice([0,0,0,6]);ac=2
@@ -369,6 +531,7 @@ for i in orden:
             dx/=L;dz/=L;m=l.interpolate(min(l.length,t));off=e['w']+ac+d/2;x,zz=m.x-dz*off*side,m.y+dx*off*side
             an=math.atan2(dz,dx)+(math.pi if side>0 else 0)  # el frente mira a la calle
             q=rect(x,zz,an,w-.02,d)
+            if len(TV.query(q,predicate='intersects')):s+=5;continue
             if libre(q,.8 if st!=0 else .5):pon(x,zz,an,w,d,f,st,q);s+=w+gap
             else:s+=3.
 print('edificios',len(B))
@@ -389,7 +552,12 @@ for e in R:
     for q in p[1:]:
         x,z=round(q[0]*10),round(q[1]*10);f+=[x-lx,z-lz];lx,lz=x,z
     np_+=len(p);out['cam'].append([e['c'],round(e['w'],2),e['n'],e['ref'],e['fl'],idx[e['a']],idx[e['b']],e['m'],f])
+dm=lambda c:[v for i,(x,z) in enumerate(c) for v in((round(x*10),round(z*10)) if i==0 else(round(x*10)-round(c[i-1][0]*10),round(z*10)-round(c[i-1][1]*10)))]
+out['edif']=[[st,n,fl,dm(c)] for(st,n,_),(c,fl) in zip(ED,CAR)]
+out['verde']=[[t]+[dm(list(a.coords)[:-1]) for a in[h.exterior,*h.interiors]] for t,h,_ in VE]
+out['arb']=[v for t,x,z in ARB for v in(t,round(x*10),round(z*10))];out['val']=[[t,dm(c)] for t,c in VAL]
+out['rot']=[v for t,x,z,a,w in ROT for v in(t,round(x*10),round(z*10),round(a*1000),round(w*10))];out['mob']=[v for t,x,z in MOB for v in(t,round(x*10),round(z*10))]
 out['casas']=[v for b in B if b for v in(round(b[0]*10),round(b[1]*10),round((b[2]%(2*math.pi))*1000),round(b[3]*10),round(b[4]*10),b[5],b[6])]
 json.dump(out,open(OUT+'/mapa.json','w'),ensure_ascii=False,separators=(',',':'))
-h=np.clip(np.round(HH*50),-32768,32767).astype('<i2');open(OUT+'/suelo.bin','wb').write(h.tobytes()+ZN.tobytes())
+h=np.clip(np.round(HH*50),-32768,32767).astype('<i2');open(OUT+'/suelo.bin','wb').write(h.tobytes()+ZN.tobytes()+BZ.tobytes())
 print('caminos',len(R),'puntos',np_,'zonas',np.bincount(ZN.ravel()),'altura',HH.min().round(1),HH.max().round(1),'meta',round(float(alt(*gp)),1))
