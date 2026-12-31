@@ -9,7 +9,7 @@ function lineas(){for(const s in M.sal){const i=M.sal[s],r=ruta(via(M.nod[i*3],M
     const Ta=[0];for(let k=1;k<n;k++)Ta.push(Ta[k-1]+(S[k]-S[k-1])*2/(V[k]+V[k-1]));LI.push({r,S,W,V,Ta,T:Ta[n-1],n})}}
 export const TIPO={turismo:{l:4.2,w:1.75,h:1.5,m:1300},furgon:{l:5.2,w:1.95,h:2.3,m:2100},camion:{l:10.6,w:2.45,h:3.8,m:9000},bus:{l:10.4,w:2.45,h:3,m:9000},tractor:{l:6.4,w:1.9,h:2.8,m:3500}};
 let sem0=null,flota=[],lis=0;export const cerca=[];
-export function empieza(sem){if(!LI.length)lineas();sem0=sem;flota=[];const r=azar(sem^0x5a5a);LI.forEach((L,j)=>{for(const s of[1,-1]){let t=r()*30;while(t<L.T){const q=r();flota.push({j,s,t0:t,tipo:q<.62?'turismo':q<.8?'furgon':q<.93?'camion':'bus',col:2+(r()*10|0),ret:0,g:0,pita:0,id:flota.length});t+=22+r()*46}
+export function empieza(sem){if(!LI.length)lineas();if(!LI.length)sem=null;sem0=sem;flota=[];const r=azar(sem^0x5a5a);LI.forEach((L,j)=>{for(const s of[1,-1]){let t=r()*30;while(t<L.T){const q=r();flota.push({j,s,t0:t,tipo:q<.62?'turismo':q<.8?'furgon':q<.93?'camion':'bus',col:2+(r()*10|0),ret:0,g:0,pita:0,id:flota.length});t+=22+r()*46}
     // tractores, despacio y medio en el arcén
     for(let k=0;k<2;k++)flota.push({j,s,t0:r()*L.T,tipo:'tractor',col:r()<.5?2:6,ret:0,g:0,lento:.36,id:flota.length})}});cerca.length=0}
 /** Lugar de un vehículo en el segundo t. */

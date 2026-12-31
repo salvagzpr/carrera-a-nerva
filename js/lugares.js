@@ -24,7 +24,7 @@ const letrero=(w,h,f,luz=.35)=>{const c=document.createElement('canvas');c.width
 let G,mFig,mLuz,arco;
 export function noche(n){if(mLuz)mLuz.color.setScalar(.72+.9*n)}
 export function monta(grupo,mf,fijo){G=grupo;mFig=mf;mLuz=new T.MeshBasicMaterial({vertexColors:true});
-  iglesias(fijo);venta(fijo);puentes();aparca(fijo);feria(fijo)}
+  iglesias(fijo);venta(fijo);puentes();aparca(fijo);if(M.sal.jul!=null)feria(fijo)}
 /** Una iglesia por pueblo de paso, a la vista de la carretera, con su nido de cigüeña. */
 function iglesias(fijo){const g=HITO.iglesia();M.campanas=[];for(const[n,x,z]of M.pue){if(/^(Sevilla|Nerva)$/.test(n))continue;const v=via(x,z,420,c=>c.m&&!c.enlace);if(!v)continue;let ok=null;
     for(let k=0;k<90&&!ok;k++){const a=k*2.4,R=24+k*1.7,X=v.x+Math.cos(a)*R,Z=v.z+Math.sin(a)*R;if(borde(X,Z,22)<17||zona(X,Z)==6)continue;let mal=Math.abs(alto(X+10,Z)-alto(X-10,Z))>2.5||Math.abs(alto(X,Z+10)-alto(X,Z-10))>2.5;for(let i=-1;i<=1&&!mal;i++)for(let j=-1;j<=1;j++)for(const c of casasCerca(X+i*14,Z+j*14))if(Math.hypot(c.x-X,c.z-Z)<Math.max(c.w,c.d)/2+15)mal=true;if(!mal)ok=[X,Z]}
