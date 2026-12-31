@@ -1,5 +1,5 @@
 // Los coches: ficha, física de conducción, modelo 3D y tuneo.
-import * as T from '../vendor/three.min.js';import {alto,base,via,zona,lim,casasCerca,rampa,dentro,suelo} from './mapa.js';import {troncos} from './mundo.js';import {Pieza,FIG} from './piezas.js';import {Danos,embarra} from './danos.js';
+import * as T from '../vendor/three.min.js';import {alto,base,via,zona,lim,casasCerca,rampa,rampaEn,dentro,suelo} from './mapa.js';import {troncos} from './mundo.js';import {Pieza,FIG} from './piezas.js';import {Danos,embarra} from './danos.js';
 // par: curva [rpm, Nm]. m: masa con conductor. cda: resistencia al aire. Lo confirmado y lo aproximado, en docs/coches.md
 export const COCHES={
  '406':{n:'Peugeot 406',mo:'2.0 HDi, 90 CV',com:'diésel',col:0x9fd0e6,cv:90,par:[[800,90],[1300,150],[1900,205],[2500,200],[3200,180],[4000,158],[4600,105],[5000,0]],tn:.55,turbo:.55,ral:820,max:4700,sube:4100,baja:1650,mar:[3.45,1.87,1.16,.82,.66],gf:3.9,m:1490,cda:.66,L:2.845,a:1.15,h:.54,tr:1.50,dep:70,g:1.0,cil:4,caja:[1.78,4.6,1.4],ru:[.683,.318,1.33,-1.515],fa:[.66,.635,2.1],pi:[.66,.8,-2.32],te:[1.40,.45,-.75],al:[1.03,-2.02,1.3],pa:[.56,2.24],luz:0xffe6bd,nota:[415,523],car:'Larga y estable: la mejor en autovía.'},
@@ -64,12 +64,16 @@ export class Fisica{
       const fi=-Math.atan2(this.vy,v),ob=this.desl==2?0:S*(.36+.22*a),A=mu*g*(this.arc?e.g*(this.desl==2?1.2+.5*a:1.55+.75*a):this.desl==2?.45+.4*a:.66+.28*a),cam=S*A/V,df=(this.desl==2?6.5:4.6)*(ob-fi),V2=Math.max(0,V+((Xf+Fx0-res)/e.m+g*Math.sin(this.pit)-(m.mano>.3?2.4:1.1)*Math.abs(fi)/.4)*dt),f2=fi+df*dt;nvx=V2*Math.cos(f2);nvy=-V2*Math.sin(f2);nr=cam+df;this.ay+=(S*A-this.ay)*Math.min(1,dt*9);if(this.desl==2&&Math.abs(f2)<.07)this.desl=0}}
     if(av<5){const q=lim((5-av)/3,0,1),rk=nvx*Math.tan(de)/e.L;nr+=(rk-nr)*q*Math.min(1,dt*18);nvy+=(b*rk*.5-nvy)*q*Math.min(1,dt*14)}
     if(sg&&fr>.02&&Math.sign(nvx)!=sg&&gas<.1)nvx=0;if(av<.35&&gas<.05&&fr<.05&&Math.abs(Math.sin(this.pit))<.16){nvx*=1-Math.min(1,dt*9)}
+    // en el aire se puede enderezar un poco, para caer dentro de la carretera
+    if(this.aire&&this.arc&&this.giro<=0){nr=this.r+(lim(m.dir,-1,1)*.42-this.r)*Math.min(1,dt*6);nvx=v;nvy=this.vy*(1-dt*2)}
     if(this.giro>0){this.giro-=dt;nr=6.8*this.sg;nvx*=1-dt*1.5;nvy*=1-dt*3}
     if(!Number.isFinite(nvx+nvy+nr)){nvx=nvy=nr=0}this.vx=lim(nvx,-14,75);this.vy=lim(nvy,-22,22);this.r=lim(nr,-7,7);
     // avance (local: z adelante, x izquierda)
     this.yaw+=this.r*dt;const c=Math.cos(this.yaw),s=Math.sin(this.yaw);const dx=(s*this.vx+c*this.vy)*dt,dz=(c*this.vx-s*this.vy)*dt;this.x+=dx;this.z+=dz;this.avanza+=Math.hypot(dx,dz);
     // altura: apoyo en el terreno y vuelos en los cambios de rasante
     const ys=this.asienta(Math.min(1,dt*(this.aire?1.5:14))),v0=(ys-(this.ys??ys))/dt;this.vf+=(v0-this.vf)*Math.min(1,dt*22);const vs=this.vf;this.ys=ys;if(this.aire){this.vyy-=g*dt;this.y+=this.vyy*dt;if(this.y<=ys){this.y=ys;this.aire=false;const ca=vs-this.vyy;this.cae=Math.max(this.cae,ca);this.golpe=Math.max(this.golpe,lim(ca/7,0,1));this.wPit+=.6*lim(-this.vyy/6,0,1);this.vyy=lim(vs,-20,20);this.vf=this.vyy}}else{const vn=lim(vs,-20,20);if(av>15&&this.vyy>1.7&&this.vyy-vn>1.5){this.aire=true;this.y+=this.vyy*dt}else{/* la suspensión redondea los quiebros del terreno, sin separarse más de un palmo */this.y=lim(this.y+(ys-this.y)*Math.min(1,dt*26),ys-.10,ys+.12);this.vyy+=(vn-this.vyy)*Math.min(1,dt*14)}}
+    // salto: al salir por el borde alto de una rampa, el coche sale lanzado con su pendiente y un poco más
+    {const o=rampaEn(this.x,this.z),q=this.enR;this.enR=o&&(o==q||!this.aire)&&Math.cos(this.yaw-o.a)*this.vx>0?o:null;if(q&&!o&&this.vx>9&&Math.cos(this.yaw-q.a)>.6&&(this.x-q.x)*q.s+(this.z-q.z)*q.c>=q.l){const p=1.25*q.h/q.l;this.aire=true;this.vyy=Math.max(this.vyy,Math.min(5.2,this.vx*p*1.25));this.y=Math.max(this.y,ys);this.pit=-Math.atan(p)}}
     // balanceo de la carrocería: muelle y amortiguador
     const kP=e.h*.020*(t.rally?1.25:1),oP=lim(-this.ax*kP*1.3,-.095,.095),oR=lim(-this.ay*e.h*.0225*(t.gomas=='deporte'?.8:1.1),-.14,.14);this.wPit+=((oP-this.sPit)*95-this.wPit*11)*dt;this.wRol+=((oR-this.sRol)*85-this.wRol*10)*dt;this.sPit+=this.wPit*dt;this.sRol+=this.wRol*dt;
     // derrape: al sostenerlo se carga un tirón

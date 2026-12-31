@@ -6,7 +6,7 @@ export const azar=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=
 export const mezcla=(...n)=>{let h=2166136261;for(const v of n)h=Math.imul(h^(v|0),16777619)^(h>>>13);return h|0};
 export const lim=(v,a,b)=>v<a?a:v>b?b:v,suave=(a,b,v)=>{v=lim((v-a)/(b-a),0,1);return v*v*(3-2*v)};
 export async function carga(avisa=()=>{}){
-  const [j,b,at]=await Promise.all([fetch('datos/mapa.json?v=7').then(r=>r.json()),fetch('datos/suelo.bin?v=7').then(r=>r.arrayBuffer()),fetch('datos/atajos.json?v=6').then(r=>r.json()).catch(()=>({cam:[],sal:[]}))]);avisa(.5);
+  const [j,b,at]=await Promise.all([fetch('datos/mapa.json?v=7').then(r=>r.json()),fetch('datos/suelo.bin?v=7').then(r=>r.arrayBuffer()),fetch('datos/atajos.json?v=7').then(r=>r.json()).catch(()=>({cam:[],sal:[],tur:[]}))]);avisa(.5);
   const n=j.gx*j.gz;Object.assign(M,j,{H:new Int16Array(b,0,n),Z:new Uint8Array(b,2*n,n),BZ:Float32Array.from(new Int8Array(b,3*n,n),v=>v/100)});
   // Caminos: puntos cada 5 m como mucho, con longitud acumulada
   M.cam=j.cam.map(([c,w,nom,ref,fl,a,b,m,f],id)=>{const p=[f[0]/10,f[1]/10];let x=f[0],z=f[1],X=p[0],Z=p[1];for(let i=2;i<f.length;i+=2){x+=f[i];z+=f[i+1];const nx=x/10,nz=z/10,k=Math.max(1,Math.ceil(Math.hypot(nx-X,nz-Z)/5.5));for(let q=1;q<=k;q++)p.push(X+(nx-X)*q/k,Z+(nz-Z)*q/k);X=nx;Z=nz}
@@ -16,7 +16,7 @@ export async function carga(avisa=()=>{}){
   // Atajos: caminos de tierra. No entran en M.sale, así que la guía nunca manda por ellos; la distancia a meta sí cuenta
   for(const o of at.cam){const n=M.nod.length/3,p=o.p,s=[0];for(let i=2;i<p.length;i+=2)s.push(s.at(-1)+Math.hypot(p[i]-p[i-2],p[i+1]-p[i-1]));M.nod.push(p[0],p[1],o.da,p.at(-2),p.at(-1),o.db);M.cam.push({id:M.cam.length,c:9,w:o.w,nom:'',ref:'',anillo:false,uno:false,enlace:false,tierra:true,a:n,b:n+1,m:0,p:Float32Array.from(p),s,L:s.at(-1)})}
   {const g=new Uint8Array(M.nod.length/3);g.set(M.grado);g.fill(1,M.grado.length);M.grado=g;while(M.sale.length<g.length)M.sale.push([])}
-  M.saltos=at.sal;M.rsal=new Map();for(const o of at.sal){o.c=Math.cos(o.a);o.s=Math.sin(o.a);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const k=(Math.floor(o.x/32)+a)*4096+Math.floor(o.z/32)+b;(M.rsal.get(k)||M.rsal.set(k,[]).get(k)).push(o)}}
+  const enReja=l=>{const r=new Map();for(const o of l){o.c=Math.cos(o.a);o.s=Math.sin(o.a);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){const k=(Math.floor(o.x/32)+a)*4096+Math.floor(o.z/32)+b;(r.get(k)||r.set(k,[]).get(k)).push(o)}}return r};M.saltos=at.sal;M.rsal=enReja(at.sal);M.placas=at.tur||[];M.rpla=enReja(M.placas)
   campos();
   for(const c of M.cam)for(let i=0;i<c.s.length-1;i++){const x0=c.p[i*2],z0=c.p[i*2+1],x1=c.p[i*2+2],z1=c.p[i*2+3],m=6;for(let a=Math.floor((Math.min(x0,x1)-m)/CEL);a<=Math.floor((Math.max(x0,x1)+m)/CEL);a++)for(let b=Math.floor((Math.min(z0,z1)-m)/CEL);b<=Math.floor((Math.max(z0,z1)+m)/CEL);b++){const k=a*4096+b;let l=M.reja.get(k);if(!l)M.reja.set(k,l=[]);l.push(c,i)}}
   // Casas: rectángulos con los que se puede chocar
@@ -83,6 +83,10 @@ export function malla(x,z){const cx=Math.floor(x/LM),cz=Math.floor(z/LM);vert(cx
 export function suelo(x,z,bd){bd??=borde(x,z);if(bd<=.2)return base(x,z)+.05;const m=malla(x,z);if(bd>=3.4)return m;const k=suave(.2,3.4,bd);return(base(x,z)+.05)*(1-k)+m*k}
 /** Altura de las rampas de salto sobre el terreno. */
 export function rampa(x,z){const l=M.rsal?.get(Math.floor(x/32)*4096+Math.floor(z/32));if(!l)return 0;for(const o of l){const dx=x-o.x,dz=z-o.z,u=dx*o.s+dz*o.c,v=dx*o.c-dz*o.s;if(u>=0&&u<=o.l&&Math.abs(v)<=o.w/2)return o.h*(u/o.l)**1.25}return 0}
+/** Rampa sobre la que está un punto, o nada. */
+export function rampaEn(x,z){const l=M.rsal?.get(Math.floor(x/32)*4096+Math.floor(z/32));if(l)for(const o of l){const dx=x-o.x,dz=z-o.z,u=dx*o.s+dz*o.c;if(u>=0&&u<=o.l&&Math.abs(dx*o.c-dz*o.s)<=o.w/2)return o}return null}
+/** Placa de turbo que hay en un punto, o nada. */
+export function placa(x,z){const l=M.rpla?.get(Math.floor(x/32)*4096+Math.floor(z/32));if(l)for(const o of l){const dx=x-o.x,dz=z-o.z,u=dx*o.s+dz*o.c,v=dx*o.c-dz*o.s;if(u>=-.6&&u<=o.l+.6&&Math.abs(v)<=o.w/2+.35)return o}return null}
 /** Metros que faltan hasta la meta por carretera. */
 export function falta(v){return v?Math.min(M.dn(v.c.a)+v.s,M.dn(v.c.b)+v.c.L-v.s)+v.d:null}
 /** Puntos del camino más corto a la meta desde una posición de carretera. */

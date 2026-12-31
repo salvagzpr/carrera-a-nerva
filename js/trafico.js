@@ -1,6 +1,6 @@
 // Tráfico igual en todos los móviles sin mandar nada por la red: la posición de cada vehículo depende solo del reloj de la carrera.
 // Todos los de un mismo sentido llevan la velocidad que pide el sitio, así que nunca se atraviesan. Si uno te encuentra parado delante, frena y pita solo en tu móvil.
-import {M,base,via,ruta,azar,lim,zona} from './mapa.js';
+import {M,base,rampa,via,ruta,azar,lim,zona} from './mapa.js';
 const PI=Math.PI,LI=[];
 /** Prepara las líneas: cada salida hasta Nerva, ida y vuelta. */
 function lineas(){for(const s in M.sal){const i=M.sal[s],r=ruta(via(M.nod[i*3],M.nod[i*3+1],20),1e6),n=r.length,S=[0],W=[],V=[];for(let k=1;k<n;k++)S.push(S[k-1]+Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]));
@@ -25,7 +25,7 @@ export function mueve(t,dt,fs,mio,suena){if(sem0==null)return;t=Math.max(0,t);if
       if(d<9&&Math.abs(mio.vx)<3&&o.fr>.6){if((o.harto=(o.harto||0)+dt)>2)o.fan=1}else if(d>45){o.harto=0;o.fan=0}}
     // el parón local se recupera después poco a poco, sin que se note
     o.fr=lim((o.fr||0)+(fre?4.5:-1.6)*dt,0,1);o.ret+=o.fr*dt*(o.lento||1);if(!fre&&o.ret>0&&o.fr==0)o.ret=Math.max(0,o.ret-dt*.22);
-    o.x=q.x;o.z=q.z;const y=base(q.x,q.z);o.y=o.y==null?y:o.y+(y-o.y)*Math.min(1,dt*12);const g=Math.atan2(Math.sin(q.yaw-o.yaw),Math.cos(q.yaw-o.yaw));o.yaw+=g*Math.min(1,dt*7);const l=TIPO[o.tipo].l*.32,s=Math.sin(o.yaw),c=Math.cos(o.yaw);o.pit=Math.atan2(base(q.x-s*l,q.z-c*l)-base(q.x+s*l,q.z+c*l),2*l);o.vx=q.v*(1-o.fr);o.frena=fre}}
+    o.x=q.x;o.z=q.z;const y=base(q.x,q.z)+rampa(q.x,q.z);o.y=o.y==null?y:o.y+(y-o.y)*Math.min(1,dt*12);const g=Math.atan2(Math.sin(q.yaw-o.yaw),Math.cos(q.yaw-o.yaw));o.yaw+=g*Math.min(1,dt*7);const l=TIPO[o.tipo].l*.32,s=Math.sin(o.yaw),c=Math.cos(o.yaw);o.pit=Math.atan2(base(q.x-s*l,q.z-c*l)-base(q.x+s*l,q.z+c*l),2*l);o.vx=q.v*(1-o.fr);o.frena=fre}}
 /** Vehículos con la forma que entiende Fisica.choca. */
 export function solidos(f){const l=[];for(const o of cerca){if(o.x==null||o.fan||Math.abs(o.x-f.x)>16||Math.abs(o.z-f.z)>16)continue;const t=TIPO[o.tipo],n=t.l>7?[-t.l/2+2.2,0,t.l/2-2.2]:[0];for(const u of n)l.push({x:o.x+Math.sin(o.yaw)*u,z:o.z+Math.cos(o.yaw)*u,y:o.y,yaw:o.yaw,vx:o.vx||0,e:{caja:[t.w,Math.min(4.4,t.l),t.h],m:t.m},tr:o})}return l}
 /** Desvío lateral que pide el tráfico de delante, para los pilotos automáticos: -1 a 1. */
