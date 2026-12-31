@@ -7,3 +7,7 @@
 - **Recorridos:** carrera completa, tres etapas o campeonato (10, 7, 5, 4, 3, 2 y 1 puntos por etapa).
 - **Repetición:** diez posiciones por segundo de cada coche en `Cinta`; los momentos los apunta `anota()`.
 - **Foto del podio:** delante del ayuntamiento de Nerva, para compartir.
+- **Rebufo:** a menos de 19 m detrás de otro coche y en su línea, empuja un poco y se carga en 1,2 s; al salirse para adelantar, da un tirón de un segundo y 30 puntos. `rebufo()` en `js/juego.js`. No vale con el tráfico.
+- **Copiloto (`js/copiloto.js`):** canta giros, curvas y sucesos con la voz en español del propio móvil. Si el móvil no tiene voz en español, calla. Se quita en Ajustes.
+- **Vibración:** golpes, campo, derrape cargado, saltos, dados, salida y meta. Se quita en Ajustes. En iPhone el navegador no la ofrece.
+- **Fiesta de llegada:** al llegar, el coche se para y salen en el cajón los que ya han llegado, en su orden; se actualiza si llega alguien más. A los seis segundos, la clasificación. `festeja()` y `cuadroFiesta()`. Quien ha llegado y está parado no estorba a los demás.

@@ -1,13 +1,20 @@
-# Calles hechas a mano
+# Calles a tamaño real
 
-- `js/calles.js` levanta el frente de casas de la calle Pizarro y del primer tramo de cada salida. El mapa abierto apenas trae edificios ahí: en Gañanes y Canal, ninguno a menos de 60 m.
-- **Referencia:** vista a pie de calle de Google, mirada el 31/12/2026 (imágenes de 2024 y 2026). Solo se ha mirado: las fachadas son dibujos propios (franjas 16 a 24 de `fachadas()` en `js/mundo.js`), sin copiar fotos, casas concretas ni números.
-- **Pizarro:** calzada de hormigón claro, casas encaladas de una planta con teja, reja y zócalo de ladrillo al norte, tapias con zócalo oscuro al sur y naranjos en la acera.
-- **Gañanes:** casas blancas de una y dos plantas, con cornisa de albero, rejas negras y zócalo de ladrillo o piedra.
-- **Julio César:** bloques altos con balcones, comercios y naranjos muy juntos.
-- **Canal:** arbolado grande, parque a un lado y pisos con comercio al otro.
-- **San Juan de la Salle:** bloques con balcones corridos y toldos rojos abajo. La nave que se ve al otro lado es la del mapa.
-- **Pez Martillo:** bloque de ladrillo claro sobre zócalo de sillería.
-- Donde el mapa sí trae el edificio se respeta su planta y solo cambia la fachada.
-- **Añadir una calle:** una entrada en `PLAN` y sus tipos en `CASA`.
-- **Aproximado:** el orden exacto de las casas y sus medidas, porque el juego reduce las distancias.
+- La calle de la meta y el arranque de las cinco salidas van a escala 1:1; el resto del mapa sigue reducido (`docs/mapa.md`).
+- **Planta y alturas:** Catastro, servicio INSPIRE de partes de edificio, consultado el 31/12/2026: unos 4.200 edificios a menos de 170 a 330 m de cada punto.
+- **Fachadas:** `js/frentes.js`. Una ficha por casa en Pizarro y Gañanes, y una por tipo de bloque en las cuatro calles de Sevilla: color, zócalo, huecos, rejas, balcones, remate y tejado.
+- **Referencia:** vista a pie de calle de Google (imágenes de 2024 y 2026). Solo se ha mirado: el dibujo es propio, sin copiar fotos. **Sin números de portal ni nada que señale una casa.**
+
+## Cómo funciona
+
+- `EJES`: por calle, su punto de origen, dirección, y a cada lado una lista de frentes `[desde, hasta, ficha]` en metros.
+- `reparte()` proyecta cada pared del Catastro sobre la calle y le pone el trozo de ficha que le toca. Si hay ficha pero no edificio (tapias, patios), levanta el muro.
+- `pinta()` dibuja las fichas al cargar, en un lienzo de 2.048 px de ancho y 4.096 de alto como mucho en el móvil; si no caben, las reduce todas por igual.
+- `geometria()` saca con volumen rejas, balcones, zócalos, cornisas, recercados, toldos y escalones.
+- El resto de casas de una y dos plantas de Nerva y La Puebla usan un surtido de 22 fichas (`SURT`), con rejas y balcones pintados.
+- **Añadir una calle:** una entrada en `EJES`. Para ver los edificios y sus metros, proyectar `datos/mapa.json` sobre el eje.
+
+## Comprobado y aproximado
+
+- **Comprobado:** anchura de las casas, alturas, patios y manzanas (Catastro); orden, colores, zócalos y huecos de Pizarro entre −62 y 46 m, y de Gañanes entre −20 y 48 m (a la vista).
+- **Aproximado:** medidas de los huecos, tramos más alejados, reparto exacto de comercios en Sevilla, posición de naranjos y coches aparcados, y anchura de las calzadas, algo mayor que la real para que quepan los coches.

@@ -13,6 +13,8 @@ Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Pyth
 
 Resultado del 31/12/2026, tercera versión: superadas todas. El piloto automático tarda entre 7,2 y 7,9 minutos. En `red.py`, la hora de quien entra tarde se corrigió después y se comprobó aparte, con tres ventanas.
 
+Resultado del 31/12/2026, cuarta versión: superadas geometría, física, objetos, cinco carreras (7,1 a 7,8 minutos), presentación y sala. La voz del copiloto y la vibración no se pueden probar sin un móvil.
+
 Sin tarjeta gráfica, con cuatro ventanas, cada imagen tarda cerca de un segundo: las esperas de las pruebas son largas por eso. No lanzar otra cosa a la vez.
 
 Sin probar en esta versión: móviles reales, tele real, iPhone, inclinación, mando de consola y el sonido de oído.

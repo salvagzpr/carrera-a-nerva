@@ -2,7 +2,8 @@
 
 - Probar la tele con una real, y la foto y las repeticiones en el móvil.
 - Tercera versión: que Salvador y los demás digan cómo van la fluidez, el volante y el sonido de los motores en sus móviles.
-- Resto de Nerva: solo la calle Pizarro está hecha a mano; seguir por las calles de entrada y el centro.
+- Resto de Nerva: solo la calle Pizarro va casa por casa; el centro y las calles de entrada usan el surtido.
+- Cuarta versión: probar en los móviles la voz del copiloto, la vibración y la fluidez en las salidas de Sevilla, que llevan más edificios.
 - Música: que Salvador o el autor digan si prefieren otros minutos (`docs/musica.md`).
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.

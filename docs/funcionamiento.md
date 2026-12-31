@@ -3,7 +3,7 @@
 ## Reglas
 
 - Gana quien antes llega a la calle Pizarro de Nerva. La corona es para quien más puntos lleva. Después se puede seguir dando vueltas por el pueblo.
-- **Compensar distancias** (activado): las salidas están a 7,5, 7,6, 7,7, 8,2 y 9,0 km de juego. El tiempo del coche avanza en proporción, hasta un 25 % más, para quien sale más lejos. Se apaga en la sala.
+- **Compensar distancias** (activado): las salidas están a 7,6, 7,6, 7,7, 8,2 y 9,1 km de juego. El tiempo del coche avanza en proporción, hasta un 25 % más, para quien sale más lejos. Se apaga en la sala.
 - **Igualar motores** (apagado): misma relación entre peso y potencia.
 - Se sale con un tercio del depósito: casi siempre toca una parada corta, de unos tres segundos. Sin gasolina se avanza a paso de persona o se llama a la grúa, que deja un 8 %.
 - Ciclo de 6 minutos: 3 de día y 3 de noche, con tres chaparrones. Lo marca el reloj de la carrera, igual para todos.
@@ -23,7 +23,7 @@ Milano real (empuje), vaca retinta y platanito (se dejan detrás), manzanita (pe
 
 ## Archivos
 
-- `js/juego.js`: bucle, reglas, cámara, mandos y pantallas. `js/mapa.js`: carreteras y consultas. `js/mundo.js`: dibujo por parcelas. `js/piezas.js`: figuras. `js/coche.js`: física, modelo y tuneo. `js/cielo.js`: hora y tiempo. `js/sonido.js`: sonido sintetizado. `js/red.js`: partida en línea. `js/texturas.js`: carga de las fotos. `js/musica.js`: SoundCloud.
+- `js/juego.js`: bucle, reglas, cámara, mandos y pantallas. `js/mapa.js`: carreteras y consultas. `js/mundo.js`: dibujo por parcelas. `js/frentes.js`: fachadas de las calles a tamaño real. `js/piezas.js`: figuras. `js/coche.js`: física, modelo y tuneo. `js/cielo.js`: hora y tiempo. `js/sonido.js`: sonido sintetizado. `js/red.js`: partida en línea. `js/texturas.js`: carga de las fotos. `js/musica.js`: SoundCloud. `js/copiloto.js`: voz.
 - `fuente/`: generadores del mapa y de los modelos. No los usa la página.
 
 ## Mandos
