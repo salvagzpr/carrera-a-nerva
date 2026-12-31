@@ -1,0 +1,16 @@
+# Coches
+
+Física propia: dos ejes con reparto de pesos, neumáticos con deriva y círculo de rozamiento, curva de par, cambio automático, retraso del turbo, resistencia al aire, pendiente y agarre según asfalto, tierra, lluvia y neumático.
+
+| Coche | Dicho por Salvador | Medido en el juego (0-100, punta) |
+|---|---|---|
+| Peugeot 406 | 2.0 HDi, 90 CV (Garaje) | 14,3 s, 175 km/h |
+| Peugeot 208 | 1.0 PureTech, gasolina, 64 CV | 14,8 s, 159 km/h |
+| Peugeot Expert | Combi, gasolina, 136 CV, motor RFN | 11,0 s, 179 km/h |
+| Citroën Berlingo | 1.9 D atmosférico; 69 CV según Garaje | 17,1 s, 143 km/h |
+| Volkswagen Caddy | Gris, 2015, 1.9 | 12,9 s, 178 km/h |
+
+- **Aproximado:** desarrollos del cambio, reparto de pesos, resistencia al aire y agarre. No salen de una ficha oficial.
+- **Consumo:** 22 veces el real, para que haya que repostar.
+- **Caddy, por confirmar:** que se sepa, el 1.9 TDI se dejó de montar hacia 2010, así que año y motor no casan. Se ha supuesto 1.9 TDI de 105 CV. Modelo propio, hecho sin fotos: `node fuente/caddy.mjs`.
+- `node fuente/coches.mjs CARPETA_GARAJE` aligera los modelos de Garaje a unos 20.000 triángulos.

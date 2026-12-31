@@ -1,6 +1,8 @@
 # Aprendizajes
 
-Errores ya resueltos y límites encontrados, para no repetirlos.
-
-| Fecha | Qué pasaba | Causa | Solución |
-|---|---|---|---|
+- Un mensaje MQTT puede llegar partido en varias tramas de WebSocket. Hay que acumular antes de leer.
+- `COCHES['__proto__']` existe en JavaScript: lo que llega de fuera se comprueba con `Object.hasOwn`.
+- La cuenta atrás no puede depender de lo que tarde cada móvil en cargar: se fija un instante de salida al recibir la orden.
+- Las gasolineras se miden a lo largo de cada ruta, no en línea recta: a veces la próxima estaba en la carretera de al lado.
+- Los tramos cortos dentro de una glorieta hay que engancharlos al anillo; si no, la carretera se corta.
+- Repostando, el freno no debe meter la marcha atrás.
