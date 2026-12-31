@@ -9,7 +9,7 @@ export const COCHES={
  caddy:{n:'Volkswagen Caddy',mo:'1.9 TDI, 105 CV',com:'diésel',col:0x5f7180,cv:105,par:[[800,100],[1400,190],[1900,250],[2500,240],[3200,212],[4000,184],[4500,125],[4900,0]],tn:.45,turbo:.7,ral:800,max:4650,sube:4050,baja:1700,mar:[3.78,2.06,1.35,.97,.74],gf:3.65,m:1600,cda:.99,L:2.682,a:1.16,h:.65,tr:1.53,dep:60,g:.95,cil:4,caja:[1.80,4.41,1.83],ru:[.768,.317,1.42,-1.262],fa:[.62,.78,2.14],pi:[.76,.92,-1.95],te:[1.80,0,-1.45],al:[1.80,-1.86,1.3],pa:[.57,2.26],luz:0xffe9c8,nota:[420,500],car:'Mucho par: empuja con ganas en las cuestas.'}};
 export const GOMAS={calle:{n:'De calle',d:'Equilibradas',s:1,m:.74,t:.60},deporte:{n:'Deportivas',d:'Más agarre en seco, malas en mojado',s:1.12,m:.62,t:.52},lluvia:{n:'De lluvia',d:'Seguras cuando cae agua',s:.94,m:.88,t:.62},tierra:{n:'De rally',d:'Para atajar por el campo',s:.93,m:.76,t:.84}};
 /** Golpe, en m/s contra lo golpeado, a partir del cual el coche queda siniestro. */
-export const MATA=15.5;
+export const MATA=26;
 const curva=(c,r)=>{if(r<=c[0][0])return c[0][1];for(let i=1;i<c.length;i++)if(r<c[i][0]){const[a,b]=c[i-1],[d,e]=c[i];return b+(e-b)*(r-a)/(d-a)}return 0};
 export const tunBase=()=>({col:null,gomas:'calle',aleron:0,baca:0,faros:0,rally:0,llanta:'#c4cacd',alt:0});
 /** Estado y física. Paso fijo de 1/120 s. Modelo de dos ejes con reparto de pesos, círculo de rozamiento, motor, cambio y turbo. */
@@ -88,7 +88,7 @@ export class Fisica{
     for(const u of[L,0,-L]){const ox=s*u,oz=c*u,px=this.x+ox,pz=this.z+oz;
       for(const o of casasCerca(px,pz)){if(o.roto)continue;const dx=px-o.x,dz=pz-o.z,a=dx*o.c+dz*o.n,b=-dx*o.n+dz*o.c,hw=o.w/2,hd=o.d/2,qx=lim(a,-hw,hw),qz=lim(b,-hd,hd);let nx=a-qx,nz=b-qz,d=Math.hypot(nx,nz);if(d>=rr)continue;let pr;if(d<1e-4){const ix=hw-Math.abs(a),iz=hd-Math.abs(b);if(ix<iz){nx=Math.sign(a)||1;nz=0;pr=ix+rr}else{nx=0;nz=Math.sign(b)||1;pr=iz+rr}}else{nx/=d;nz/=d;pr=rr-d}const Nx=nx*o.c-nz*o.n,Nz=nx*o.n+nz*o.c;
         // el quitamiedos aguanta los roces y cede si le entras de frente
-        if(o.bi){const vn=(s*this.vx+c*this.vy)*Nx+(c*this.vx-s*this.vy)*Nz;if(vn<-8){o.roto=1;this.vx*=.84;this.vy*=.84;this.rompe=1;this.golpe=1;continue}}
+        if(o.bi){const vn=(s*this.vx+c*this.vy)*Nx+(c*this.vx-s*this.vy)*Nz;if(vn<-13){o.roto=1;this.vx*=.84;this.vy*=.84;this.rompe=1;this.golpe=1;continue}}
         this.x+=Nx*pr;this.z+=Nz*pr;gol(Nx,Nz,ox,oz,o.bi?.2:.42)}}
     // Troncos, postes y farolas: contra la caja del coche entera, no por puntos, que un tronco es estrecho. Si pega descentrado, el morro redondeado lo escupe hacia un lado y gira.
     {const hl=e.caja[1]/2,hw=rr;for(const t of troncos(this.x,this.z))for(let i=0;i<t.length;i+=3){const dx=t[i]-this.x,dz=t[i+1]-this.z,R=t[i+2];if(dx*dx+dz*dz>(hl+R+.6)**2)continue;const u=dx*s+dz*c,v=dx*c-dz*s,cu=lim(u,-hl,hl),cv=lim(v,-hw,hw);let nu=cu-u,nv=cv-v,d=Math.hypot(nu,nv),pr;if(d>=R)continue;if(d<1e-4){const a=hl-Math.abs(u),b=hw-Math.abs(v);if(a<b){nu=-Math.sign(u)||-1;nv=0;pr=a+R}else{nu=0;nv=-Math.sign(v)||-1;pr=b+R}}else{nu/=d;nv/=d;pr=R-d}
