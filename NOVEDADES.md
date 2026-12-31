@@ -1,5 +1,13 @@
 # Novedades
 
+## 1/1/2027 · La Puebla, a fondo
+
+- Dos carreras nuevas de una tirada: de la avenida a la Venta El Cruce, casi nueve kilómetros, y de vuelta hasta el Ayuntamiento.
+- Relieve con medio metro de detalle, el suelo con sus colores de verdad y cada casa con su altura y su azotea.
+- Los árboles, los coches aparcados y los pasos de cebra están donde están.
+- La iglesia, la ermita, el Ayuntamiento, la Torre de la Guardia, el embarcadero y la Venta El Cruce.
+- Fachadas con las maneras de cada barrio: rejas, balcones, zócalos y barandillas de azotea.
+
 ## 31/12/2026 · La Puebla del Río
 
 - Segundo mapa: el pueblo entero a tamaño real, con sus calles, sus casas, sus cuestas y el río.

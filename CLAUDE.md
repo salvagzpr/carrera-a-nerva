@@ -17,7 +17,7 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - Todo gratis y sin servidor propio. Lo que llega por la red se comprueba antes de usarlo.
 - La fluidez va antes que la imagen: nada pesado en un solo fotograma. Véase `docs/rendimiento.md`.
 - La rotonda de la Venta del Alto se conserva, con su control de policía: es un requisito.
-- Conservar `LICENCIAS.md` y los créditos de Ajustes. `datos/` deriva de OpenStreetMap (ODbL) y del Catastro.
+- Conservar `LICENCIAS.md` y los créditos de Ajustes. `datos/` deriva de OpenStreetMap (ODbL), del Catastro y del IGN (CC-BY 4.0).
 - Antes de publicar, pasar `docs/pruebas.md` y subir `C` en `sw.js`; si no, los móviles siguen con la versión anterior.
 - Con cada versión, entrada nueva arriba de `NOVEDADES.md`.
 - Tras cada cambio medianamente significativo, actualizar los `.md` y subirlos en el mismo turno.
@@ -27,7 +27,8 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
 - `docs/funcionamiento.md`: reglas, objetos y archivos.
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
-- `docs/puebla.md`: el segundo mapa, sus circuitos y cómo se regenera.
+- `docs/puebla.md`: el segundo mapa, sus circuitos y lo mirado en cada calle.
+- `docs/puebla-datos.md`: LiDAR, relieve y ortofoto de La Puebla, y cómo se regenera.
 - `docs/calles.md`: calle Pizarro y salidas, a tamaño real y casa por casa.
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
 - `docs/texturas.md`: fotos de suelo y fachadas, hojas y coches ligeros; cómo regenerarlas.
