@@ -1,5 +1,11 @@
 # Novedades
 
+## 31/12/2026 · Décima versión
+
+- Saltos por toda la carretera, con sus farolillos para verlos venir, y vuelos más largos.
+- Placas de turbo: pisa las flechas amarillas y sales disparado.
+- Dos gritos de salida nuevos.
+
 ## 31/12/2026 · Novena versión, retoque
 
 - Fuera la voz artificial del teléfono. Solo suena la grabada; el cuñado sale por escrito.
