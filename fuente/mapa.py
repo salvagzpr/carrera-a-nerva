@@ -3,7 +3,7 @@
 Uso: python3 fuente/mapa.py CARPETA_DATOS SALIDA
 Ejes del juego: x = este, z = sur, y = arriba. Metros de juego.
 """
-import json,sys,math,random
+import json,sys,math,random,os
 import numpy as np
 from collections import defaultdict
 from shapely.geometry import Polygon,box,Point,LineString
@@ -193,6 +193,18 @@ def elev(U):
     a=map_coordinates(H0,[U[...,1]/300,U[...,0]/300],order=1,mode='nearest')
     c=(U-np.array(NER))/50+30;b=map_coordinates(NH,[c[...,1],c[...,0]],order=1,mode='nearest');m=np.clip((np.minimum(c,60-c).min(-1))/8,0,1);return a*(1-m)+b*m
 HH=gaussian_filter(np.maximum(elev(U),-5),1.6)*VS
+# Cuestas de verdad alrededor de las salidas y de la meta: modelo del terreno del IGN de 5 m, muestreado cada 15 en 900 m de lado.
+# La altura respecto al punto central va a escala 1 cerca y baja poco a poco hasta la general.
+MDT={}
+if os.path.exists(D+'/mdt.txt'):
+    for l in open(D+'/mdt.txt'):
+        k,m,e,q=l.split();MDT[k]=np.array([AB.index(q[i])*64+AB.index(q[i+1]) for i in range(0,len(q),2)],float).reshape(61,61)/int(e)/2+float(m)
+for k,T_ in MDT.items():
+    c0=np.array(META if k=='ner' else M['st'][k],float);d_=np.hypot(*np.moveaxis(U-c0,-1,0));c=(U-c0)/15+30
+    loc=gaussian_filter(map_coordinates(gaussian_filter(T_,.7),[c[...,1],c[...,0]],order=1,mode='nearest'),.5);hc=float(gaussian_filter(T_,.7)[30,30]);ec=float(elev(c0[None])[0])
+    sv=lambda a,b,v:(lambda t:t*t*(3-2*t))(np.clip((v-a)/(b-a),0,1));w=1-sv(300,435,d_);G=VS+(.92-VS)*(1-sv(170,430,d_))
+    dh=w*(loc-hc)+(1-w)*(HH/VS-ec);dn_=d_<436;HH[dn_]=(VS*ec+G*dh)[dn_]
+    print('relieve real',k,'de',round(float(HH[d_<250].min()-VS*ec),1),'a',round(float(HH[d_<250].max()-VS*ec),1),'m respecto al centro')
 BZ=np.zeros((gz,gx),np.int8)
 # agua y zonas
 def poli(f):
