@@ -1,5 +1,11 @@
 # Novedades
 
+## 31/12/2026 · Octava versión
+
+- El siniestro total pide un porrazo gordo: de frente contra un muro, por encima de unos 94 km/h; antes, 56. Lo demás es un bollo y para adelante.
+- Con cada bollo, el cuñado opina: con voz y en pantalla.
+- El coche va más abajo en la pantalla, y se ve más carretera.
+
 ## 31/12/2026 · Séptima versión
 
 - Cuestas de verdad en las cinco salidas y en Nerva, con el modelo del terreno del IGN: en Nerva, casi 20 metros de desnivel alrededor de la meta; en La Puebla, la bajada al río.

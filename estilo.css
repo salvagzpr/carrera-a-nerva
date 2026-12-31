@@ -97,3 +97,4 @@ body[data-ped=pulgar] #pulgar .f,body[data-ped=facil] #pulgar .p{display:none}bo
 #hud :is(#bClaxon,#bAtras){right:auto;bottom:calc(94px + var(--sb));width:42px;height:42px;opacity:.72}#hud #bClaxon{left:var(--jv)}#hud #bAtras{left:calc(var(--jv) + 50px)}#hud #bClaxon svg{width:23px}#hud #bAtras svg{width:23px}#hud #bAtras small{font-size:10px}body.muerto #hud :is(#bClaxon,#bAtras,#reloj,#gas){opacity:.12}
 @media (min-width:1100px) and (pointer:fine){#hud{--jv:calc(16px + var(--sl))!important}}
 #reloj{opacity:1}#reloj svg{opacity:.38}#aguja{opacity:.9}#hud #bClaxon.pide{opacity:1}#hud :is(#bClaxon,#bAtras){background-color:#1d4c9ca0}#hud #bClaxon.pide{background-color:var(--al)}#hud #bClaxon.dale{background-color:var(--ro)}
+body[data-p=hud] #aviso.cu{box-shadow:none;background:#0f214640}body[data-p=hud] #aviso.cu b{font:800 16px/1.15 Overpass,sans-serif}
