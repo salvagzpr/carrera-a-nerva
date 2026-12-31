@@ -2,7 +2,7 @@
 
 Del 31/12/2026.
 
-- **Carrera de 12 a 15 minutos**, elegido por Salvador. Por eso el mapa va reducido.
+- **Carrera de 7 a 8 minutos**, pedido por Salvador el 31/12/2026; antes eran 12 a 15. Se redujo la escala del mapa de 0,27 a 0,095, y se mantuvo el tamaño de Nerva.
 - **Repositorio público**, aprobado por Salvador.
 - **Enanos de jardín:** se pidieron «enanos» a los que pitar. Se han hecho como figuras de jardín, para no convertir en blanco a personas.
 - **«Vaca» del coche:** se ha entendido como baca. La vaca animal es un objeto.
@@ -10,4 +10,7 @@ Del 31/12/2026.
 - **Compensar distancias activado:** hay 4 km de juego entre la salida más cercana y la más lejana.
 - **Sin cuentas ni servidor:** intermediarios públicos y conexión directa. Descartada la página de Claude: obliga a tener cuenta y no admite conexión directa.
 - **Diseño:** rótulos de calle de azulejo con una letra por pieza y botones con forma de señal de carretera.
-- **Descartado:** tráfico, daños y puentes, por rendimiento y por no alargar la primera versión.
+- **Aceptado el 31/12/2026:** paisaje por zonas, lugares, tráfico, clima, persecución, daños visibles, repetición, etapas, atajos y las dos vistas de tele.
+- **No aceptado:** cabezudos de feria, vista interior y radio.
+- **Caras de futbolistas en los enanos:** descartado; son personas reales y sería una burla.
+- **Detalle alto por defecto**, pedido por Salvador; quien vaya lento pone «Baja».

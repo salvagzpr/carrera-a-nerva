@@ -3,7 +3,7 @@
 ## Reglas
 
 - Gana quien antes llega a la plaza de Nerva. La corona es para quien más puntos lleva. Después se puede seguir dando vueltas por el pueblo.
-- **Compensar distancias** (activado): las salidas están a 20,5, 20,8, 22,1 y 24,7 km de juego. El tiempo del coche avanza en proporción, hasta un 20 % más, para quien sale más lejos. Se apaga en la sala.
+- **Compensar distancias** (activado): las salidas están a 7,4, 7,5, 7,9 y 8,9 km de juego. El tiempo del coche avanza en proporción, hasta un 25 % más, para quien sale más lejos. Se apaga en la sala.
 - **Igualar motores** (apagado): misma relación entre peso y potencia.
 - Se sale con medio depósito: hay que repostar al menos una vez. Sin gasolina se avanza a paso de persona o se llama a la grúa, que deja un 8 %.
 - Ciclo de 6 minutos: 3 de día y 3 de noche, con tres chaparrones. Lo marca el reloj de la carrera, igual para todos.

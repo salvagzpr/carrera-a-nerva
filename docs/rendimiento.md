@@ -8,3 +8,4 @@
 - La pantalla no se apaga durante la carrera, si el navegador lo admite.
 - Medido sin tarjeta gráfica, en un ordenador: simulación, 0,2 a 0,5 ms por fotograma; carga del mundo, 0,4 ms o menos en el 95 % y 19 ms en el peor paso, entrando en Nerva. **Falta medir en móviles de verdad.**
 - Medido el 31/12/2026 en la página publicada, con la tarjeta gráfica de un portátil: los últimos 1,9 km de juego hasta la meta, entrada en Nerva incluida, mediana de 12 a 18 ms y máximo de 28 ms. No se prepara ningún material nuevo por el camino (31 programas antes y después). Antes del calentamiento previo había parones de 566 ms al entrar en Nerva.
+- Memoria, medida en una carrera entera: unos 40 MB de datos, 9 de geometría y 77 de texturas, sin crecer. Unos 400.000 triángulos por fotograma. Disco: unos 4 MB en la caché del navegador.
