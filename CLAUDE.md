@@ -1,21 +1,32 @@
-# <Nombre del proyecto>
+# Carrera a Nerva
 
-> Normas comunes de los proyectos personales: leer antes el CLAUDE.md de salvagzpr/ops (privado). Si hay conflicto, prevalecen las de este archivo.
+Normas comunes de los proyectos personales: leer antes el `CLAUDE.md` de `salvagzpr/ops` (privado). Si hay conflicto, prevalecen las de este archivo.
 
-<Una o dos frases: qué es y para qué sirve.>
+Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cuatro calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales.
 
-- Publicado en: <dirección, o «sin publicar»>
-- Datos: <hoja privada, o «no guarda datos»>
-- Visibilidad: <privado, o público y por qué>
+- Publicado en: https://salvagzpr.github.io/carrera-a-nerva/
+- Datos: no guarda datos en ningún servidor. Preferencias, en el navegador de cada uno.
+- Visibilidad: público, porque GitHub Pages lo necesita. Aprobado por Salvador el 31/12/2026.
 
 ## Normas propias
-- <Lo que no se puede romper en este proyecto y por qué.>
-- Tras cada cambio medianamente significativo, actualizar los `.md` afectados y subirlos en el mismo turno, sin esperar a que se pida.
-- Un tema por archivo, menos de 200 líneas y a ser posible menos de 80. Todo `.md` nuevo se añade a este índice.
+
+- Sin nombres de amigos, ni de quién es cada coche o cada calle de salida.
+- Todo gratis y sin servidor propio. Lo que llega por la red se comprueba antes de usarlo.
+- La fluidez va antes que la imagen: nada pesado en un solo fotograma. Véase `docs/rendimiento.md`.
+- La rotonda de la Venta del Alto se conserva, con su control de policía: es un requisito.
+- Conservar `LICENCIAS.md` y los créditos de Ajustes. `datos/` deriva de OpenStreetMap (ODbL).
+- Antes de publicar, pasar `docs/pruebas.md` y subir `C` en `sw.js`; si no, los móviles siguen con la versión anterior.
+- Con cada versión, entrada nueva arriba de `NOVEDADES.md`.
+- Tras cada cambio medianamente significativo, actualizar los `.md` y subirlos en el mismo turno.
 
 ## Índice
+
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
-- `docs/funcionamiento.md`: qué hace y cómo está hecho.
+- `docs/funcionamiento.md`: reglas, objetos y archivos.
+- `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
+- `docs/coches.md`: física y ficha de cada coche, con lo confirmado y lo aproximado.
+- `docs/red.md`: partida en línea.
+- `docs/rendimiento.md`: cómo se evitan los parones.
 - `docs/decisiones.md`: decisiones y descartes, con su motivo.
-- `docs/aprendizajes.md`: errores resueltos, límites y trucos.
-- `docs/pruebas.md`: cómo probar antes de publicar.
+- `docs/aprendizajes.md`: errores resueltos.
+- `docs/pruebas.md`: cómo probar y resultados.

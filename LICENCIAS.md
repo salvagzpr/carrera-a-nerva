@@ -1,0 +1,26 @@
+# Licencias de terceros
+
+## Mapa
+
+`datos/mapa.json` y `datos/suelo.bin` son una base de datos derivada de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, y se ofrecen con la misma licencia: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se generan con `fuente/mapa.py`.
+
+El relieve procede de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), de Mapzen y Tilezen, con los [créditos de sus fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+
+## Coches
+
+Versiones aligeradas de los modelos de [Garaje](https://github.com/salvagzpr/garaje):
+
+- `modelos/406.glb`: derivado de [Peugeot 406 V6](https://sketchfab.com/3d-models/peugeot-406-v6-7cb921f0266d4a729e44ff69f7c0c730), de DR1KING100K, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- `modelos/p208.glb`: derivado de [Peugeot 208 3-Door 2012-2019](https://sketchfab.com/3d-models/peugeot-208-3-door-2012-2019-e564b1d9486d4c818b97b301303c08bf), de szymonpasterczyk, CC BY 4.0.
+- `modelos/berlingo.glb`: derivado de [Peugeot Partner 2004](https://sketchfab.com/3d-models/peugeot-partner-2004-188d3703aa2c4f9087a9efb75396c3b9), de DR1KING100K, CC BY 4.0.
+- `modelos/expert.glb` y `modelos/caddy.glb`: propios.
+
+La licencia es la que declaran sus autores; no se ha comprobado que toda la obra sea suya. Las marcas son de sus titulares; este proyecto no tiene relación con ellos.
+
+## Programas y letras
+
+- [three.js](https://threejs.org) y [meshoptimizer](https://github.com/zeux/meshoptimizer), MIT. Texto en `vendor/LICENSE-three.txt`.
+- [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), de Kazuhiko Arase, MIT.
+- Overpass y Alegreya SC, SIL Open Font License 1.1, tomadas de [Fontsource](https://fontsource.org).
+
+Todo lo demás (figuras, texturas, sonidos y código) es propio.

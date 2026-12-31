@@ -1,8 +1,5 @@
-# <Nombre del proyecto>
+# Carrera a Nerva
 
-<Qué es, en una frase.>
+Juego 3D de carreras de Sevilla a Nerva, para jugar entre amigos en el móvil: https://salvagzpr.github.io/carrera-a-nerva/
 
-Para Claude: empezar por [CLAUDE.md](CLAUDE.md).
-
-<!-- Al crear un proyecto con esta plantilla: 1) leer CLAUDE.md de salvagzpr/ops; 2) completar lo que va entre < >;
-3) borrar los .md que no se usen, también del índice; 4) añadir la fila en docs/inventario.md de ops; 5) borrar este comentario. -->
+Carreteras: © colaboradores de OpenStreetMap. Créditos: [LICENCIAS.md](LICENCIAS.md). Para Claude: empezar por [CLAUDE.md](CLAUDE.md).

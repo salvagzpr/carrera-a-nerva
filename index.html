@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Carrera a Nerva</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#10316e"><meta name="description" content="Carrera en 3D de Sevilla a Nerva por las carreteras reales, para jugar entre amigos en el móvil.">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="estilo.css?v=1">
+<link rel="preload" href="letras/overpass-latin-900-normal.woff2" as="font" crossorigin><link rel="preload" href="letras/alegreya-sc-latin-800-normal.woff2" as="font" crossorigin></head>
+<body data-p="carga">
+<canvas id="lienzo"></canvas><div id="polvoCapa"></div>
+<div id="carga"><b>Preparando la carretera…</b><i></i></div>
+
+<main id="menu">
+  <h1 id="titulo" class="az"></h1>
+  <section id="coche"><button id="cAnt" aria-label="Coche anterior"><svg viewBox="0 0 24 24"><path d="M16 3 6 12l10 9z"/></svg></button><div><h2 id="cNom"></h2><p id="cMot"></p><p id="cCar"></p></div><button id="cSig" aria-label="Coche siguiente"><svg viewBox="0 0 24 24"><path d="m8 3 10 9-10 9z"/></svg></button>
+  <dl id="barras"><dt>Punta</dt><dd><i></i></dd><dt>Arranque</dt><dd><i></i></dd><dt>Curva</dt><dd><i></i></dd><dt>Gasto</dt><dd><i></i></dd></dl></section>
+  <section id="sale"><h3>Sales desde</h3><div id="salidas"></div></section>
+  <section id="menuB"><label>Apodo <input id="nombre" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Cómo te llaman"></label><button id="bAmigos" class="flecha oro">Jugar con amigos</button><div class="unir"><input id="codigo" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" aria-label="Código de sala"><button id="bUnir">Unirse</button></div><button id="bSolo" class="flecha">Correr contra la máquina</button></section>
+  <button id="bVolver" class="flecha oro" hidden>Volver a la sala</button>
+  <nav id="util"><button id="bTun">Tunear</button><button id="bMapa">Mapa</button><button id="bAj">Ajustes</button></nav>
+</main>
+
+<main id="sala"><div class="lado"><h2>Sala</h2><div id="cod" class="az"></div><div id="qr"></div><button id="bComparte" class="flecha oro">Pasar el enlace</button><p id="red"></p></div>
+  <div class="lado"><ul id="gente"></ul><label class="tic"><input type="checkbox" id="o_comp"><span><b>Compensar distancias</b><small>Quien sale de más lejos corre un poco más</small></span></label><label class="tic"><input type="checkbox" id="o_igual"><span><b>Igualar motores</b><small>Misma potencia para el peso de cada coche</small></span></label>
+  <button id="bYa" class="flecha oro">Dar la salida</button><p id="espera"></p><button id="bTarde" class="flecha oro" hidden>Entrar en la carrera empezada</button><div class="dos"><button id="bCoche">Coche y salida</button><button id="bSaleSala">Salir de la sala</button></div></div></main>
+
+<div id="hud">
+  <div id="volante"></div><div id="aro" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="7"/><path d="M10 46h32a9 9 0 0 1 16 0h32M50 60v30" fill="none" stroke="#fff" stroke-width="7"/></svg></div>
+  <div id="arriba"><div id="pos"><b>1</b><i>/4</i></div><div id="datos"><span id="falta"></span><span id="tiempo"></span><span><b id="pts">0</b> pts</span></div></div>
+  <div id="guia" hidden><svg viewBox="0 0 24 24"><path d="M12 2 4 11h5v11h6V11h5z"/></svg><b></b><span></span></div>
+  <div id="gaso" hidden></div><div id="puntos"></div>
+  <canvas id="mini" aria-label="Mapa"></canvas>
+  <div id="reloj"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="esf"><stop offset="0" stop-color="#23282e"/><stop offset="1" stop-color="#0b0d10"/></radialGradient></defs><circle cx="100" cy="100" r="97" fill="#c9cfd3"/><circle cx="100" cy="100" r="92" fill="url(#esf)"/><g><path d="M30.4 150.5L40.1 143.5" stroke="#fff" stroke-width="4"/><text x="52.3" y="140.7" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">0</text><path d="M15.5 116.1L22.4 114.8" stroke="#fff" stroke-width="2.5"/><path d="M16.7 78.6L28.3 81.6" stroke="#fff" stroke-width="4"/><text x="42.9" y="91.3" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">40</text><path d="M33.7 45.2L39.1 49.6" stroke="#fff" stroke-width="2.5"/><path d="M63.4 22.2L68.5 33.0" stroke="#fff" stroke-width="4"/><text x="74.9" y="52.6" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">80</text><path d="M100.0 14.0L100.0 21.0" stroke="#fff" stroke-width="2.5"/><path d="M136.6 22.2L131.5 33.0" stroke="#ff5a1f" stroke-width="4"/><text x="125.1" y="52.6" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">120</text><path d="M166.3 45.2L160.9 49.6" stroke="#ff5a1f" stroke-width="2.5"/><path d="M183.3 78.6L171.7 81.6" stroke="#ff5a1f" stroke-width="4"/><text x="157.1" y="91.3" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">160</text><path d="M184.5 116.1L177.6 114.8" stroke="#ff5a1f" stroke-width="2.5"/><path d="M169.6 150.5L159.9 143.5" stroke="#ff5a1f" stroke-width="4"/><text x="147.7" y="140.7" fill="#fff" font-size="17" font-weight="700" text-anchor="middle">200</text></g></svg><i id="agujaR"></i><i id="aguja"></i><b id="kmh">0</b><small>km/h</small><em id="mar">1</em></div>
+  <div id="gas"><i></i><svg viewBox="0 0 24 24"><path d="M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17zM6 5v5h6V5zm9 6h2v6a1.500 1.500 0 0 0 3 0V9l-3-3 1-1 3.500 3.500V17a3 3 0 0 1-6 0v-4h-.5z"/></svg></div>
+  <div id="cargaBar"><i id="carga2"></i></div>
+  <button class="dir izq" data-pedal="izq" aria-label="Izquierda"><svg viewBox="0 0 24 24"><path d="M16 3 6 12l10 9z"/></svg></button><button class="dir der" data-pedal="der" aria-label="Derecha"><svg viewBox="0 0 24 24"><path d="m8 3 10 9-10 9z"/></svg></button>
+  <button id="bGas" data-pedal="gas" aria-label="Acelerador"><span></span></button><button id="bFreno" data-pedal="freno" aria-label="Freno"><span></span></button><button id="bMano" data-pedal="mano" aria-label="Freno de mano para derrapar"><svg viewBox="0 0 24 24"><path d="M3 20c2-7 6-11 12-12l-1-4 7 5-6 6-.5-4C9.500 11.500 6.500 15 6 20z"/></svg><small>Derrape</small></button>
+  <button id="bObjeto" aria-label="Usar objeto"><img id="obImg" alt=""><b id="obN"></b></button><button id="bClaxon" aria-label="Claxon"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l8 5V4L7 9zM17.500 8.500a5 5 0 0 1 0 7M20 6a9 9 0 0 1 0 12" /></svg></button>
+  <div id="peque"><button id="bPausa" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><button id="bCam" aria-label="Cambiar de cámara"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3zm9 2a4.500 4.500 0 1 0 .01 0z"/></svg></button><button id="bGrua" aria-label="Llamar a la grúa"><svg viewBox="0 0 24 24"><path d="M2 17V9h5l3 4 9-8 1.500 1.700L14 13v4zM6 17a2 2 0 1 0 .01 0zM13 17a2 2 0 1 0 .01 0zM19 6v7h2v2h-3V7z"/></svg></button></div>
+</div>
+<div id="cuenta"></div><div id="aviso" role="status"></div>
+
+<aside id="tunea" class="hoja" hidden><header><h2>Tunear</h2><button data-cierra>Listo</button></header><div id="tOpc" class="rueda"></div></aside>
+<aside id="ajustes" class="hoja" hidden><header><h2>Ajustes</h2><button data-cierra>Listo</button></header><div class="rueda">
+  <section><h3>Dirección</h3><div class="ops"><button data-a="man:arrastre"><b>Volante</b><small>Arrastrar el pulgar izquierdo</small></button><button data-a="man:flechas"><b>Flechas</b><small>Dos botones</small></button><button data-a="man:inclina"><b>Inclinar</b><small>Mover el móvil</small></button></div></section>
+  <section><h3>Acelerador</h3><div class="ops"><button data-a="auto:0"><b>Manual</b></button><button data-a="auto:1"><b>Solo</b><small>Acelera sin pulsar</small></button></div></section>
+  <section><h3>Imagen</h3><div class="ops"><button data-a="cal:auto"><b>Automática</b><small>Prima que vaya fluido</small></button><button data-a="cal:alta"><b>Alta</b></button><button data-a="cal:baja"><b>Baja</b></button></div></section>
+  <section><h3>Sonido</h3><div class="ops"><button data-a="mudo:0"><b>Con sonido</b></button><button data-a="mudo:1"><b>Sin sonido</b></button></div></section>
+  <section><h3>Pantalla</h3><div class="ops"><button id="bLleno"><b>Pantalla completa</b></button></div></section>
+  <section class="cred"><h3>Créditos</h3><p>Carreteras, calles y gasolineras: © colaboradores de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). Relieve: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">Mapzen Terrain Tiles</a>.</p><p>Modelos derivados con licencia CC BY 4.0: 406 y Berlingo, de DR1KING100K; 208, de szymonpasterczyk. Expert y Caddy, propios. Detalle en <a href="https://github.com/salvagzpr/carrera-a-nerva/blob/main/LICENCIAS.md" target="_blank" rel="noopener">las licencias</a>. Sin relación con las marcas.</p><p>Al jugar con amigos, el apodo y la posición en el juego pasan por servidores públicos gratuitos. No pongas datos personales en el apodo.</p></section></div></aside>
+<aside id="pausa" class="hoja" hidden><header><h2>Carrera</h2></header><div class="col1"><button id="pSeguir" class="flecha oro">Seguir</button><button id="pClas" class="flecha">Clasificación</button><button id="pMapa" class="flecha">Mapa</button><button id="pAj" class="flecha">Ajustes</button><button class="flecha aMenu">Dejar la carrera</button></div></aside>
+<aside id="fin" hidden><div><h2>Clasificación</h2><ol id="lista"></ol><p>La corona es para quien más puntos lleva.</p><div class="dos"><button id="seguir" class="flecha oro">Garbeo por Nerva</button><button id="otra" class="flecha">Otra carrera</button><button class="flecha aMenu">Volver</button></div></div></aside>
+<aside id="mapa" hidden><canvas></canvas></aside>
+<div id="gira"><svg viewBox="0 0 24 24"><path d="M2 8h13v9H2zM18 4a6 6 0 0 1 4 6h2l-3.500 4L17 10h2a3.500 3.500 0 0 0-2-3z"/></svg><b>Gira el móvil</b><span>La carretera se ve mejor en horizontal</span></div>
+<script src="vendor/qrcode.min.js"></script><script type="module" src="js/juego.js?v=1"></script>
+</body></html>
