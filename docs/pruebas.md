@@ -7,6 +7,7 @@ Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Pyth
 - `python3 pruebas/objetos.py`: dados, cada objeto, reserva, mirar atrás y flecha.
 - `python3 pruebas/carrera.py`: cinco carreras completas con piloto automático, una por coche.
 - `python3 pruebas/actualiza.py`: al publicar otra versión, el juego se pone al día antes del menú; sin red, abre con la guardada.
+- `python3 pruebas/cine.py`: presentación, en sala y contra la máquina.
 - `python3 pruebas/tele.py`: tele y dos móviles, con las dos vistas.
 - `node pruebas/intermediario.mjs` y `python3 pruebas/red.py` (también con `sinrtc`): sala, salida, objetos, corte de red, entrada tardía, abandono de quien organiza y mensajes basura.
 
@@ -14,4 +15,4 @@ Resultado del 31/12/2026, tercera versión: superadas todas. El piloto automáti
 
 Sin tarjeta gráfica, con cuatro ventanas, cada imagen tarda cerca de un segundo: las esperas de las pruebas son largas por eso. No lanzar otra cosa a la vez.
 
-Sin probar en esta versión: móviles reales, tele real, la música de SoundCloud, iPhone, inclinación, mando de consola y el sonido de oído.
+Sin probar en esta versión: móviles reales, tele real, iPhone, inclinación, mando de consola y el sonido de oído.
