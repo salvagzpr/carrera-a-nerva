@@ -1,6 +1,7 @@
 # Pendientes
 
-- La Puebla: que Salvador y los de allí digan qué calles no se parecen y si los circuitos gustan. Lo que falta está al final de `docs/puebla.md`.
+- La Puebla: que Salvador y los de allí digan qué calles no se parecen y si los circuitos gustan, sobre todo la recta del Cruce. Lo que falta está al final de `docs/puebla.md`.
+- La Puebla ampliada en móviles reales: fluidez y memoria. En el móvil la ortofoto va a 2.048 puntos y el suelo, sin la malla más fina.
 - Objetos de las cajas: Salvador va a dar la lista de los que quiere. No cambiarlos antes.
 - Gritos de salida con voz, si el amigo que puso la suya los graba.
 - Probar la tele con una real, y la foto y las repeticiones en el móvil.
@@ -11,6 +12,6 @@
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.
 - Icono en la aplicación Logos del móvil de Salvador: falta la línea `{"repo": "carrera-a-nerva"}` en `aplicaciones-android/logos/aplicaciones.json`. Al añadirla se publica al momento otra versión de Logos; esperar a que haya probado el juego y lo pida. Ya está en `notas-aplicaciones/catalogo.json` y en `ops/docs/inventario.md`.
-- `js/calles.js` ya no se usa (lo sustituye `js/frentes.js`): se puede borrar.
+- `js/calles.js` y `datos/puebla.bin` ya no se usan: se pueden borrar.
 - Un móvil no tenía ni motor ni música: confirmar con «Probar sonido» si queda arreglado y qué móvil es.
 - Oír en varios móviles reales si la música va a la vez.

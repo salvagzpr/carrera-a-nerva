@@ -20,3 +20,8 @@
 - **Catastro:** el servicio INSPIRE solo responde a peticiones hechas desde una pestaña de su propia web, y tarda más de un minuto por zona: lanzarlo sin esperar y consultar después.
 - **Tipo 6 de zona verde** se dibujaba como piscina por ser el último caso del sombreado. Al añadir un tipo, añadir su rama en `visteVerde()`.
 - **Casas negras a lo lejos** en una Intel UHD con Windows: la primera subida del lienzo de fachadas dejaba negras sus copias reducidas. `MU.repasa()` lo sube otra vez durante la carga.
+- **Tejados de La Puebla:** ponerlos al azar engaña. La nube LiDAR dice que casi todo son azoteas: mirar el dato antes de suponer la costumbre.
+- **Pared de una casa en cuesta:** el suelo se toma en cada pared, no en la casa entera; si no, la puerta queda a un metro de la acera (`cotaEdif(o, i)`).
+- **Coche aparcado más corto que el modelo:** al comprobar el hueco hay que usar los 4,4 m del modelo, no lo que mide el coche real.
+- **Gris no es verde:** para poner hierba según la ortofoto hay que pedir saturación además de verde; si no, crece en las plazas.
+- **Playwright** solo admite una ventana de prueba por proceso con `J(...)`; para otra, `b=A.b` o un proceso nuevo.

@@ -21,3 +21,5 @@ Del 31/12/2026.
 - **Gritos de salida**, `SALE` en `js/juego.js`: los eligió Salvador, los tres; no cambiarlos.
 - **Saltos y placas de turbo**, pedidos por Salvador el 31/12/2026, «tipo Mario Kart». Los objetos de las cajas los va a elegir él: esperar su lista.
 - 31/12/2026: el derrape pasa a la mano del volante. Descartados: botón propio (tapaba y pedía un tercer dedo), pulgar del gas a la izquierda (se soltaba el gas) y acelerar solo (no gustó).
+- **Carretera hasta la Venta El Cruce**, pedida por Salvador el 31/12/2026 como recta para acelerar. La venta está en el cruce de la A-8050 con la A-8053, a casi 7 km de la glorieta de salida: carrera de una tirada, en los dos sentidos. Descartada la ida y vuelta en una sola carrera: los dos sentidos se pisan y no se sabría por cuál va cada uno.
+- **La Puebla con LiDAR, ortofoto y relieve de 50 cm**, a petición de Salvador («full detalle»). Street View, solo para mirar: sus imágenes no se pueden reutilizar.
