@@ -2,6 +2,7 @@
 
 ## 31/12/2026 · Cuarta versión, retoques
 
+- El botón de derrape desaparece: acelerando, el pulgar a la izquierda. Claxon y mirar atrás, más pequeños y abajo. Con los pedales en botones, sigue.
 - Salida perfecta: acelera justo antes del «¡Arsa!».
 - Premio por pasar rozando al tráfico sin tocarlo.
 - Tejados que volaban por fuera de algunas casas, corregidos.
