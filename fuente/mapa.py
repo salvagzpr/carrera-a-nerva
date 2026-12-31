@@ -17,7 +17,8 @@ geo=lambda la,lo:(lo*KX-X0,la*KY-Y0)
 NER=M['plaza'];VEN=geo(37.6362,-6.1477)
 KS=[k for k in('pez','gan','jul','can','cad') if k in M['st']]
 META=(10026,50692)  # punto de la calle Pizarro donde está la meta
-CEN=[(NER,.655,1000)]+[(M['st'][k],.63,470) for k in KS]+[(VEN,.50,260)]
+# Los dos últimos grupos llevan a tamaño real la calle de la meta y el arranque de cada salida
+CEN=[(NER,.655,1000)]+[(M['st'][k],.63,470) for k in KS]+[(VEN,.50,260),(META,.40,150)]+[(M['st'][k],.274,150) for k in KS]
 ORI=np.array([33000.,26000.])
 def warp(p):
     p=np.asarray(p,float);q=(p-ORI)*S
@@ -319,7 +320,12 @@ def gas(n,i,s,margen=0):
                 if libre(q,.3):
                     F.append(dict(x=round(x,1),z=round(z,1),a=round(an,3),n=n));BG[int(x//40),int(z//40)].append(len(B));B.append(None);BP.append(q);return True
     return False
-for c in ven[:1]+ner[:1]:print('gasolinera',c[1],gas(c[1],c[2],c[3]))
+for c in ven[:1]+ner[:1]:
+    ok=gas(c[1],c[2],c[3]);q=Point(warp(c[4]))
+    for i in sorted(range(len(R)),key=lambda i:LineString(R[i]['p']).distance(q))[:40]:
+        if ok:break
+        if R[i]['c']<8:ok=gas(c[1],i,LineString(R[i]['p']).project(q))
+    print('gasolinera',c[1],ok)
 for c in sorted(cand,key=lambda c:c[0]):
     if c[0]>60 or not R[c[2]]['m'] or 'Venta del Alto' in c[1] or 'Nerva' in c[1]:continue
     l=LineString(R[c[2]]['p']).interpolate(c[3])
@@ -358,6 +364,28 @@ def medios(t):
     return p
 C0={k:tuple(M['st'][k]) for k in KS};C0['ner']=NER
 lugar=lambda p:min(C0,key=lambda k:math.dist(C0[k],p))
+# Edificios del Catastro (servicio INSPIRE, partes de edificio): planta y número de alturas reales alrededor de cada salida y de la meta
+def utm29(E,N):
+    a,f,k0=6378137.,1/298.257222101,.9996;n=f/(2-f);A=a/(1+n)*(1+n*n/4+n**4/64);x=N/(k0*A);y=(E-5e5)/(k0*A)
+    b=[n/2-2*n*n/3+37*n**3/96,n*n/48+n**3/15,17*n**3/480];d=[2*n-2*n*n/3-2*n**3,7*n*n/3-8*n**3/5,56*n**3/15]
+    u=x-sum(b[j]*math.sin(2*(j+1)*x)*math.cosh(2*(j+1)*y) for j in range(3));v=y-sum(b[j]*math.cos(2*(j+1)*x)*math.sinh(2*(j+1)*y) for j in range(3))
+    c=math.asin(math.sin(u)/math.cosh(v));return math.degrees(c+sum(d[j]*math.sin(2*(j+1)*c) for j in range(3))),-9+math.degrees(math.atan2(math.sinh(v),math.cos(u)))
+ZC=dict(pez=(767170,4147127),gan=(760505,4128213),jul=(765577,4142310),can=(768962,4140803),cad=(767882,4144248),ner=(716240,4174960));RC=dict(pez=230,gan=210,jul=170,can=210,cad=210,ner=330)
+ZL={k:geo(*utm29(*c)) for k,c in ZC.items()}
+def catastro():
+    par=defaultdict(list);k=None
+    for l in open(D+'/catastro.txt').read().split('\n'):
+        if l[:1]=='#':k=l[1:];continue
+        i,n,c=l.split('|');n=int(n)
+        if not n:continue
+        q=[tuple(map(int,a.split(','))) for a in c.split()];x,y=q[0];p=[(x,y)]
+        for a,b in q[1:]:x+=a;y+=b;p.append((x,y))
+        x0,y0=ZC[k];g=Polygon([geo(*utm29(x0+a/10,y0+b/10)) for a,b in p]).buffer(0)
+        if g.area>2:par[k,i,n].append(g)
+    for(k,i,n),g in par.items():
+        for q in trozos(unary_union([a.buffer(.06,join_style=2) for a in g]).buffer(-.06,join_style=2)):
+            if q.area>(11 if k in('ner','gan') else 20):yield k,n,q
+encat=lambda p:any(math.dist(ZL[k],p)<RC[k]-4 for k in ZL)
 ENT=[]
 for l in open(D+'/entorno.txt').read().split('\n'):
     q=l.split('|')
@@ -394,18 +422,19 @@ def edificio(p,lu,pl,tipo,nombre,uso):
         else:st=3
         ED.append([st,int(min(max(n,1),11)),q]);EP.append(q)
 for lu,q,p in ENT:
-    if q[0]=='B':edificio(p,lu,int(float(q[1])) if q[1].replace('.','').isdigit() else 0,q[2],q[3],q[5])
+    if q[0]=='B' and not encat(p[0]):edificio(p,lu,int(float(q[1])) if q[1].replace('.','').isdigit() else 0,q[2],q[3],q[5])
+for k,n,q in catastro():edificio(list(q.exterior.coords)[:-1],k,n,'','','')
 n0=len(ED);TE=STRtree(EP)
 for f in M['build']:
     if f[1] in('Ayuntamiento de Nerva','Parroquia de San Bartolomé'):continue
     q=poli(f[3])
-    if len(q)<3 or len(TE.query(Point(warp(np.array(Polygon(q).centroid.coords[0]))),predicate='intersects')):continue
+    if len(q)<3 or encat(q[0]) or len(TE.query(Point(warp(np.array(Polygon(q).centroid.coords[0]))),predicate='intersects')):continue
     edificio([(float(a),float(b)) for a,b in q],'ner',f[0] or 0,'',f[1],'')
 print('edificios con planta real',n0,'+',len(ED)-n0)
 TE=STRtree(EP);PEN=[prep(q) for q in EP]
 def dentro(x,z,no=-1):
     pt=Point(x,z);return [i for i in TE.query(pt,predicate='intersects') if i!=no]
-# cada fachada: 0 medianera, 1 a la calle, 2 a un patio o lateral
+# cada fachada: 0 medianera, 1 a la calle, 2 a un patio o lateral, 3 medianera que no se ve
 CAR=[]
 for i,(st,n,q) in enumerate(ED):
     q=Polygon(q.exterior);ED[i][2]=q
@@ -414,7 +443,8 @@ for i,(st,n,q) in enumerate(ED):
     fl=''
     for a,b in zip(c,c[1:]+c[:1]):
         L=math.dist(a,b) or 1;nx,nz=(b[1]-a[1])/L,-(b[0]-a[0])/L;m=((a[0]+b[0])/2+nx*.7,(a[1]+b[1])/2+nz*.7)
-        if dentro(*m,i):fl+='0'
+        ve=dentro(*m,i)
+        if ve:fl+='3' if any(ED[v][1]>=n and ED[v][0]==st for v in ve) else '0'   # 3: tapada del todo por la casa de al lado
         else:fl+='1' if len(TR.query(Point(m).buffer(4.6),predicate='intersects')) else '2'
     CAR.append((c,fl));BG_=q.bounds
     for x in range(int(BG_[0]//40),int(BG_[2]//40)+1):
@@ -496,7 +526,7 @@ print('vallas',len(VAL),'rótulos',len(ROT),'mobiliario',len(MOB))
 rn=0
 urbT=STRtree([q for q,_ in urb]);indT=STRtree([q for q,_ in ind])
 CS={k:warp(M['st'][k]) for k in M['st']}
-REA=[(warp(M['st'][k]),min(math.dist(warp(M['st'][k]),warp((M['st'][k][0]+410*math.cos(q),M['st'][k][1]+410*math.sin(q)))) for q in range(6))) for k in('jul','pez','cad') if k in M['st']]
+REA=[(warp(M['st'][k]),min(math.dist(warp(M['st'][k]),warp((M['st'][k][0]+410*math.cos(q),M['st'][k][1]+410*math.sin(q)))) for q in range(6))) for k in('jul','pez','cad') if k in M['st']]+[(warp(ZL[k]),min(math.dist(warp(ZL[k]),warp((ZL[k][0]+(RC[k]-12)*math.cos(q),ZL[k][1]+(RC[k]-12)*math.sin(q)))) for q in range(6))) for k in('gan','can','ner')]
 real=lambda x,z:any(math.dist((x,z),c)<r for c,r in REA)  # donde los edificios están todos en el mapa no se inventa ninguno
 def zona(x,z):
     if math.dist((x,z),gp)<760:return 'nerva'
