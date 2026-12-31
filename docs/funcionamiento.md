@@ -17,7 +17,7 @@
 
 Milano real (empuje), vaca retinta y platanito (se dejan detrás), manzanita (persigue), naranjas (tres), aceite (charco), albero (ciega a los de delante, 600 m), abanico (para un golpe), toro bravo (corre por la carretera hacia Nerva) y garrafa (un cuarto de depósito). Quien va detrás tiene más opciones de milano, toro y manzana.
 
-- **Dados:** al cogerlos se rompen y sale el objeto con su nombre. Con uno en la mano, el siguiente queda en reserva.
+- **Dados:** al cogerlos se rompen y sale el objeto con su nombre en una etiqueta pequeña, en la esquina superior izquierda; la explicación, solo la primera vez. En el centro tapaba la carretera: pedido por Salvador el 31/12/2026. Avisos nuevos, siempre en un borde. Con uno en la mano, el siguiente queda en reserva.
 - **Milano:** además, durante el empujón no frena el campo.
 - Prueba: `python3 pruebas/objetos.py`.
 
