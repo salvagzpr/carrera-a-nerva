@@ -1,5 +1,6 @@
 # Aprendizajes
 
+- La primera vez que se dibuja un material o una textura, la tarjeta gráfica puede pararse medio segundo. `calienta()` lo dibuja todo una vez en la pantalla de carga; `ren.compile` no basta.
 - Un mensaje MQTT puede llegar partido en varias tramas de WebSocket. Hay que acumular antes de leer.
 - `COCHES['__proto__']` existe en JavaScript: lo que llega de fuera se comprueba con `Object.hasOwn`.
 - La cuenta atrás no puede depender de lo que tarde cada móvil en cargar: se fija un instante de salida al recibir la orden.

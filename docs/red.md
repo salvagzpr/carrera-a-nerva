@@ -7,4 +7,5 @@
 - **Semilla:** enanos, policías y cajas salen igual en todos.
 - **Cortes:** reconexión sola. Se puede entrar con la carrera empezada.
 - **Privacidad:** viajan apodo, coche y posición del juego. Son servidores públicos: quien acierte el código puede entrar o mirar.
+- **Comprobado el 31/12/2026** en la página publicada, con los dos intermediarios reales y conexión directa entre dos ventanas del mismo ordenador. Falta entre redes distintas.
 - **Trampas:** no se controlan. Es un juego entre amigos.
