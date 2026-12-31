@@ -15,7 +15,7 @@ S=.095;VS=.235
 KX,KY,X0,Y0=88200,111000,-6.66*88200,37.24*111000
 geo=lambda la,lo:(lo*KX-X0,la*KY-Y0)
 NER=M['plaza'];VEN=geo(37.6362,-6.1477)
-CEN=[(NER,.642,1000)]+[(M['st'][k],.42,300) for k in('pez','gan','jul','can')]+[(VEN,.50,260)]
+CEN=[(NER,.642,1000)]+[(M['st'][k],.47,360) for k in('pez','gan','jul','can')]+[(VEN,.50,260)]
 ORI=np.array([33000.,26000.])
 def warp(p):
     p=np.asarray(p,float);q=(p-ORI)*S
