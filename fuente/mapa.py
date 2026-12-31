@@ -370,7 +370,7 @@ def utm29(E,N):
     b=[n/2-2*n*n/3+37*n**3/96,n*n/48+n**3/15,17*n**3/480];d=[2*n-2*n*n/3-2*n**3,7*n*n/3-8*n**3/5,56*n**3/15]
     u=x-sum(b[j]*math.sin(2*(j+1)*x)*math.cosh(2*(j+1)*y) for j in range(3));v=y-sum(b[j]*math.cos(2*(j+1)*x)*math.sinh(2*(j+1)*y) for j in range(3))
     c=math.asin(math.sin(u)/math.cosh(v));return math.degrees(c+sum(d[j]*math.sin(2*(j+1)*c) for j in range(3))),-9+math.degrees(math.atan2(math.sinh(v),math.cos(u)))
-ZC=dict(pez=(767170,4147127),gan=(760505,4128213),jul=(765577,4142310),can=(768962,4140803),cad=(767882,4144248),ner=(716240,4174960));RC=dict(pez=230,gan=210,jul=170,can=210,cad=210,ner=330)
+ZC=dict(pez=(766884,4146825),gan=(760478,4128349),jul=(765577,4142310),can=(768864,4140634),cad=(767882,4144248),ner=(716240,4174960));RC=dict(pez=188,gan=188,jul=170,can=188,cad=210,ner=330)
 ZL={k:geo(*utm29(*c)) for k,c in ZC.items()}
 def catastro():
     par=defaultdict(list);k=None

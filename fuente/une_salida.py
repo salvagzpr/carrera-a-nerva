@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Añade una salida a los datos del mapa: une las vías de la zona a la red ya elegida.
-Uso: python3 fuente/une_salida.py osm.json vias.txt CLAVE X Y osm_nuevo.json   (X, Y: metros reales desde 37,24 N 6,66 O)"""
+Uso: python3 fuente/une_salida.py osm.json vias.txt CLAVE X Y osm_nuevo.json [CALLE]   (X, Y: metros reales desde 37,24 N 6,66 O)"""
 import sys,json,math,heapq
 from collections import defaultdict
-src,vias,key,X,Y,out=sys.argv[1:7];X=float(X);Y=float(Y);M=json.load(open(src))
+src,vias,key,X,Y,out=sys.argv[1:7];CALLE=sys.argv[7] if len(sys.argv)>7 else "Salle";X=float(X);Y=float(Y);M=json.load(open(src))
 abrir=lambda f:[(f[0],f[1])]
 def pts(f):
     p=[(f[0],f[1])]
@@ -70,8 +70,8 @@ for k,(t,r,a,b,p) in enumerate(todo):
     G[a].append((b,c,k));G[b].append((a,c,k))
 # camino desde la salida hasta la red principal, siguiendo hasta Nerva
 def nombre(e):return tags[e[0]].split('|')[2]
-cand=[(math.dist(q,(X,Y)),n) for e in new+old if 'Salle' in nombre(e) for q,n in((e[4][0],e[2]),(e[4][-1],e[3]))]
-cerca=min((min(math.dist(q,(X,Y)) for q in e[4]),k) for k,e in enumerate(todo) if 'Salle' in nombre(e))[1];e=todo[cerca]
+cand=[(math.dist(q,(X,Y)),n) for e in new+old if CALLE in nombre(e) for q,n in((e[4][0],e[2]),(e[4][-1],e[3]))]
+cerca=min((min(math.dist(q,(X,Y)) for q in e[4]),k) for k,e in enumerate(todo) if CALLE in nombre(e))[1];e=todo[cerca]
 j=min(range(len(e[4])),key=lambda i:math.dist(e[4][i],(X,Y)));q=e[4][j]
 if 0<j<len(e[4])-1:
     n=nuevo(q);resto=[e[0],e[1],n,e[3],e[4][j:]];e[3]=n;e[4]=e[4][:j+1];new.append(resto)
