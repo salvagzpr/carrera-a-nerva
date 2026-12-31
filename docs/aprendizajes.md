@@ -19,3 +19,4 @@
 - El sombreado de las fachadas lee la franja por su número: usa `F0`, no un número escrito a mano.
 - **Catastro:** el servicio INSPIRE solo responde a peticiones hechas desde una pestaña de su propia web, y tarda más de un minuto por zona: lanzarlo sin esperar y consultar después.
 - **Tipo 6 de zona verde** se dibujaba como piscina por ser el último caso del sombreado. Al añadir un tipo, añadir su rama en `visteVerde()`.
+- **Casas negras a lo lejos** en una Intel UHD con Windows: la primera subida del lienzo de fachadas dejaba negras sus copias reducidas. `MU.repasa()` lo sube otra vez durante la carga.
