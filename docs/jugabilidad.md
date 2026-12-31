@@ -14,5 +14,7 @@
 - **Salida perfecta:** pisar el acelerador en los 1,25 s antes del «¡Arsa!» da un tirón y 50 puntos. Antes, ninguna penalización.
 - **Por los pelos:** pasar a menos de 1,15 m de un vehículo del tráfico, a más de 61 km/h y sin tocarlo, da un empujoncito y 25 puntos, una vez por vehículo. Medido con el piloto automático: seis en cinco minutos.
 - **Con objetos o solo correr** (`op.obj`): el segundo quita cajas, gatos, policías, persecución y gasolina. El tráfico se elige aparte. Lo decide quien organiza la sala.
+- **El cuñado:** cada golpe de más de 4,5 m/s que no sea siniestro saca una frase suya, con voz y en un cartel, como mucho cada 3,2 s (`frase()` en `js/copiloto.js`). Sale el cartel aunque el móvil no tenga voz.
+- **Cámara:** el coche va pegado abajo (`setViewOffset` de −0,085) y la cámara, algo más alta, para que no tape la carretera.
 - **Sin tráfico:** botón en el menú y casilla en la sala. Lo que se elige se recuerda.
 - **Carteles:** en carrera, fondo al 30-35 % y letra entera con sombra.
