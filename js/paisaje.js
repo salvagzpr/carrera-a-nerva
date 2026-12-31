@@ -1,5 +1,5 @@
 // Paisaje: hojas de los árboles, campos de cultivo, arrozales, mina en bancales, hierba, quitamiedos, tendidos, cortijos, puentes y pueblos.
-import * as T from '../vendor/three.min.js';import {M,base,zona,via,borde,alto,azar,mezcla,lim,suave,tapa,lejania,mina} from './mapa.js';import {FIG,Pieza,HITO} from './piezas.js';import {TX,GLSL} from './texturas.js';
+import * as T from '../vendor/three.min.js';import {CAJAS,M,base,zona,via,borde,alto,azar,mezcla,lim,suave,tapa,lejania,mina} from './mapa.js';import {FIG,Pieza,HITO} from './piezas.js';import {TX,GLSL} from './texturas.js';
 const PI=Math.PI,P=()=>new Pieza();
 export const UP={t:{value:0},cielo:{value:new T.Color(.6,.7,.8)},viento:{value:1}};
 // ---------- Atlas de hojas: manojos de ramas fotografiadas, palma, hierba, girasoles y cortezas ----------
@@ -33,7 +33,7 @@ export const ARBOL={
   eucalipto:()=>A().ramas(6.6,.24,2,abanico(6,.6,1.15,7.4,.35),{tx:.22,col:'#f3e7d6'}).copa(EUC,[.2,7.7,0],[1.5,2.3,1.5],20,1.2,'#ffffff',{gi:PI}).copa(EUC,[-.5,5.2,.3],[1.25,1.1,1.25],8,.95,'#ececec',{gi:PI}).geo(),
   naranjo:()=>{const a=A().ramas(1.5,.09,3,abanico(4,.85,.6,2.2),{col:'#a89a8a'}).copa(NAR,[0,2.4,0],[1.15,1.08,1.15],18,.74,'#ffffff');const p=P();for(let i=0;i<11;i++){const q=i*2.4,y=-.7+i*.13;p.bola(.052,'#ff9a20',{n:0,p:[Math.cos(q)*1.14*Math.sqrt(1-y*y*.6),2.4+y,Math.sin(q)*1.14*Math.sqrt(1-y*y*.6)]})}return a.malla(p.geo()).geo()},
   platanero:()=>A().ramas(3,.26,2,abanico(7,.7,2,5.2),{tx:.15,col:'#e6dfce'}).copa(ANC,[0,5.9,0],[2.7,2.5,2.65],34,1.42,'#ffffff').geo(),
-  jacaranda:()=>A().ramas(2.2,.19,3,abanico(6,.7,1.9,4.1),{tx:.3,tz:.2,col:'#b8ab9b'}).copa(EUC,[.1,4.5,0],[2.5,1.35,2.45],24,1.12,'#f2f7c8').geo(),
+  jacaranda:()=>A().ramas(2.2,.19,3,abanico(6,.7,1.9,4.1),{tx:.3,tz:.2,col:'#b8ab9b'}).copa(EUC,[.1,4.5,0],[2.5,1.35,2.45],24,1.12,'#f2f7c8').geo(),jacarandaflor:()=>{const g=ARBOL.jacaranda(),c=g.attributes.color,m=g.attributes.mece,p=g.attributes.position;for(let i=0;i<c.count;i+=6){if(!(m.getX(i)>0)||(i/6*7|0)%5==0)continue;for(let k=i;k<i+6;k++)c.setXYZ(k,c.getX(k)*1.75,c.getY(k)*.98,c.getZ(k)*4.6)}return g},
   ficus:()=>A().ramas(1.9,.5,3,abanico(8,.4,2.4,4.4),{col:'#c2bab0'}).copa(NAR,[0,4.9,0],[3.4,2.2,3.35],38,1.55,'#dfe8d8').geo(),
   cipres:()=>A().ramas(1.1,.14,3,[],{col:'#9a8c7c'}).copa(PIN,[0,1.9,0],[.72,1.4,.72],9,.82,'#a9b8a0').copa(PIN,[0,3.7,0],[.62,1.5,.62],9,.76,'#b4c3aa').copa(PIN,[0,5.3,0],[.4,1.2,.4],7,.56,'#bccab2').geo(),
   palmera:()=>{const a=A();for(let i=0;i<5;i++)a.tubo([Math.sin(i*.5)*.08,i*1.4-(i?0:.2),0],[Math.sin(i*.5+.5)*.08,i*1.4+1.4,0],.3-i*.024,.276-i*.024,3,'#d9c4a2',9);const g=a.g;for(let k=0;k<22;k++){const an=k*2.39996,ca=1.05-k/21*1.75,c=Math.cos(an),s=Math.sin(an),L=3.3-Math.abs(ca)*.5,w=.66,v=.6+.4*(k<12?1:.62);C1.set(k>17?'#cfc08a':'#ffffff').multiplyScalar(v);const pt=(t,l)=>{const d=.12+t*L*(1-.18*t*Math.max(0,ca)),y=7+ca*L*.62*t-t*t*(1.5+Math.abs(ca)*.5);return[c*d-s*l,y-Math.abs(l)*.34,s*d+c*l]};for(let i=0;i<4;i++){const t0=i/4,t1=(i+1)/4;for(const[l0,l1,v0,v1]of[[-w,0,.16,.48],[0,w,.48,.8]]){const e=[pt(t0,l0),pt(t1,l0),pt(t1,l1),pt(t0,l1)],uv=[[t0,v0+t0*t0*.24-.12],[t1,v0+t1*t1*.24-.12],[t1,v1+t1*t1*.24-.12],[t0,v1+t0*t0*.24-.12]];for(const q of[0,1,2,0,2,3]){g.p.push(...e[q]);g.n.push(c*.35-s*l0*.6,.85,s*.35+c*l0*.6);g.c.push(C1.r,C1.g,C1.b);g.u.push(...uvC(0,1,...uv[q]));g.m.push(q>0&&q<5?1:.3)}}}}return a.geo()},
@@ -43,7 +43,7 @@ export const ARBOL={
   junco:()=>A().mata([1,1],3,1.1,1.9,'#b7c98a',{d:.15}).geo(),
 };
 /** Árboles que de lejos se ven como un cartel que siempre mira a la cámara, con su propia foto. [ancho, alto] en metros. */
-export const LEJOS={encina:[7,5.6],olivo:[4.8,4],pino:[7.2,8.6],eucalipto:[5,10.6],naranjo:[3.2,3.8],jara:[3,1.7],platanero:[7.4,9.4],jacaranda:[6.8,6.6],ficus:[9,8],cipres:[2.4,7.2],palmera:[7,8.8]};
+export const LEJOS={encina:[7,5.6],olivo:[4.8,4],pino:[7.2,8.6],eucalipto:[5,10.6],naranjo:[3.2,3.8],jara:[3,1.7],platanero:[7.4,9.4],jacaranda:[6.8,6.6],jacarandaflor:[6.8,6.6],ficus:[9,8],cipres:[2.4,7.2],palmera:[7,8.8]};
 const LK=Object.keys(LEJOS),IX=4,IY=3;
 /** Fotografía cada árbol una vez, de frente y sin luz, y devuelve la textura de los carteles. */
 export function fotografia(ren,mapa){const n=256,rt=new T.WebGLRenderTarget(IX*n,IY*n,{generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,samples:4});rt.texture.colorSpace=T.SRGBColorSpace;const e=new T.Scene(),m=new T.MeshBasicMaterial({map:mapa,vertexColors:true,alphaTest:.4,side:T.DoubleSide}),c=new T.OrthographicCamera(),tm=ren.toneMapping,sh=ren.shadowMap.enabled;ren.toneMapping=T.NoToneMapping;ren.shadowMap.enabled=false;const cl=ren.getClearColor(new T.Color()),ca=ren.getClearAlpha();ren.setClearColor(0x3a4428,0);ren.setRenderTarget(rt);ren.clear();ren.autoClear=false;
@@ -84,8 +84,20 @@ Object.assign(FIG,{
 const NC=64,campo=new Uint8Array(NC*NC*4);{const r=azar(99);for(let i=0;i<NC*NC;i++)campo.set([r()*256,r()*256,r()*256,255],i*4)}
 const CA=Math.cos(.45),SA=Math.sin(.45),FX=78,FZ=52;
 export function cultivo(x,z){const u=(x*CA+z*SA)/FX,v=(-x*SA+z*CA)/FZ,i=Math.floor(u),j=Math.floor(v),t=campo[((j%NC+NC)%NC*NC+(i%NC+NC)%NC)*4]/255;return{t:t<.2?0:t<.42?1:t<.62?2:t<.8?3:4,bu:Math.min(u-i,1-u+i)*FX,bv:Math.min(v-j,1-v+j)*FZ,v:(v-j)*FZ}}
+/** Suelo de La Puebla: el color sale de la ortofoto (solo el suelo, sin casas, copas ni coches) y el grano, de las texturas de siempre según sea hierba, tierra o solería. */
+function visteFoto(m,U){const te=M.fotos.map(b=>{const t=new T.Texture(b);t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;return t}),ca=CAJAS.map(c=>new T.Vector4(...c));M.texFotos=te;
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{mojado:U.mojado,tCas:{value:te[0]},tLej:{value:te[1]},cCas:{value:ca[0]},cLej:{value:ca[1]},tSue:TX.tSue,tRel:TX.tRel});s.vertexShader='varying vec3 vP;varying vec3 vN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vN=normal;');
+  s.fragmentShader=`uniform float mojado;uniform sampler2D tCas,tLej;uniform vec4 cCas,cLej;varying vec3 vP;varying vec3 vN;${GLSL}
+float rh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}float rn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rh(i),rh(i+vec2(1,0)),f.x),mix(rh(i+vec2(0,1)),rh(i+vec2(1,1)),f.x),f.y);}vec3 nW=vec3(0.);\n`+s.fragmentShader.replace('#include <color_fragment>',`
+  { vec2 p=vP.xz,o=(vec2(rn(p*1.7),rn(p*1.7+31.))-.5);float dist=length(vP-cameraPosition),lj=smoothstep(12.,90.,dist),cer=1.-smoothstep(25.,75.,dist);
+    vec2 a=(p-cCas.xy)/cCas.zw,b=(p-cLej.xy)/cLej.zw,q=min(a,1.-a)*cCas.zw;float k=smoothstep(2.,14.,min(q.x,q.y));vec3 f=k>.99?texture2D(tCas,a+o*1.1/cCas.zw*cer).rgb:mix(texture2D(tLej,b+o*3.5/cLej.zw*cer).rgb,texture2D(tCas,clamp(a,0.,1.)).rgb,k);
+    float mx=max(f.r,max(f.g,f.b)),mn=min(f.r,min(f.g,f.b)),sat=(mx-mn)/max(mx,.01),ver=smoothstep(-.004,.03,f.g-f.r*.93)*smoothstep(.10,.24,sat)*smoothstep(1.05,1.3,f.g/max(f.b,.01)),gri=1.-smoothstep(.16,.34,sat);
+    vec3 gr=mix(mix(foto2(p*.27,2.,.35+.4*lj),foto2(p*.24,0.,.35+.4*lj),smoothstep(.35,.65,rn(p*.17))),foto2(p*.21,1.,.35+.4*lj),ver);gr=mix(gr,foto2(p*.42,7.,.3),gri*(1.-ver));vec2 rl=mix(relieve(p*.27,2.),relieve(p*.42,7.)*.6,gri);
+    vec3 c=f*.8*mix(vec3(1.),gr,mix(.8,.35,lj))*(.93+.14*rn(p*.35));nW=normalize(vN+vec3(rl.x,0.,-rl.y)*.8*cer);
+    float pen=smoothstep(.86,.62,vN.y);if(pen>.02){vec3 w=pow(abs(vN),vec3(4.));w/=w.x+w.y+w.z;c=mix(c,(foto2(vP.zy*.2,2.,.35)*w.x+foto2(vP.xy*.2,2.,.35)*w.z+foto2(p*.2,2.,.35)*w.y)*mix(vec3(.36,.27,.16),f,.45),pen);}
+    diffuseColor.rgb=c*(1.-mojado*.34);}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize((viewMatrix*vec4(nW,0.)).xyz);')};return m}
 /** Suelo con texturas de foto por capas: pasto, hierba, tierra, pizarra en las pendientes, losas en la ciudad; y encima surcos, trigales, girasoles, arrozal y bancales de mina. */
-export function visteSuelo(m,U){const t=new T.DataTexture(campo,NC,NC);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.NearestFilter;t.needsUpdate=true;m.onBeforeCompile=s=>{Object.assign(s.uniforms,{mojado:U.mojado,tCampo:{value:t},uCielo:UP.cielo,uT:UP.t,tSue:TX.tSue,tRel:TX.tRel});
+export function visteSuelo(m,U){if(M.fotos)return visteFoto(m,U);const t=new T.DataTexture(campo,NC,NC);t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=t.minFilter=T.NearestFilter;t.needsUpdate=true;m.onBeforeCompile=s=>{Object.assign(s.uniforms,{mojado:U.mojado,tCampo:{value:t},uCielo:UP.cielo,uT:UP.t,tSue:TX.tSue,tRel:TX.tRel});
   s.vertexShader='attribute vec4 zo;varying vec4 vZo;varying vec3 vP;varying vec3 vN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvZo=zo;vP=position;vN=normal;');
   s.fragmentShader=`uniform float mojado,uT;uniform sampler2D tCampo;uniform vec3 uCielo;varying vec4 vZo;varying vec3 vP;varying vec3 vN;${GLSL}
 float rh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}float rn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rh(i),rh(i+vec2(1,0)),f.x),mix(rh(i+vec2(0,1)),rh(i+vec2(1,1)),f.x),f.y);}

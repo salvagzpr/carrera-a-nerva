@@ -1,5 +1,5 @@
 // Lugares que se reconocen: Venta del Alto, puentes de Sevilla, iglesias de los pueblos, meta en Nerva y su feria.
-import * as T from '../vendor/three.min.js';import {M,base,alto,zona,via,borde,ruta,falta,azar,tapa,casasCerca,lim} from './mapa.js';import {FIG,HITO,Pieza} from './piezas.js';
+import * as T from '../vendor/three.min.js';import {M,base,alto,zona,via,borde,ruta,falta,azar,tapa,casasCerca,lim,MAPA_} from './mapa.js';import {FIG,HITO,Pieza} from './piezas.js';
 const PI=Math.PI,P=()=>new Pieza();
 /** Colores de carrocería corrientes en las carreteras españolas. */
 export const CHAPA=['#eef0ef','#c2c6c9','#868c91','#23262b','#1c2d4d','#701a1c','#d9d3c4','#3c4a44','#4f6f92','#a7a08f'];
@@ -17,7 +17,9 @@ Object.assign(FIG,{
   vallado:()=>{const p=P().caja(2.4,.06,.06,'#d5dadc',{p:[0,1.05,0]}).caja(2.4,.06,.06,'#d5dadc',{p:[0,.25,0]});for(let i=0;i<9;i++)p.cil(.02,.02,.8,'#d5dadc',{p:[-1.1+i*.275,.65,0],n:4});return p.caja(.06,1.05,.06,'#d5dadc',{p:[-1.18,.52,0]}).caja(.06,1.05,.06,'#d5dadc',{p:[1.18,.52,0]}).geo()},
 });
 /** De lejos, los coches parados pasan a un modelo de cuatro volúmenes. */
-export const LEJANO={m406:'turismo',mp208:'turismo',mberlingo:'furgon',mexpert:'furgon',mcaddy:'furgon'};
+/* en La Puebla hay más de dos mil coches aparcados: de lejos bastan seis cajas */
+Object.assign(FIG,{turismol:()=>new Pieza().caja(1.72,.6,4.15,'#ffffff',{p:[0,.58,0],n:0}).caja(1.5,.5,2.3,'#262c32',{p:[0,1.1,-.2],n:0}).caja(1.36,.05,1.6,'#ffffff',{p:[0,1.37,-.25],n:0}).caja(1.76,.5,.62,'#15171a',{p:[0,.27,1.3],n:0}).caja(1.76,.5,.62,'#15171a',{p:[0,.27,-1.3],n:0}).geo(),furgonl:()=>new Pieza().caja(1.82,1.25,3.1,'#ffffff',{p:[0,1.1,-.6],n:0}).caja(1.8,.62,1.3,'#ffffff',{p:[0,.78,1.5],n:0}).caja(1.7,.5,1,'#262c32',{p:[0,1.36,.95],n:0}).caja(1.86,.55,.64,'#15171a',{p:[0,.29,1.4],n:0}).caja(1.86,.55,.64,'#15171a',{p:[0,.29,-1.4],n:0}).geo()});
+export const LEJANO=MAPA_=='puebla'?{m406:'turismol',mp208:'turismol',mberlingo:'furgonl',mexpert:'furgonl',mcaddy:'furgonl'}:{m406:'turismo',mp208:'turismo',mberlingo:'furgon',mexpert:'furgon',mcaddy:'furgon'};
 export const modeloDe=(t,k)=>{k=Math.abs(k|0);return t=='turismo'?['m406','mp208'][k%2]:t=='furgon'?['mberlingo','mexpert','mcaddy'][k%3]:t};
 export const PARADOS={m406:60,mp208:60,mberlingo:24,mexpert:24,mcaddy:24,mesa:24,vallado:120};
 const letrero=(w,h,f,luz=.35)=>{const c=document.createElement('canvas');c.width=1024;c.height=Math.round(1024*h/w);f(c.getContext('2d'),c.width,c.height);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:luz}))};
@@ -48,3 +50,62 @@ let publico=null;export function ponMeta(x,z,yaw,w,texto){if(arco){G.remove(arco
   // cuadros en el suelo y público detrás de las vallas
   const cu=letrero(w*2,2.4,(g,W,H)=>{const n=H/4;for(let i=0;i*n<W;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?'#111':'#f4f4f0';g.fillRect(i*n,j*n,n,n)}},0);cu.rotation.x=-PI/2;cu.position.y=.13;cu.material.polygonOffset=true;cu.material.polygonOffsetFactor=-6;cu.material.polygonOffsetUnits=-6;arco.add(cu);
   arco.position.set(x,base(x,z),z);arco.rotation.y=yaw;G.add(arco)}
+// ---------- La Puebla del Río: lo que se reconoce, modelado a mano mirando cómo es (sin copiar ninguna foto) ----------
+/** Rótulo pintado en un plano. */
+function rotulo(w,h,f){const c=document.createElement('canvas');c.width=512;c.height=Math.max(32,Math.round(512*h/w));f(c.getContext('2d'),c.width,c.height);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshLambertMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.08}))}
+const letreroP=(w,h,t,fondo,letra)=>rotulo(w,h,(g,W,H)=>{g.fillStyle=fondo;g.fillRect(0,0,W,H);g.fillStyle=letra;g.textAlign='center';g.textBaseline='middle';let p=H*.72;do{g.font=`900 ${p}px Overpass,sans-serif`;p-=2}while(g.measureText(t).width>W*.93);g.fillText(t,W/2,H*.55)});
+const arcoP=(p,w,h,c,x,y,z,d=.06)=>p.caja(w,h-w/2,d,c,{p:[x,y+(h-w/2)/2,z]}).pon(new T.CylinderGeometry(w/2,w/2,d,14,1,false,-PI/2,PI),c,{p:[x,y+h-w/2,z],r:[-PI/2,0,0]});
+const LADC='#d8a578',ALB='#cf9634',BAR='#a5603f';
+const PUEBLA={
+  /** Fachada, torre y espadaña de la parroquia. x: a lo largo del muro de los pies, z: hacia la plaza. */
+  granada(){const p=P(),S='#dcc8a2',S2='#c9b288';p.caja(13.2,11.4,.3,S,{p:[0,5.7,-.05]}).caja(13.5,.28,.7,S2,{p:[0,11.4,0]}).caja(9.5,1.5,.5,S,{p:[-.6,12.2,-.2]}).caja(9.8,.22,.7,S2,{p:[-.6,13,-.2]});
+    // portada de albero y blanco, con su puerta de medio punto
+    p.caja(4.3,6.1,.22,'#f4ead0',{p:[.4,3.05,.2]});for(const s of[-1,1])p.caja(.55,5.5,.34,ALB,{p:[.4+s*1.75,2.75,.26]});p.caja(4.6,.4,.5,ALB,{p:[.4,5.8,.3]}).caja(3.4,.25,.45,'#f4ead0',{p:[.4,6.2,.28]});arcoP(p,2.5,4.6,ALB,.4,0,.34);arcoP(p,2,4.2,'#3b271a',.4,0,.4);p.caja(.9,1.3,.12,'#3f6fae',{p:[.4,7.4,.2]}).caja(1.15,1.55,.08,ALB,{p:[.4,7.4,.16]});
+    p.cil(1.05,1.05,.2,ALB,{p:[.4,9.4,.14],r:[PI/2,0,0],n:18}).cil(.78,.78,.24,'#23262b',{p:[.4,9.4,.16],r:[PI/2,0,0],n:18});
+    // torre
+    const tx=-6.2,tz=-2.3;p.caja(4.7,12.6,4.7,S,{p:[tx,6.3,tz]}).caja(5.2,.35,5.2,S2,{p:[tx,12.7,tz]}).caja(3.9,3.9,3.9,'#cf9c74',{p:[tx,14.8,tz]});for(const[dx,dz]of[[1,1],[1,-1],[-1,1],[-1,-1]])p.caja(.62,3.9,.62,'#ecd9b0',{p:[tx+dx*1.75,14.8,tz+dz*1.75]});
+    for(let k=0;k<4;k++){const g=new Pieza();arcoP(g,1.35,2.9,'#1d2024',0,13.3,2);const q=g.geo();q.rotateY(k*PI/2);q.translate(tx,0,tz);const a=q.attributes.color;p.l.push(q)}
+    p.caja(4.6,.3,4.6,'#ecd9b0',{p:[tx,16.9,tz]}).cil(1.45,1.55,1.7,'#cf9c74',{p:[tx,17.9,tz],n:8}).cil(1.8,1.8,.2,'#ecd9b0',{p:[tx,18.8,tz],n:8}).cono(1.55,3.1,'#4f78a8',{p:[tx,20.4,tz],n:8}).cil(.05,.05,1.5,'#22262a',{p:[tx,22.5,tz],n:5}).caja(.7,.06,.06,'#22262a',{p:[tx,22.8,tz]}).bola(.16,'#c9a13a',{p:[tx,21.95,tz]});
+    // espadaña del reloj
+    const ex=5.3;p.caja(2.3,4.4,.8,'#cf9c74',{p:[ex,13.5,-.3]}).caja(2.6,.2,1,'#ecd9b0',{p:[ex,11.6,-.3]}).caja(2.6,.2,1,'#ecd9b0',{p:[ex,15.7,-.3]}).cono(1.5,1.1,S2,{p:[ex,16.3,-.3],n:4,r:[0,PI/4,0]});arcoP(p,.95,1.7,'#1d2024',ex,13.8,.14);p.bola(.3,'#8a6a2c',{p:[ex,14.6,.2]}).cil(.62,.62,.08,'#f7f4ea',{p:[ex,12.7,.14],r:[PI/2,0,0],n:18}).caja(.05,.42,.03,'#1d2024',{p:[ex,12.86,.2]}).caja(.32,.05,.03,'#1d2024',{p:[ex+.12,12.7,.2]});return p.geo()},
+  /** Cuerpo central del Ayuntamiento, con su escalinata, balcón y reloj. */
+  ayunta(){const p=P(),T2='#ecd8b4';p.caja(11.4,9.4,1.5,LADC,{p:[0,4.7,.75]}).caja(11.9,.34,1.9,T2,{p:[0,9.4,.75]}).caja(6.6,1.5,1.2,LADC,{p:[0,10.3,.6]}).caja(7,.25,1.5,T2,{p:[0,11.1,.6]}).pon(new T.CylinderGeometry(1.7,1.7,.9,20,1,false,-PI/2,PI),LADC,{p:[0,11.2,.6],r:[-PI/2,0,0]}).cil(.95,.95,.1,'#f8f5ec',{p:[0,11.7,1.1],r:[PI/2,0,0],n:20}).caja(.07,.62,.03,'#1d2024',{p:[0,11.95,1.18]}).caja(.45,.07,.03,'#1d2024',{p:[.18,11.7,1.18]});
+    for(const x of[-5.4,-1.95,1.95,5.4])p.caja(.62,9.2,.3,'#c58a5c',{p:[x,4.6,1.6]});for(const x of[-3.65,0,3.65]){arcoP(p,2.1,3.7,T2,x,.35,1.52);arcoP(p,1.7,3.45,'#33231a',x,.35,1.58);p.caja(1.5,2.9,.1,T2,{p:[x,6.5,1.52]}).caja(1.15,2.6,.1,'#2a333a',{p:[x,6.45,1.58]}).caja(.06,2.6,.04,'#f1ead8',{p:[x,6.45,1.65]})}
+    p.caja(9.6,.2,1.1,T2,{p:[0,4.75,2.1]}).caja(9.6,.06,.06,'#1b1d1f',{p:[0,5.85,2.6]});for(let i=0;i<=38;i++)p.caja(.035,1,.035,'#1b1d1f',{p:[-4.75+i*.25,5.35,2.6]});for(let i=0;i<4;i++)p.caja(13-i*.7,.17,3.6-i*.75,i%2?'#e8ddc8':'#c58a5c',{p:[0,-.42+i*.17,2.6-i*.35]});for(const[x,c1]of[[-1.3,'#1f7a4a'],[0,'#d7a01e'],[1.3,'#1f4e9e']])p.cil(.03,.03,2.6,'#d9dcdd',{p:[x,6.2,3],n:5,r:[.5,0,0]}).caja(.9,1.3,.04,c1,{p:[x+.25,6.4,3.5]});return p.geo()},
+  /** Torre de la Guardia: ladrillo, tres cuerpos de arcos, balcón y jaula de hierro en lo alto. */
+  guardia(){const p=P(),R='#b06a48',T2='#cf9a72';p.caja(5.2,6.2,5.2,R,{p:[0,3.1,0]}).caja(5.5,.3,5.5,T2,{p:[0,6.3,0]}).caja(4.7,7,4.7,R,{p:[0,9.8,0]}).caja(6.3,.35,6.3,T2,{p:[0,13.4,0]}).caja(4.4,4.2,4.4,R,{p:[0,15.6,0]}).caja(5,.4,5,T2,{p:[0,17.8,0]});
+    for(let k=0;k<4;k++){const g=new Pieza();if(k==0)arcoP(g,1.3,2.6,'#2c2019',0,0,2.62);for(const y of[7,10.2])for(const x of[-.85,.85]){arcoP(g,1.3,2.35,T2,x,y,2.36);arcoP(g,1,2.15,'#bcd2e4',x,y+.05,2.4)}arcoP(g,3.1,3.4,T2,0,13.7,2.22);arcoP(g,2.7,3.15,'#bcd2e4',0,13.75,2.26);g.caja(6.2,.06,.06,'#1b1d1f',{p:[0,14.5,3.05]});for(let i=0;i<=20;i++)g.caja(.035,.95,.035,'#1b1d1f',{p:[-3.05+i*.305,14.05,3.05]});for(const s of[-1,1])g.caja(.5,6.8,.16,T2,{p:[s*2.15,9.8,2.4]});const q=g.geo();q.rotateY(k*PI/2);p.l.push(q)}
+    for(let i=0;i<8;i++){const a=i*PI/4;p.cil(.05,.05,1.9,'#1b1d1f',{p:[Math.cos(a)*.75,18.9,Math.sin(a)*.75],n:4})}return p.cil(.85,.95,.14,'#1b1d1f',{p:[0,19.8,0],n:10}).bola(.8,'#23262a',{p:[0,20.1,0],s:[1,.75,1]}).cil(.03,.03,1.2,'#1b1d1f',{p:[0,21.2,0],n:4}).geo()},
+  /** Ermita de San Sebastián: pilastras de albero, retablos de azulejo y espadaña. x a lo largo de la pared que da al norte. */
+  ermita(){const p=P(),A='#3f72b8';for(const x of[-5.6,-1.9,1.9,5.6])p.caja(.62,5.4,.26,ALB,{p:[x,2.7,.1]});p.caja(12.2,.3,.5,'#fdfbf5',{p:[0,5.45,.1]}).caja(12.2,.7,.16,A,{p:[0,.35,.08]});for(const x of[-3.75,0,3.75]){arcoP(p,2.5,2.5,A,x,.9,.08);arcoP(p,2.05,2.2,'#eef3f8',x,.98,.12);p.caja(.8,1.1,.05,'#d9a93a',{p:[x,1.95,.17]});arcoP(p,2.9,2.9,'#e6e0d0',x,.8,.03)}
+    p.caja(3,2.6,.6,'#fdfbf5',{p:[0,6.9,-.2]}).caja(3.3,.22,.8,ALB,{p:[0,8.2,-.2]}).pon(new T.CylinderGeometry(1.1,1.1,.6,16,1,false,-PI/2,PI),'#fdfbf5',{p:[0,8.3,-.2],r:[-PI/2,0,0]});arcoP(p,1.1,1.7,'#23262a',0,6,.13);p.bola(.32,'#8a6a2c',{p:[0,6.85,.2]}).cil(.03,.03,1,'#1b1d1f',{p:[0,9.8,-.2],n:4}).caja(.5,.05,.05,'#1b1d1f',{p:[0,9.95,-.2]});
+    // banco corrido de azulejo y reja, delante
+    p.caja(10.5,.55,.5,'#c99a62',{p:[0,.27,3.4]}).caja(10.6,.12,.62,A,{p:[0,.6,3.4]}).caja(10.4,.04,.04,'#1b1d1f',{p:[0,1.5,3.4]});for(let i=0;i<=34;i++)p.caja(.03,.85,.03,'#1b1d1f',{p:[-5.1+i*.3,1.08,3.4]});return p.geo()},
+  /** Venta El Cruce: nave baja granate con porche acristalado, terraza con pretil calado y una carpa blanca. x a lo largo de la A-8053. */
+  venta(){const p=P(),G='#8f2b24',G2='#a83a2e',B='#ece8df';p.caja(26.3,3.3,13.6,G,{p:[0,1.65,0]}).caja(26.9,.95,14.2,G2,{p:[0,3.4,0]}).caja(25.6,.1,12.9,'#7d8083',{p:[0,3.9,0]}).cil(.28,.28,2.6,'#1f2123',{p:[-9.5,5,3],n:8}).cil(.42,.42,.25,'#1f2123',{p:[-9.5,6.3,3],n:8}).cil(.03,.03,5,'#9aa0a3',{p:[-11.5,6.2,-4],n:4}).caja(1.6,.9,1.2,'#c9cdcc',{p:[4,4.4,-2]}).caja(1.3,.8,1.2,'#c9cdcc',{p:[7.5,4.35,1]});
+    // porche: paños blancos con ventana corrida
+    for(let i=0;i<6;i++){const x=-11+i*3.6;p.caja(3.3,2.7,.12,B,{p:[x,1.4,6.85]}).caja(2.8,1.05,.06,'#3a4850',{p:[x,1.75,6.93]});for(let k=0;k<4;k++)p.caja(.05,1.05,.04,B,{p:[x-1.05+k*.7,1.75,6.97]})}p.caja(1.5,2.4,.1,'#5a2016',{p:[10.6,1.2,6.86]}).caja(3.6,2,.1,'#c94c3a',{p:[11.2,1.6,6.83]});
+    // testero de la carretera, con dos ventanas de reja y la puerta
+    for(const z of[-4,.4])p.caja(.1,1.3,1.8,'#26323a',{p:[-13.2,1.7,z]}).caja(.06,1.5,2,'#d9dbd8',{p:[-13.17,1.7,z]});p.caja(.12,2.3,1.2,'#3b1712',{p:[-13.22,1.15,3.6]});
+    // terraza: pretil granate con celosía de barro
+    for(const[x,z,w,r]of[[-17,-6.6,8,0],[-21,-.3,12.6,PI/2],[-17,6,8,0]]){const c1=Math.cos(r),s1=Math.sin(r);p.caja(w,.45,.3,G,{p:[x,.22,z],r:[0,r,0]}).caja(w,.14,.36,G,{p:[x,1.12,z],r:[0,r,0]});for(let i=0;i<w/2.2;i++){const u=-w/2+.5+i*2.2;p.caja(.5,1.35,.4,G,{p:[x+c1*u,.67,z-s1*u],r:[0,r,0]})}for(let i=0;i<w/.42;i++){const u=-w/2+.2+i*.42;p.caja(.13,.62,.12,'#c2694a',{p:[x+c1*u,.75,z-s1*u],r:[0,r,0]})}}
+    // carpa y empalizada
+    const X=21;for(const[a,b]of[[-6,-4],[6,-4],[6,4],[-6,4],[0,-4],[0,4]])p.cil(.06,.06,2.7,'#dfe2e2',{p:[X+a,1.35,b],n:6});for(const s of[-1,1])p.caja(12.4,.06,4.6,'#f7f7f4',{p:[X,3.45,s*2.05],r:[s*.38,0,0]}).caja(12.4,.5,.05,'#f7f7f4',{p:[X,2.5,s*4.15]});for(let i=0;i<9;i++)for(let k=0;k<4;k++)p.caja(1.9,.16,.05,k%2?'#6b4a34':'#5a3d2a',{p:[15+i*1.95,.3+k*.32,8.4]});for(let i=0;i<10;i++)p.caja(.12,1.5,.12,'#4a3323',{p:[14.1+i*1.95,.7,8.36]});return p.geo()},
+  /** Embarcadero: pasarela con barandilla blanca y pantalán. z a lo largo, río adentro. */
+  pantalan(){const p=P();p.caja(1.7,.12,23,'#a99a84',{p:[0,-.55,11.5],r:[.085,0,0]});for(const s of[-1,1]){p.caja(.06,.06,23,'#eef0ef',{p:[s*.85,.5,11.5],r:[.085,0,0]}).caja(.05,.05,23,'#eef0ef',{p:[s*.85,.02,11.5],r:[.085,0,0]});for(let i=0;i<=12;i++)p.caja(.05,1.05,.05,'#eef0ef',{p:[s*.85,-i*1.9*.085+.95,.1+i*1.9]})}p.caja(11,.35,3,'#b3a48c',{p:[1.5,-1.55,24.5]}).caja(11.1,.18,3.1,'#4a4f52',{p:[1.5,-1.75,24.5]});for(const x of[-3.6,6.6])p.cil(.16,.16,5.5,'#5b6266',{p:[x,-.6,25.8],n:8}).cono(.2,.35,'#eef0ef',{p:[x,2.3,25.8],n:8});return p.geo()},
+  /** Tocón quemado, como los que quedan junto a la venta. */
+  tocon(){return P().cil(.5,.85,1.5,'#3a332c',{p:[0,.7,0],n:9}).cil(.12,.3,.9,'#4a4036',{p:[.22,1.75,.12],n:5,r:[.1,.4,-.12]}).cil(.1,.26,.6,'#352e28',{p:[-.26,1.65,-.05],n:5,r:[-.1,0,.16]}).cil(.08,.2,.45,'#4a4036',{p:[0,1.6,-.3],n:5,r:[-.2,0,0]}).cil(.1,.3,.7,'#352e28',{p:[.7,.25,.3],n:5,r:[0,0,-1.1]}).geo()}};
+/** Coloca los edificios singulares y los rótulos de La Puebla. */
+export function montaPuebla(grupo,mf,{fijo,tapa,solido}){
+  const pon=(n,x,z,a,y)=>{const m=new T.Mesh(PUEBLA[n](),mf);m.position.set(x,y,z);m.rotation.y=a;m.castShadow=true;m.receiveShadow=true;grupo.add(m);m.updateMatrixWorld();m.matrixAutoUpdate=false;return m},hijo=(m,o,x,y,z,a=0)=>{o.position.set(x,y,z);o.rotation.y=a;m.add(o);o.updateMatrix();m.updateMatrixWorld(true)};
+  pon('granada',221.15,-278.5,Math.atan2(-.989,.146),base(218,-278)+.02);
+  pon('ayunta',87.8,-102.8,Math.atan2(.0969,.9956),base(88,-99)+.5);
+  pon('guardia',171.6,-559.9,.21,base(168,-560)-.1);tapa({x:171.6,z:-559.9,a:-.21,w:5.3,d:5.3,f:5,s:9});
+  // la pared norte de la ermita va de (151,-512) a (162,-517)
+  pon('ermita',156.6,-514.6,Math.atan2(-.35,-.937),base(156,-517)+.02);
+  {const m=pon('venta',-7164.3,3881.3,Math.atan2(-.864,.502),base(-7175,3885)+.05);hijo(m,letreroP(13,1,'VENTA EL CRUCE','#a83a2e','#fff3dc'),-3,3.42,7.13);hijo(m,letreroP(7,1,'VENTA EL CRUCE','#a83a2e','#fff3dc'),-13.48,3.42,0,-PI/2);
+    const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),w=(x,z)=>[m.position.x+x*c+z*s,m.position.z-x*s+z*c],ob=(x,z,W,D)=>{const[X,Z]=w(x,z);tapa({x:X,z:Z,a:-m.rotation.y,w:W,d:D,f:1,s:9})};ob(0,0,26.4,13.8);ob(-17,-6.6,8,.4);ob(-21,-.3,.4,12.6);ob(-17,6,8,.4);
+    for(const[x,z]of[[-15,-4],[-18.5,-2.5],[-15.5,2.5],[-18.5,3.5]]){const[X,Z]=w(x,z);fijo('mesa',X,base(X,Z),Z,x,1,1);solido(X,Z,.6)}
+    const g=PUEBLA.tocon();for(let i=0;i<7;i++){const X=-7150+i*6.2+(i%3),Z=3850-i*5.4+(i%2)*1.5;if(borde(X,Z,6)<1.5)continue;const t=new T.Mesh(g,mf);t.position.set(X,base(X,Z)-.1,Z);t.rotation.y=i*1.7;t.scale.setScalar(.8+(i*7%5)*.12);t.castShadow=true;grupo.add(t);solido(X,Z,.8)}}
+  {const x=284.6,z=231,y=base(280,228);pon('pantalan',x,z,Math.atan2(18.5,13.5),y+.55)}
+}
