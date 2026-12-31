@@ -1,5 +1,5 @@
 // Partida en línea sin servidor propio. Los móviles se encuentran en dos intermediarios MQTT públicos y gratuitos y, si pueden, pasan a hablarse directamente (WebRTC).
-// Por la red solo viajan apodo, coche y posición en el juego. Lo que llega se trata como no fiable: se comprueba antes de usarlo.
+// Por la red solo viajan el coche elegido y la posición en el juego. Lo que llega se trata como no fiable: se comprueba antes de usarlo.
 const BR=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];const ENC=new TextEncoder(),DEC=new TextDecoder();
 const cad=s=>{const b=ENC.encode(s);return[b.length>>8,b.length&255,...b]};
 const paq=(t,c)=>{const l=[];let n=c.length;do{let d=n%128;n=n>>7;if(n)d|=128;l.push(d)}while(n);const u=new Uint8Array(1+l.length+c.length);u[0]=t;u.set(l,1);u.set(c,1+l.length);return u};

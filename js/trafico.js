@@ -18,19 +18,19 @@ const Q={};
 /** Actualiza los que están a la vista de los focos [[x,z],...]. mio: coche del jugador, o null en la televisión. */
 export function mueve(t,dt,fs,mio,suena){if(sem0==null)return;t=Math.max(0,t);if((lis-=dt)<0){lis=.3;cerca.length=0;for(const o of flota){donde(o,t,Q);if(Q.fin||t<8&&Q.fin)continue;if(fs.some(([x,z])=>Math.abs(Q.x-x)<430&&Math.abs(Q.z-z)<430)){if(!o.ve){o.ve=1;o.yaw=Q.yaw;o.y=null}cerca.push(o)}else o.ve=0}}
   for(const o of cerca){donde(o,t,o.q??={});const q=o.q;let fre=false;o.toca=Math.max(0,(o.toca||0)-dt);
-    if(mio){const dx=mio.x-q.x,dz=mio.z-q.z,s=Math.sin(q.yaw),c=Math.cos(q.yaw),al=dx*s+dz*c,la=dx*c-dz*s,d=Math.hypot(dx,dz);if(d<60){const mv=(Math.sin(mio.yaw)*s+Math.cos(mio.yaw)*c)*mio.vx,L=TIPO[o.tipo].l/2+2.4;if(o.toca>0||al>0&&al<L+4+q.v*.7&&Math.abs(la)<1.95&&mv<q.v-1.5){fre=true;if(!o.pita&&al<L+9&&!o.toca){o.pita=1;suena?.('pita',d)}}else if(al<-20)o.pita=0;
+    if(mio){const dx=mio.x-q.x,dz=mio.z-q.z,s=Math.sin(q.yaw),c=Math.cos(q.yaw),al=dx*s+dz*c,la=dx*c-dz*s,d=Math.hypot(dx,dz);if(d<60){const mv=(Math.sin(mio.yaw)*s+Math.cos(mio.yaw)*c)*mio.vx,L=TIPO[o.tipo].l/2+2.4,rs=Math.abs(Math.sin(mio.yaw-q.yaw)),rc=Math.abs(Math.cos(mio.yaw-q.yaw)),K=mio.e.caja,/* lo que ocupa el coche visto desde este vehículo: cruzado ocupa mucho más */an=TIPO[o.tipo].w/2+(rs*K[1]+rc*K[0])/2+.12;if(o.toca>0||al>0&&al<L+4+q.v*.7&&Math.abs(la)<an&&mv<q.v-(al<L+2.5?.2:1.5)){fre=true;if(!o.pita&&al<L+9&&!o.toca){o.pita=1;suena?.('pita',d)}}else if(al<-20)o.pita=0;
         // soplido al cruzarse
         const lado=al>0;if(o.lado!=null&&o.lado!=lado&&Math.abs(la)<9&&Math.abs(mio.vx*(Math.sin(mio.yaw)*s+Math.cos(mio.yaw)*c)-q.v)>12){suena?.('cruce',d,Math.abs(mio.vx)+q.v);if(Math.abs(la)<TIPO[o.tipo].w/2+1.75&&!o.toca&&Math.abs(mio.vx)>19)suena?.('roce',d)}o.lado=lado}else o.lado=null;
       // si os quedáis morro con morro, desaparece hasta que te alejes: nadie se queda encerrado
       if(d<9&&Math.abs(mio.vx)<3&&o.fr>.6){if((o.harto=(o.harto||0)+dt)>2)o.fan=1}else if(d>45){o.harto=0;o.fan=0}}
     // el parón local se recupera después poco a poco, sin que se note
-    o.fr=lim((o.fr||0)+(fre?3.2:-1.6)*dt,0,1);o.ret+=o.fr*dt*(o.lento||1);if(!fre&&o.ret>0&&o.fr==0)o.ret=Math.max(0,o.ret-dt*.22);
+    o.fr=lim((o.fr||0)+(fre?4.5:-1.6)*dt,0,1);o.ret+=o.fr*dt*(o.lento||1);if(!fre&&o.ret>0&&o.fr==0)o.ret=Math.max(0,o.ret-dt*.22);
     o.x=q.x;o.z=q.z;const y=base(q.x,q.z);o.y=o.y==null?y:o.y+(y-o.y)*Math.min(1,dt*12);const g=Math.atan2(Math.sin(q.yaw-o.yaw),Math.cos(q.yaw-o.yaw));o.yaw+=g*Math.min(1,dt*7);const l=TIPO[o.tipo].l*.32,s=Math.sin(o.yaw),c=Math.cos(o.yaw);o.pit=Math.atan2(base(q.x-s*l,q.z-c*l)-base(q.x+s*l,q.z+c*l),2*l);o.vx=q.v*(1-o.fr);o.frena=fre}}
 /** Vehículos con la forma que entiende Fisica.choca. */
 export function solidos(f){const l=[];for(const o of cerca){if(o.x==null||o.fan||Math.abs(o.x-f.x)>16||Math.abs(o.z-f.z)>16)continue;const t=TIPO[o.tipo],n=t.l>7?[-t.l/2+2.2,0,t.l/2-2.2]:[0];for(const u of n)l.push({x:o.x+Math.sin(o.yaw)*u,z:o.z+Math.cos(o.yaw)*u,y:o.y,yaw:o.yaw,vx:o.vx||0,e:{caja:[t.w,Math.min(4.4,t.l),t.h],m:t.m},tr:o})}return l}
 /** Desvío lateral que pide el tráfico de delante, para los pilotos automáticos: -1 a 1. */
 export function esquiva(f){const s=Math.sin(f.yaw),c=Math.cos(f.yaw);let q=0;for(const o of cerca){if(o.x==null||o.fan)continue;const dx=o.x-f.x,dz=o.z-f.z,al=dx*s+dz*c;if(al<-3||al>34)continue;const la=dx*c-dz*s,m=TIPO[o.tipo].w/2+f.e.caja[0]/2+.75;if(Math.abs(la)<m)q-=(la>=0?1:-1)*(m-Math.abs(la))*(1.1-al/40)}return lim(q,-1.6,1.6)}
-export const golpeado=(o,x,z)=>{o.toca=4.5};
+export const golpeado=o=>{o.toca=4.5;o.fr=1};
 // ---------- Persecución ----------
 /** Patrulla que sigue la estela del jugador. Cada móvil lleva la suya y manda a los demás dónde está. */
 export class Patrulla{constructor(x,z,yaw){Object.assign(this,{x,z,yaw,y:base(x,z),v:0,t:0,pillo:0,est:[],d:0,lejos:0,k:0})}
