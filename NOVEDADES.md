@@ -1,5 +1,19 @@
 # Novedades
 
+## 31/12/2026 · Quinta versión
+
+- Las salidas, en su tramo de calle: tres estaban a entre 150 y 400 metros. Gañanes, casa por casa; Pez Martillo, con sus dúplex blancos y sus tapias; Canal, con sus terrazas y toldos.
+- Entrada en Nerva con tapias de mampostería, olivos y postes, y la calle Pizarro entera.
+- Modo «Solo correr», sin cajas, gasolina ni policía. Se elige en el menú y en la sala.
+- Calidad de imagen media.
+- Otro grito de salida.
+- **Mandos fáciles, ahora los de serie:** el coche acelera solo. El pulgar derecho, en cualquier sitio de su mitad: mantener derrapa, un toque lanza el objeto y deslizar abajo frena. La palanca sigue en Ajustes, y con ella un golpe hacia arriba también lanza.
+- Correr sin tráfico, desde el menú y desde la sala.
+- La música va a la vez en todos los móviles de la sala.
+- La voz ya no canta giros ni curvas: suelta guasa en los porrazos, los trompos, los saltos y las multas.
+- El indicador de giro, más arriba. Los carteles dejan ver la carretera por detrás.
+- Sonido: vuelve solo si el móvil lo corta, suena en iPhone con el interruptor de silencio puesto y hay «Probar sonido» en Ajustes.
+
 ## 31/12/2026 · Cuarta versión, retoques
 
 - El botón de derrape desaparece: acelerando, el pulgar a la izquierda. Claxon y mirar atrás, más pequeños y abajo. Con los pedales en botones, sigue.
