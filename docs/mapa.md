@@ -5,6 +5,7 @@
 - **Origen:** consulta a Overpass (OpenStreetMap) del 31/12/2026 en el recuadro 37,24-37,76 N y 6,66-5,88 O, y relieve de Terrain Tiles. Los datos en bruto no se guardan aquí.
 - **Selección:** las mejores rutas desde las cinco calles, variantes por la N-630, la A-49 con Berrocal y Aznalcóllar, 300 m de calles en cada salida, y Nerva entera (1,15 km de radio).
 - **Escala:** 0,096 en general. Se amplía de forma gradual hasta cerca de 0,65 en Nerva (radio de 1 km), 0,63 en las salidas (470 m) y 0,50 en la Venta del Alto. Altura: 0,235. Además, a tamaño real en unos 60 m alrededor de la meta y de cada salida (los dos últimos grupos de `CEN`).
+- **Relieve de las salidas y de Nerva:** modelo digital del terreno de 5 m del IGN (servicio WCS `servicios.idee.es/wcs-inspire/mdt`, `Elevacion4258_5`), consultado el 31/12/2026. Cuadrados de 900 m, un punto cada 15, en `mdt.txt`: `clave mínimo escala alturas`. Hasta 170 m del centro la altura va a 0,92; de ahí a 430 m baja hasta la general (0,235). Antes, en Sevilla y La Puebla había un dato cada 300 m y todo salía llano. El servicio no responde fuera del navegador. Si falta `mdt.txt`, el mapa sale como antes.
 - **Curvas:** suavizadas, porque al reducir la escala saldrían a paso de peatón. En Nerva y en las salidas casi no se tocan.
 - **Cruces:** todo a nivel, sin puentes ni pasos elevados. Las autovías se dibujan con una sola calzada.
 - **Glorietas:** se rehacen como anillos. La de la Venta del Alto es la de la N-630 con la N-433, con radio de 24 m.

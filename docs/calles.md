@@ -14,6 +14,12 @@
 - El resto de casas de una y dos plantas de Nerva y La Puebla usan un surtido de 22 fichas (`SURT`), con rejas y balcones pintados.
 - **Añadir una calle:** una entrada en `EJES`. Para ver los edificios y sus metros, proyectar `datos/mapa.json` sobre el eje.
 
+## Alrededor de las casas
+
+- **Azoteas y tejados** (`reparteReal` en `js/mundo.js`): antena en dos de cada tres casas, chimenea, depósito, placa solar, parabólica y máquinas de aire. Se reparten al azar, siempre igual, a 175 m de las salidas y 330 de la meta; en calidad baja, a 90 y 150.
+- **Aparcamiento:** `plazas` en `EJES` pone asfalto con raya bajo cada coche: `aparca`, azul; `aparcab`, blanca. `pint` pone bordillo amarillo.
+- **Nerva:** hormigón en todas las calles a menos de 330 m de la meta, porque así se ve en Augusto, Pizarro y la plaza. Antes solo en Pizarro, y en los cruces se montaban dos colores. Postes con cable y barandilla de tubo en las calles en cuesta.
+
 ## Comprobado y aproximado
 
 - **Comprobado:** anchura de las casas, alturas, patios y manzanas (Catastro); orden, colores, zócalos y huecos de Pizarro entre −62 y 46 m, y de Gañanes entre −20 y 25 m (a la vista). Aspecto general de Pez Martillo, Canal, Julio César y San Juan de la Salle.
