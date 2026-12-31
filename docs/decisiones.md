@@ -16,3 +16,5 @@ Del 31/12/2026.
 - **Música con el reproductor de SoundCloud**, no con el archivo: la pista no es descargable y tiene los derechos reservados. Si su autor da el archivo y el permiso, puede guardarse en el juego y sonaría también sin red.
 - **Muerte por choque fuerte o precipicio**, pedida por Salvador: 3,6 s fuera y se reaparece en el sitio.
 - **Detalle alto por defecto**, pedido por Salvador; quien vaya lento pone «Baja».
+- **Lo que toca en las cajas, en una esquina:** en el centro tapaba la carretera. Pedido por Salvador tras jugar; la jugabilidad de la tercera versión les ha gustado mucho y hay que seguir por ahí.
+- **Edificios del Catastro** en las salidas y Nerva: el mapa abierto apenas los traía. Datos públicos, con su cita en `LICENCIAS.md`.

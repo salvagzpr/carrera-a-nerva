@@ -8,3 +8,4 @@
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.
 - Icono en la aplicación Logos del móvil de Salvador: falta la línea `{"repo": "carrera-a-nerva"}` en `aplicaciones-android/logos/aplicaciones.json`. Al añadirla se publica al momento otra versión de Logos; esperar a que haya probado el juego y lo pida. Ya está en `notas-aplicaciones/catalogo.json` y en `ops/docs/inventario.md`.
+- `js/calles.js` ya no se usa (lo sustituye `js/frentes.js`): se puede borrar.

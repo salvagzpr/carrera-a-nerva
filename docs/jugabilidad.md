@@ -11,3 +11,5 @@
 - **Copiloto (`js/copiloto.js`):** canta giros, curvas y sucesos con la voz en español del propio móvil. Si el móvil no tiene voz en español, calla. Se quita en Ajustes.
 - **Vibración:** golpes, campo, derrape cargado, saltos, dados, salida y meta. Se quita en Ajustes. En iPhone el navegador no la ofrece.
 - **Fiesta de llegada:** al llegar, el coche se para y salen en el cajón los que ya han llegado, en su orden; se actualiza si llega alguien más. A los seis segundos, la clasificación. `festeja()` y `cuadroFiesta()`. Quien ha llegado y está parado no estorba a los demás.
+- **Salida perfecta:** pisar el acelerador en los 1,25 s antes del «¡Arsa!» da un tirón y 50 puntos. Antes, ninguna penalización.
+- **Por los pelos:** pasar a menos de 1,15 m de un vehículo del tráfico, a más de 61 km/h y sin tocarlo, da un empujoncito y 25 puntos, una vez por vehículo. Medido con el piloto automático: seis en cinco minutos.
