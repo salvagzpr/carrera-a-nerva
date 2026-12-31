@@ -1,5 +1,9 @@
 # Novedades
 
+## 31/12/2026 · Novena versión, retoque
+
+- Fuera la voz artificial del teléfono. Solo suena la grabada; el cuñado sale por escrito.
+
 ## 31/12/2026 · Novena versión
 
 - Voz de verdad: 26 frases de un colega, tal cual las grabó, repartidas por lo que pasa en la carrera. En los golpes se turna con el cuñado.
