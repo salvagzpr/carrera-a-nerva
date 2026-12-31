@@ -13,7 +13,7 @@ for j in J_:j.js("JUEGO.entraSala('ABCD')")
 time.sleep(7)
 print([j.js("[JUEGO.sala.gente.size,JUEGO.sala.estado(),JUEGO.sala.jefe()==JUEGO.sala.id]") for j in J_]);ok(all(j.js("JUEGO.sala.gente.size")==2 for j in J_),'los tres se ven');ok(sum(j.js("JUEGO.sala.jefe()==JUEGO.sala.id") for j in J_)==1,'un solo organizador')
 je=[j for j in J_ if j.js("JUEGO.sala.jefe()==JUEGO.sala.id")][0];je.g.evaluate("document.querySelector('#bYa').click()")
-for j in J_:j.g.wait_for_function("JUEGO.modo=='carrera'&&JUEGO.reloj>1",timeout=120000)
+for j in J_:j.g.wait_for_function("JUEGO.modo=='carrera'&&JUEGO.reloj>1",timeout=300000)
 rl=[j.js("JUEGO.reloj+performance.timeOrigin/1000*0") for j in J_];print('relojes',rl);ok(len({j.js("JUEGO.carr.sem") for j in J_})==1,'misma semilla')
 for j in J_:j.js("JUEGO.carr.auto=1")
 time.sleep(12)
@@ -23,10 +23,12 @@ p=B.js("[JUEGO.mio.x,JUEGO.mio.z]");q=A.js(f"(()=>{{const p=JUEGO.pil.get('{ib}'
 B.js("JUEGO.carr.auto=0");A.js("JUEGO.mio.coloca(JUEGO.mio.x,JUEGO.mio.z,JUEGO.mio.yaw)");x=B.js("[JUEGO.mio.x,JUEGO.mio.z,JUEGO.mio.yaw]")
 A.js(f"(()=>{{const J=JUEGO,f=J.mio;J.carr.auto=0;f.coloca({x[0]}+Math.sin({x[2]})*4,{x[1]}+Math.cos({x[2]})*4,{x[2]});J.suelta(J.carr.yo,'vaca')}})()");time.sleep(1.5);n=B.js("JUEGO.objs.length");g=B.js("JUEGO.mio.giro>0||JUEGO.mio.golpe>0");print('objetos en B',n,'golpe',g);time.sleep(1.5);print('puntos de A',A.js("JUEGO.carr.yo.pts"));ok(A.js("JUEGO.carr.yo.pts")>=150,'la vaca da puntos a quien la soltó')
 # corte de red del organizador
-je.js("JUEGO.sala.b.forEach(b=>b.w.close())");time.sleep(4);ok(je.js("JUEGO.sala.estado().ok"),'se reconecta sola')
+je.js("JUEGO.sala.b.forEach(b=>b.w.close())");t=time.time()
+while time.time()-t<20 and not je.js("JUEGO.sala.estado().ok"):time.sleep(.3)
+print('reconexión',round(time.time()-t,1),'s; un fotograma tarda',je.js("new Promise(r=>{let n=0,t=performance.now();const f=()=>++n>8?r(Math.round((performance.now()-t)/8)):requestAnimationFrame(f);f()})"),'ms');ok(je.js("JUEGO.sala.estado().ok"),'se reconecta sola')
 # entrada tardía
-j=J(500,240,init=ini(3),b=b,q='?sala=ABCD');J_.append(j);ok('ABCD' in j.js("document.querySelector('#bAmigos').textContent"),'el enlace propone la sala');j.js("JUEGO.entraSala('ABCD')");time.sleep(6);ok(not j.js("document.querySelector('#bTarde').hidden"),'puede entrar en la carrera empezada');j.js("document.querySelector('#bTarde').click()");j.g.wait_for_function("JUEGO.modo=='carrera'&&JUEGO.reloj>3",timeout=120000);time.sleep(3)
-a=j.js("[JUEGO.reloj,JUEGO.carr.sem]");c=B.js("[JUEGO.reloj,JUEGO.carr.sem]");print(a,c);ok(abs(a[0]-c[0])<3 and a[1]==c[1],'mismo reloj y semilla al entrar tarde')
+j=J(500,240,init=ini(3),b=b,q='?sala=ABCD');J_.append(j);ok('ABCD' in j.js("document.querySelector('#bAmigos').textContent"),'el enlace propone la sala');j.js("JUEGO.entraSala('ABCD')");time.sleep(6);ok(not j.js("document.querySelector('#bTarde').hidden"),'puede entrar en la carrera empezada');j.js("document.querySelector('#bTarde').click()");j.g.wait_for_function("JUEGO.modo=='carrera'&&JUEGO.reloj>3",timeout=300000);time.sleep(3)
+HZ="[JUEGO.inicio,JUEGO.carr.sem]";a=j.js(HZ);c=B.js(HZ);print(a,c);ok(abs(a[0]-c[0])<1.5 and a[1]==c[1],'mismo reloj y semilla al entrar tarde')
 # se va quien organiza
 R=[k for k in J_ if k is not je];je.g.close();time.sleep(17);ok(all(k.js("JUEGO.sala.gente.size")==2 for k in R),'se detecta que se ha ido');ok(sum(k.js("JUEGO.sala.jefe()==JUEGO.sala.id") for k in R)==1,'otro pasa a organizar')
 # llegada

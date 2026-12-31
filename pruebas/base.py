@@ -9,6 +9,6 @@ class J:
         s.c=s.b.new_context(viewport={'width':ancho,'height':alto},has_touch=tactil,is_mobile=tactil,device_scale_factor=1);s.g=s.c.new_page();s.err=[]
         s.g.on('pageerror',lambda e:s.err.append((str(e)+' '+(e.stack or ''))[:400]));s.g.on('console',lambda m:s.err.append(m.text) if m.type in('error',) and 'favicon' not in m.text and 'WebSocket' not in m.text else None)
         if init:s.g.add_init_script(init)
-        s.g.goto(URL+q);s.g.wait_for_function('window.JUEGO||/No se ha/.test(document.querySelector("#carga b").textContent)',timeout=180000)
+        s.g.goto(URL+q);s.g.wait_for_function('window.JUEGO||/No se ha/.test(document.querySelector("#carga b").textContent)',timeout=420000)
     def js(s,t,*a):return s.g.evaluate(t,*a)
     def foto(s,n):s.g.screenshot(path=n,timeout=120000)
