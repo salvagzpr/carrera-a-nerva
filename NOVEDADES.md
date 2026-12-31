@@ -1,5 +1,11 @@
 # Novedades
 
+## 31/12/2026 · Cuarta versión, retoques
+
+- Salida perfecta: acelera justo antes del «¡Arsa!».
+- Premio por pasar rozando al tráfico sin tocarlo.
+- Tejados que volaban por fuera de algunas casas, corregidos.
+
 ## 31/12/2026 · Cuarta versión
 
 - La calle Pizarro y el arranque de las cinco salidas, a tamaño real: edificios del Catastro con sus alturas, y fachadas casa por casa con rejas, balcones, zócalos, tapias y tejados.
