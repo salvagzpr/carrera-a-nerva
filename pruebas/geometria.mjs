@@ -4,4 +4,4 @@ const m=await import(H+'js/mapa.js'),c=await import(H+'js/coche.js');await m.car
 for(const s in M.sal){const i=M.sal[s],v=m.via(M.nod[i*3],M.nod[i*3+1],20),r=m.ruta(v,1e6);ok(Math.hypot(r.at(-1)[0]-M.nod[M.meta*3],r.at(-1)[1]-M.nod[M.meta*3+1])<1,`${s} llega a Nerva, ${(M.dn(i)/1000).toFixed(1)} km de juego`);let dv=r.some(([x,z])=>Math.hypot(x-M.venta[0],z-M.venta[1])<40);console.log('      pasa por la rotonda de la Venta del Alto:',dv);
  let choca=0;for(const[x,z]of r)for(const o of m.casasCerca(x,z)){const dx=x-o.x,dz=z-o.z,a=dx*o.c+dz*o.n,b=-dx*o.n+dz*o.c;if(Math.abs(a)<o.w/2+1&&Math.abs(b)<o.d/2+1)choca++}ok(!choca,'sin casas en medio de la ruta')
  let gmax=0,L=0,u=0;const gs=[];for(let k=1;k<r.length;k++){L+=Math.hypot(r[k][0]-r[k-1][0],r[k][1]-r[k-1][1]);if(M.gas.some(g=>Math.hypot(g.x-r[k][0],g.z-r[k][1])<32)){gmax=Math.max(gmax,L-u);u=L;}}ok(gmax<5200&&L-u<7500,'mayor hueco sin gasolinera '+(gmax/1000).toFixed(1)+' km, tras la última '+((L-u)/1000).toFixed(1))}
-process.exit(mal>0)
+process.exit((mal>0)?1:0)
