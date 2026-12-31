@@ -13,4 +13,4 @@ Física propia: dos ejes con reparto de pesos, neumáticos con deriva y círculo
 - **Aproximado:** desarrollos del cambio, reparto de pesos, resistencia al aire y agarre. No salen de una ficha oficial.
 - **Consumo:** 22 veces el real, para que haya que repostar.
 - **Caddy, por confirmar:** el 1.9 TDI se vendió hasta 2010, así que año y motor no casan. Ficha: 13,3 s y 166 km/h. Se ha supuesto 1.9 TDI de 105 CV. Modelo propio, hecho sin fotos: `node fuente/caddy.mjs`.
-- `node fuente/coches.mjs CARPETA_GARAJE` aligera los modelos de Garaje a unos 20.000 triángulos.
+- `node fuente/coches.mjs CARPETA_GARAJE` aligera los modelos de Garaje a unos 20.000 triángulos, sin la carga ni la baca. Los actuales parten de la versión de Garaje del 31/12/2026 a las 01:49. **Si allí cambia un modelo, repetirlo y subir su `?v=`** en `js/coche.js` y `sw.js`.
