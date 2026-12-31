@@ -1,5 +1,9 @@
 # Novedades
 
+## 31/12/2026 · Novena versión
+
+- Voz de verdad: 26 frases de un colega, tal cual las grabó, repartidas por lo que pasa en la carrera. En los golpes se turna con el cuñado.
+
 ## 31/12/2026 · Octava versión
 
 - El siniestro total pide un porrazo gordo: de frente contra un muro, por encima de unos 94 km/h; antes, 56. Lo demás es un bollo y para adelante.

@@ -37,3 +37,7 @@ La licencia es la que declaran sus autores; no se ha comprobado que toda la obra
 - Overpass y Alegreya SC, SIL Open Font License 1.1, tomadas de [Fontsource](https://fontsource.org).
 
 Todo lo demás (figuras, sonidos y código) es propio.
+
+## Voces
+
+Las grabaciones de `voces/` son de un amigo de los autores, que ha dado permiso para usar su voz en este juego. **No se pueden reutilizar fuera de él.**
