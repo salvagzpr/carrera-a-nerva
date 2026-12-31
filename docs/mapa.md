@@ -15,3 +15,4 @@
 - **Gasolineras:** 21 reales, y las demás añadidas para que no haya más de 2,8 km de juego sin una.
 - **Barrancos:** rejilla `BZ` al final de `suelo.bin`, de −1 (cae) a 1 (sube), entre El Castillo de las Guardas y Nerva. Por encima de 0,2 en valor absoluto se considera sierra.
 - **Salida nueva:** `python3 fuente/une_salida.py osm.json vias.txt CLAVE X Y osm_nuevo.json`, y añadir la clave a `KS` en `mapa.py` y a `SALIDAS` en `js/juego.js`.
+- **Mover una salida:** `python3 fuente/mueve_salida.py osm.json nuevo.json CLAVE CALLE X Y`, descargar el Catastro alrededor, cambiar `ZC` y revisar su entrada en `EJES`. Si Overpass falla, la API de OpenStreetMap (`api/0.6/map.json?bbox=`) responde desde el navegador.

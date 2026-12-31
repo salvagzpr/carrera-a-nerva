@@ -18,3 +18,4 @@ Del 31/12/2026.
 - **Detalle alto por defecto**, pedido por Salvador; quien vaya lento pone «Baja».
 - **Lo que toca en las cajas, en una esquina:** en el centro tapaba la carretera. Pedido por Salvador tras jugar; la jugabilidad de la tercera versión les ha gustado mucho y hay que seguir por ahí.
 - **Edificios del Catastro** en las salidas y Nerva: el mapa abierto apenas los traía. Datos públicos, con su cita en `LICENCIAS.md`.
+- **Grito de salida**, `SALE` en `js/juego.js`: lo eligió Salvador; no cambiarlo.

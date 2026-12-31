@@ -15,3 +15,4 @@
 - Tercera versión publicada, en un portátil con gráfica integrada Intel UHD: 60 imágenes por segundo, mediana de 16,7 ms, 99 % por debajo de 26,4 y máximo de 40, en 1.844 imágenes. La calidad automática eligió el escalón más bajo. **Falta medir en móviles: en la segunda versión, Salvador vio tirones.**
 - Cuarta versión, sin tarjeta gráfica y con el procesador a una cuarta parte, comparada con la tercera en las mismas condiciones: 10 a 14 ms de juego y 19 a 23 de preparar el dibujo por imagen, casi igual. Con la calidad alta, entre un 1 % (Nerva) y un 48 % (Julio César) más de triángulos por los edificios del Catastro. Los edificios de cada parcela se levantan en tres pasos y las fachadas en cuatro, para no dar tirones. **Falta medir en móviles.**
 - Lienzo de fachadas: 2.048 × 4.096 puntos como mucho en el móvil, unos 43 MB de memoria gráfica.
+- Calidad: automática, alta, media (nitidez 1,35 y distancia 0,9) o baja.

@@ -18,6 +18,7 @@
 
 - **Volante fijo:** manda la distancia del dedo al centro del aro, con 24 px de margen al apoyar. El libre, que aparece bajo el dedo, sigue en Ajustes.
 - **Palanca:** el punto medio sigue al dedo, así que basta deslizar unos 30 px para pasar de acelerar a frenar. Los pedales separados siguen en Ajustes.
+- **Derrape en la palanca**, sin botón, pedido por Salvador el 31/12/2026 para ver más pantalla: acelerando, 32 px a la izquierda lo activa y volver 40 lo suelta. Mientras dura, el gas queda a fondo. El botón solo sale con los pedales en botones.
 - Con el dedo no se añade suavizado: antes había dos seguidos y se notaba retardo.
 
 ## Pasos de física

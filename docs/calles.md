@@ -2,7 +2,7 @@
 
 - La calle de la meta y el arranque de las cinco salidas van a escala 1:1; el resto del mapa sigue reducido (`docs/mapa.md`).
 - **Planta y alturas:** Catastro, servicio INSPIRE de partes de edificio, consultado el 31/12/2026: unos 4.200 edificios a menos de 170 a 330 m de cada punto.
-- **Fachadas:** `js/frentes.js`. Una ficha por casa en Pizarro y Gañanes, y una por tipo de bloque en las cuatro calles de Sevilla: color, zócalo, huecos, rejas, balcones, remate y tejado.
+- **Fachadas:** `js/frentes.js`. Una ficha por casa en Pizarro y Gañanes, y una por tipo de casa o bloque en las cuatro calles de Sevilla: color, zócalo, huecos, rejas, balcones, remate y tejado.
 - **Referencia:** vista a pie de calle de Google (imágenes de 2024 y 2026). Solo se ha mirado: el dibujo es propio, sin copiar fotos. **Sin números de portal ni nada que señale una casa.**
 
 ## Cómo funciona
@@ -16,5 +16,11 @@
 
 ## Comprobado y aproximado
 
-- **Comprobado:** anchura de las casas, alturas, patios y manzanas (Catastro); orden, colores, zócalos y huecos de Pizarro entre −62 y 46 m, y de Gañanes entre −20 y 48 m (a la vista).
+- **Comprobado:** anchura de las casas, alturas, patios y manzanas (Catastro); orden, colores, zócalos y huecos de Pizarro entre −62 y 46 m, y de Gañanes entre −20 y 25 m (a la vista). Aspecto general de Pez Martillo, Canal, Julio César y San Juan de la Salle.
 - **Aproximado:** medidas de los huecos, tramos más alejados, reparto exacto de comercios en Sevilla, posición de naranjos y coches aparcados, y anchura de las calzadas, algo mayor que la real para que quepan los coches.
+
+## Dónde empieza cada salida
+
+- Salvador dio las direcciones el 31/12/2026. Las salidas de Gañanes, Pez Martillo y Canal estaban a 150, 400 y 200 m; se movieron con `fuente/mueve_salida.py` y, en Pez Martillo, añadiendo antes sus calles con `fuente/une_salida.py`.
+- El punto es el tramo de calle, no una casa. **Quién sale de dónde y los números no se escriben en ningún sitio.**
+- **Entrada en Nerva:** Francisco López Real, Pelambre, Santa Ana, La Higuerita y Augusto llevan tapias de mampostería, olivos y postes donde no hay casas, como se ve en la calle. No está hecha casa por casa.
