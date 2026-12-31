@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Carrera a Nerva</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#10316e"><meta name="description" content="Carrera en 3D de Sevilla a Nerva por las carreteras reales, para jugar entre amigos en el móvil.">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="estilo.css?v=11">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="estilo.css?v=12">
 <link rel="preload" href="letras/overpass-latin-900-normal.woff2" as="font" crossorigin><link rel="preload" href="letras/alegreya-sc-latin-800-normal.woff2" as="font" crossorigin></head>
 <body data-p="carga">
 <canvas id="lienzo"></canvas><canvas id="gotas" hidden></canvas><div id="polvoCapa"></div>
@@ -11,7 +11,7 @@
   <h1 id="titulo" class="az"></h1>
   <section id="coche"><button id="cAnt" aria-label="Coche anterior"><svg viewBox="0 0 24 24"><path d="M16 3 6 12l10 9z"/></svg></button><div><h2 id="cNom"></h2><p id="cMot"></p><p id="cCar"></p></div><button id="cSig" aria-label="Coche siguiente"><svg viewBox="0 0 24 24"><path d="m8 3 10 9-10 9z"/></svg></button>
   <dl id="barras"><dt>Punta</dt><dd><i></i></dd><dt>Arranque</dt><dd><i></i></dd><dt>Curva</dt><dd><i></i></dd><dt>Gasto</dt><dd><i></i></dd></dl></section>
-  <section id="sale"><h3>Sales desde</h3><div id="salidas"></div></section>
+  <section id="sale"><div id="mapas"><button data-m="nerva"><b>A Nerva</b></button><button data-m="puebla"><b>La Puebla</b></button></div><h3>Sales desde</h3><div id="salidas"></div></section>
   <section id="menuB"><button id="bAmigos" class="flecha oro">Jugar con amigos</button><div class="unir"><input id="codigo" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Código" aria-label="Código de sala"><button id="bUnir">Unirse</button></div><button class="reco"><b></b><small></small></button><div class="par"><button class="modo"><b></b><small></small></button><button id="bTra" class="modoT"><b></b><small></small></button></div><button id="bSolo" class="flecha">Contra la máquina</button></section>
   <button id="bVolver" class="flecha oro" hidden>Volver a la sala</button>
   <nav id="util"><button id="bTun">Tunear</button><button id="bMapa">Mapa</button><button id="bAj">Ajustes</button><button id="bTele">Tele</button></nav>
@@ -19,7 +19,7 @@
 
 <main id="sala"><div class="lado"><h2>Sala</h2><div id="cod" class="az"></div><div id="qr"></div><button id="bComparte" class="flecha oro">Pasar el enlace</button><p id="red"></p></div>
   <div class="lado"><ul id="gente"></ul><label class="tic"><input type="checkbox" id="o_comp"><span><b>Compensar distancias</b><small>Quien sale de más lejos corre un poco más</small></span></label><label class="tic"><input type="checkbox" id="o_igual"><span><b>Igualar motores</b><small>Misma potencia para el peso de cada coche</small></span></label>
-  <label class="tic"><input type="checkbox" id="o_tra"><span><b>Tráfico</b><small>Coches, camiones y tractores por la carretera</small></span></label><button id="oReco" class="reco"><b></b><small></small></button><button id="oModo" class="modo"><b></b><small></small></button>
+  <label class="tic"><input type="checkbox" id="o_tra"><span><b>Tráfico</b><small>Coches, camiones y tractores por la carretera</small></span></label><button id="oCir" hidden><b></b><small></small></button><button id="oReco" class="reco"><b></b><small></small></button><button id="oModo" class="modo"><b></b><small></small></button>
   <button id="bYa" class="flecha oro">Dar la salida</button><p id="espera"></p><button id="bTarde" class="flecha oro" hidden>Entrar en la carrera empezada</button><div class="dos"><button id="bCoche">Coche y salida</button><button id="bSaleSala">Salir de la sala</button></div></div></main>
 
 <div id="hud">
@@ -63,5 +63,5 @@
 <aside id="fin" hidden><div><h2>Clasificación</h2><ol id="lista"></ol><p>La corona es para quien más puntos lleva.</p><div class="dos"><button id="seguir" class="flecha oro">Seguir rodando</button><button id="otra" class="flecha">Revancha</button><button id="bRepe" class="flecha">Mejores momentos</button><button id="bFoto" class="flecha">Foto</button><button class="flecha aMenu">Volver</button></div></div></aside>
 <aside id="mapa" hidden><canvas></canvas></aside>
 <div id="gira"><svg viewBox="0 0 24 24"><path d="M2 8h13v9H2zM18 4a6 6 0 0 1 4 6h2l-3.500 4L17 10h2a3.500 3.500 0 0 0-2-3z"/></svg><b>Gira el móvil</b><span>La carretera se ve mejor en horizontal</span></div>
-<script src="vendor/qrcode.min.js"></script><script type="module" src="js/juego.js?v=19"></script>
+<script src="vendor/qrcode.min.js"></script><script type="module" src="js/juego.js?v=20"></script>
 </body></html>

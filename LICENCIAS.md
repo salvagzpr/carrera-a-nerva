@@ -2,11 +2,11 @@
 
 ## Mapa
 
-`datos/mapa.json` y `datos/suelo.bin` son una base de datos derivada de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, y se ofrecen con la misma licencia: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se generan con `fuente/mapa.py`.
+`datos/mapa.json`, `datos/suelo.bin`, `datos/puebla.json` y `datos/puebla.bin` son una base de datos derivada de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, y se ofrecen con la misma licencia: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se generan con `fuente/mapa.py` y `fuente/pueblo.py`.
 
-La planta y las alturas de los edificios de las salidas y de Nerva proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. No tienen valor oficial.
+La planta y las alturas de los edificios de las salidas, de Nerva y de La Puebla del Río proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. No tienen valor oficial.
 
-El relieve de las salidas y de Nerva deriva del Modelo Digital del Terreno de 5 m del [Instituto Geográfico Nacional](https://www.ign.es) (CC BY 4.0, scne.es), transformado para el juego.
+El relieve de las salidas, de Nerva y de La Puebla del Río deriva del Modelo Digital del Terreno de 5 m del [Instituto Geográfico Nacional](https://www.ign.es) (CC BY 4.0, scne.es), transformado para el juego.
 
 El relieve procede de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), de Mapzen y Tilezen, con los [créditos de sus fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 

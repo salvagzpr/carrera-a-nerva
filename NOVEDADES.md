@@ -1,5 +1,12 @@
 # Novedades
 
+## 31/12/2026 · La Puebla del Río
+
+- Segundo mapa: el pueblo entero a tamaño real, con sus calles, sus casas, sus cuestas y el río.
+- Cuatro circuitos por vueltas: Casco antiguo, La Vega, El Cerro y Vuelta al pueblo.
+- Calles cortadas con talanqueras y público, y tiempo de cada vuelta.
+- En la sala, todos pasan solos al mapa de quien organiza.
+
 ## 31/12/2026 · Décima versión
 
 - Saltos por toda la carretera, con sus farolillos para verlos venir, y vuelos más largos.
