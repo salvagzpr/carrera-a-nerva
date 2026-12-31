@@ -1,5 +1,11 @@
 # Novedades
 
+## 31/12/2026 · Sexta versión
+
+- Derrape con el volante: con el gas pisado, gira hasta sacar el pulgar del aro. Hasta el borde, gira sin derrapar. Con flechas, dos toques; inclinando, inclinar de más.
+- El pulgar derecho vuelve a ser el gas: mantener acelera, golpe hacia arriba lanza el objeto, abajo frena. Acelerar solo queda en Ajustes.
+- Velocímetro pequeño y translúcido junto al volante, con el claxon y mirar atrás al lado. El centro de la pantalla queda libre.
+
 ## 31/12/2026 · Quinta versión
 
 - Las salidas, en su tramo de calle: tres estaban a entre 150 y 400 metros. Gañanes, casa por casa; Pez Martillo, con sus dúplex blancos y sus tapias; Canal, con sus terrazas y toldos.
