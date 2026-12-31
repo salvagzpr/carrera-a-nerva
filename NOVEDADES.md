@@ -1,5 +1,9 @@
 # Novedades
 
+## 31/12/2026 · Presentación de los personajes
+
+- Antes de la primera carrera, cada uno camina hasta su coche, se monta y arranca. Se puede saltar, y en Ajustes, repetir siempre o quitar.
+
 ## 31/12/2026 · Tercera versión
 
 - Suelos, fachadas y cortezas con texturas de fotografía, y árboles nuevos con ramas y hojas de foto.

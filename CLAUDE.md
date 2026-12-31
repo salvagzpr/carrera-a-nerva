@@ -11,6 +11,7 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cinco calles 
 ## Normas propias
 
 - Sin nombres de amigos, ni de quién es cada coche o cada calle de salida.
+- Sin fotos ni retratos de nadie: los personajes son muñecos.
 - Sin números de portal en el juego, el código ni los documentos.
 - La música es de su autor: se reproduce con el reproductor oficial de SoundCloud. No descargar ni copiar el audio al repositorio.
 - Todo gratis y sin servidor propio. Lo que llega por la red se comprueba antes de usarlo.
@@ -30,6 +31,7 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cinco calles 
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
 - `docs/texturas.md`: fotos de suelo y fachadas, hojas y coches ligeros; cómo regenerarlas.
 - `docs/siniestros.md`: golpes, muerte, reaparición y precipicios.
+- `docs/presentacion.md`: los personajes que se montan en su coche.
 - `docs/musica.md`: qué suena, cuándo y cómo cambiar el minuto.
 - `docs/jugabilidad.md`: tráfico, policía, daños, atajos, etapas y repetición.
 - `docs/tele.md`: pantalla partida y retransmisión.
