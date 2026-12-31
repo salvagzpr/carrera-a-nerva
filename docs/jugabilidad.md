@@ -18,3 +18,11 @@
 - **Cámara:** el coche va pegado abajo (`setViewOffset` de −0,085) y la cámara, algo más alta, para que no tape la carretera.
 - **Sin tráfico:** botón en el menú y casilla en la sala. Lo que se elige se recuerda.
 - **Carteles:** en carrera, fondo al 30-35 % y letra entera con sombra.
+
+## Voces grabadas
+
+- `voces/*.m4a`: 26 trozos de notas de voz de un amigo, con su permiso (31/12/2026). Solo se han cortado e igualado de volumen; la voz no está transformada. Los originales no se guardan aquí, ni su nombre.
+- Se dejó fuera lo que habla de su familia y de su vida.
+- `js/copiloto.js`: `D` es lo que dice cada una y `V`, en qué situación sale. En los golpes, una vez la grabación y otra el cuñado con la voz del móvil; en lo demás manda la grabación, y la voz del móvil cubre lo que no está grabado (salida, multa, reserva).
+- **Añadir una:** archivo en `voces/`, línea en `D`, situación en `V` y nombre en la lista de `sw.js`.
+- Los textos se sacaron con un transcriptor automático: conviene que alguien los repase de oído.
