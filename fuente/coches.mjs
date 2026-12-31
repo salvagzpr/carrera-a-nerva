@@ -8,8 +8,8 @@ const COL={plastico:0x303438,oscuro:0x1a1d20,negro:0x14171a,goma:0x212427,surco:
 // grupo de cada material
 const gr=m=>/^pintura/.test(m)?'pintura':/vidrio(coche|humo)?$/.test(m)&&m!='rojovidrio'?'vidrio':m=='faro'||m=='reflector'?'faro':m=='rojovidrio'||m=='ledrojo'?'piloto':m=='matricula'?'matricula':/llanta/.test(m)?'llanta':/cromo|espejo/.test(m)?'cromo':'mate';
 const PRES={pintura:9000,vidrio:900,faro:900,piloto:700,matricula:20,llanta:900,cromo:900,mate:5200,rmate:1100,rllanta:1500};
-const CFG={'406':{},p208:{},expert:{pl:0x62686c},berlingo:{pl:0x34383c},caddy:{pl:0x2c2f32}};
-for(const n in CFG){if(solo&&solo!=n)continue;let d;try{d=await io.read((n=='caddy'?'fuente':dir+'/modelos')+'/'+n+'.glb')}catch(e){console.log(n,'no está',e.message);continue}
+const CFG={'406':{},p208:{},expert:{pl:0x62686c},berlingo:{pl:0x34383c},caddy:{pl:0x2c2f32,k:1.9}};
+for(const n in CFG){if(solo&&solo!=n)continue;let d;try{d=await io.read(dir+'/modelos'+'/'+n+'.glb')}catch(e){console.log(n,'no está',e.message);continue}
   const G={};const box=new T.Box3();const nods=new Set();
   for(const nd of d.getRoot().listNodes()){const me=nd.getMesh();if(!me)continue;let nm=nd.getName();nods.add(nm);const M=new T.Matrix4().fromArray(nd.getWorldMatrix());
     if(nm=='carga'||nm=='baca')continue;/* la carga no se ve al correr y la baca es del tuneo */if(/bajos|vano|suspension|escape|motor|correa|bateria|aceite/i.test(nm)&&nm!='bajos')continue;
@@ -25,7 +25,7 @@ for(const n in CFG){if(solo&&solo!=n)continue;let d;try{d=await io.read((n=='cad
   const o=new Document(),bf=o.createBuffer(),sc=o.createScene(),ma={},no={};let tri=0;const RU={};
   for(const k of Object.keys(G)){if(k[0]!='r')continue;const w=k.split('|')[0];(RU[w]??=new T.Box3());for(const g of G[k]){g.computeBoundingBox();if(k.endsWith('mate'))RU[w].union(g.boundingBox)}}
   for(const k in G){const[nn,m]=k.split('|');let g=mergeGeometries(G[k]);let cen=null;if(nn[0]=='r'){if(nn!='rid')continue;cen=RU[nn].getCenter(new T.Vector3());g.translate(-cen.x,-cen.y,-cen.z)}
-    g=mergeVertices(g,1e-4);const pres=PRES[(nn[0]=='r'?'r':'')+m]||1000,obj=Math.min(g.index.count,pres*3);
+    g=mergeVertices(g,1e-4);const pres=(PRES[(nn[0]=='r'?'r':'')+m]||1000)*(nn[0]=='r'?1:CFG[n].k||1),obj=Math.min(g.index.count,pres*3);
     if(g.index.count>obj){const at=new Float32Array(g.attributes.position.count*3);at.set(g.attributes.normal.array);
       let[ix]=MeshoptSimplifier.simplifyWithAttributes(new Uint32Array(g.index.array),new Float32Array(g.attributes.position.array),3,at,3,[.25,.25,.25],null,obj,.03,[]);
       if(ix.length>obj*1.35){const w=mergeVertices((()=>{const z=new T.BufferGeometry();z.setAttribute('position',g.attributes.position);z.setIndex([...ix]);return z})(),1e-3);[ix]=MeshoptSimplifier.simplifySloppy(new Uint32Array(ix),new Float32Array(g.attributes.position.array),3,null,obj,.02)}

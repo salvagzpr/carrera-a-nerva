@@ -11,11 +11,11 @@ from shapely.affinity import rotate,translate
 from shapely.strtree import STRtree
 from scipy.ndimage import map_coordinates,gaussian_filter
 D,OUT=sys.argv[1:3];M=json.load(open(D+'/osm.json'));Z=json.load(open(D+'/zonas.json'));random.seed(7)
-S=.27;VS=.42
+S=.095;VS=.235
 KX,KY,X0,Y0=88200,111000,-6.66*88200,37.24*111000
 geo=lambda la,lo:(lo*KX-X0,la*KY-Y0)
 NER=M['plaza'];VEN=geo(37.6362,-6.1477)
-CEN=[(NER,.50,1000)]+[(M['st'][k],.30,330) for k in('pez','gan','jul','can')]+[(VEN,.36,260)]
+CEN=[(NER,.642,1000)]+[(M['st'][k],.42,300) for k in('pez','gan','jul','can')]+[(VEN,.50,260)]
 ORI=np.array([33000.,26000.])
 def warp(p):
     p=np.asarray(p,float);q=(p-ORI)*S
@@ -174,7 +174,7 @@ for s in('pez','gan','jul','can'):
 # ---------- Relieve ----------
 AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';dec=lambda s:np.array([AB.index(s[i])*64+AB.index(s[i+1])-40 for i in range(0,len(s),2)],float)
 H0=dec(M['H']).reshape(193,230);NH=dec(M['NH']).reshape(61,61)
-allp=np.array([q for e in R for q in e['p']]);lo=allp.min(0)-500;hi=allp.max(0)+500;CE=24
+allp=np.array([q for e in R for q in e['p']]);lo=allp.min(0)-500;hi=allp.max(0)+500;CE=16
 gx=int((hi[0]-lo[0])//CE)+1;gz=int((hi[1]-lo[1])//CE)+1;print('mundo',(hi-lo).round(),'rejilla',gx,gz)
 XX,ZZ=np.meshgrid(lo[0]+np.arange(gx)*CE,lo[1]+np.arange(gz)*CE);Q=np.stack([XX,ZZ],-1);U=unwarp(Q)
 print('error inversa',np.abs(warp(U)-Q).max())
