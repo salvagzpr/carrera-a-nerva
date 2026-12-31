@@ -7,3 +7,6 @@
 - Las gasolineras se miden a lo largo de cada ruta, no en línea recta: a veces la próxima estaba en la carretera de al lado.
 - Los tramos cortos dentro de una glorieta hay que engancharlos al anillo; si no, la carretera se corta.
 - Repostando, el freno no debe meter la marcha atrás.
+- Subir la agresividad en curva del piloto automático empeora a los rivales: con 0,78 la Expert iba fuera del asfalto el 30 % del tiempo. Para igualar la carrera se cambia su ritmo (`f.k`).
+- La caché guardada servía la versión vieja en la primera visita tras publicar, y en una sala podían mezclarse versiones. Ahora el arranque pregunta por `sw.js` y recarga antes del menú. Por eso hay que subir siempre `C` en `sw.js` y el `?v=` de `juego.js`.
+- Con la pantalla del ordenador apagada, Chrome dibuja un fotograma por segundo: las medidas de fluidez no valen; medir cada dibujo con `readPixels`.

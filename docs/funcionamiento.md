@@ -8,6 +8,7 @@
 - Se sale con medio depósito: hay que repostar al menos una vez. Sin gasolina se avanza a paso de persona o se llama a la grúa, que deja un 8 %.
 - Ciclo de 6 minutos: 3 de día y 3 de noche, con tres chaparrones. Lo marca el reloj de la carrera, igual para todos.
 - Pitar a menos de 34 m: enano 50, policía 100, policía de la Venta del Alto 250. Seguidos en menos de 14 s multiplican hasta por cinco. Atropellar resta 100; el enano sale volando y no le pasa nada.
+- Rivales de la máquina: ajustan su ritmo al del jugador, hasta un 24 % más rápido si van lejos y un 40 % más lento si se escapan. Cada uno busca ir algo por delante o por detrás.
 - Derrape: al sostenerlo se carga un tirón y da puntos.
 
 ## Objetos
