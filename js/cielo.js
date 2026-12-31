@@ -1,0 +1,34 @@
+// Día de 3 minutos, noche de 3 minutos y chaparrones que van y vienen. Todo depende del reloj de la carrera: los cuatro móviles ven lo mismo.
+import * as T from '../vendor/three.min.js';import {lim,suave} from './mapa.js';
+export const CICLO=360;
+/** Hora y tiempo para el segundo t de carrera. */
+export function clima(t){const h=((t+25)%CICLO)/CICLO,el=Math.sin(h*2*Math.PI)*62;/* altura del sol en grados */const c=t%CICLO,f=(a,b)=>suave(a,a+9,c)*(1-suave(b,b+11,c));const ll=Math.max(f(70,118),f(215,262),f(318,341)),nub=Math.max(suave(52,70,c)*(1-suave(126,140,c)),suave(198,215,c)*(1-suave(268,284,c)),suave(306,318,c)*(1-suave(344,356,c)));return{h,el,lluvia:ll,nubes:nub,noche:1-suave(-7,7,el)}}
+export class Cielo{constructor(esc,ren){this.esc=esc;
+  this.sol=new T.DirectionalLight(0xffffff,2);this.sol.castShadow=true;this.sol.shadow.mapSize.set(1024,1024);Object.assign(this.sol.shadow.camera,{left:-26,right:26,top:26,bottom:-26,near:1,far:160});this.sol.shadow.bias=-.0008;this.sol.shadow.normalBias=.06;esc.add(this.sol,this.sol.target);this.foco=new T.SpotLight(0xffe9c0,0,95,.7,1,.85);esc.add(this.foco,this.foco.target);this.hem=new T.HemisphereLight(0xffffff,0x807050,1);esc.add(this.hem);esc.fog=new T.FogExp2(0xbcd3e6,.0011);
+  this.u={alto:{value:new T.Color()},bajo:{value:new T.Color()},sol:{value:new T.Vector3()},csol:{value:new T.Color()},noche:{value:0},nubes:{value:0},t:{value:0},cn:{value:new T.Color()}};
+  this.dom=new T.Mesh(new T.SphereGeometry(4000,32,20),new T.ShaderMaterial({side:T.BackSide,depthWrite:false,fog:false,uniforms:this.u,vertexShader:'varying vec3 d;void main(){d=position;vec4 p=projectionMatrix*mat4(mat3(modelViewMatrix))*vec4(position,1.);gl_Position=p.xyww;}',
+   fragmentShader:`precision highp float;varying vec3 d;uniform vec3 alto,bajo,sol,csol,cn;uniform float noche,nubes,t;
+   float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+   void main(){vec3 v=normalize(d);float y=max(v.y,0.);vec3 c=mix(bajo,alto,pow(y,.48));float s=max(dot(v,sol),0.);c+=csol*(pow(s,900.)*4.+pow(s,24.)*.28+pow(s,4.)*.10)*(1.-nubes*.85);
+   if(noche>.05){vec2 q=v.xz/(abs(v.y)+.25)*60.;float e=h(floor(q));float r=length(fract(q)-.5);c+=noche*(1.-nubes)*step(.985,e)*smoothstep(.22,.0,r)*smoothstep(.02,.2,v.y);vec3 l=normalize(vec3(-sol.x,abs(sol.y)+.25,-sol.z));float m=dot(v,l);c+=noche*(1.-nubes*.8)*(smoothstep(.9992,.9995,m)*vec3(1.,.97,.86)+pow(max(m,0.),220.)*.18);}
+   if(v.y>.015){vec2 p=v.xz/(v.y+.12)*1.5+t*.006;float k=n(p)*.5+n(p*2.1)*.27+n(p*4.3)*.15+n(p*8.7)*.08;float a=smoothstep(.62-nubes*.5,.86-nubes*.42,k)*smoothstep(.015,.16,v.y);c=mix(c,cn*(1.06-.38*k),a*.9);}
+   gl_FragColor=vec4(c,1.);
+   #include <colorspace_fragment>
+   }`}));this.dom.frustumCulled=false;this.dom.renderOrder=-10;esc.add(this.dom);
+  // lluvia
+  const n=1400,P=new Float32Array(n*6);for(let i=0;i<n;i++){const x=Math.random()*36-18,y=Math.random()*16,z=Math.random()*36-18;P.set([x,y,z,x,y+.55,z],i*6)}const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));this.gota=new T.LineSegments(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},v:{value:new T.Vector3()},a:{value:0},c:{value:new T.Color()}},vertexShader:'uniform float t;uniform vec3 v;void main(){vec3 p=position;float e=step(.5,fract(float(gl_VertexID)*.5));float b=p.y-e*.55;b=mod(b-t*19.,16.);vec2 q=mod(p.xz-v.xz+18.,36.)-18.;p=vec3(q.x,b+e*.55-3.,q.y);p.xz+=vec2(.05,.03)*e;gl_Position=projectionMatrix*viewMatrix*vec4(p+v,1.);}',fragmentShader:'uniform float a;uniform vec3 c;void main(){gl_FragColor=vec4(c,a);}'}));this.gota.frustumCulled=false;this.gota.renderOrder=20;this.gota.visible=false;esc.add(this.gota);
+  // reflejo de la chapa
+  const s=new T.Scene();const dg=new T.Mesh(new T.SphereGeometry(30,32,16),new T.ShaderMaterial({side:T.BackSide,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 d;void main(){vec3 v=normalize(d);vec3 c=v.y>0.?mix(vec3(.95,.97,1.),vec3(.28,.5,.85),pow(v.y,.5)):mix(vec3(.42,.38,.3),vec3(.16,.14,.12),-v.y);c+=vec3(3.,2.7,2.2)*pow(max(dot(v,normalize(vec3(.5,.7,.4))),0.),60.);gl_FragColor=vec4(c,1.);}'}));s.add(dg);const p=new T.PMREMGenerator(ren);this.env=p.fromScene(s,.02).texture;p.dispose();this.mojado=0;this.c=[0,1,2,3].map(()=>new T.Color())}
+ /** Coloca el sol, las luces y la niebla. cam: cámara; f: coche. */
+ pon(t,dt,cam,f){const w=clima(t),[a,b,c,d]=this.c,di=1-w.noche,oca=suave(-9,3,w.el)*(1-suave(8,26,w.el));this.w=w;this.mojado+=(w.lluvia>.2?1:-1)*dt/(w.lluvia>.2?8:26);this.mojado=lim(this.mojado,0,1);w.mojado=this.mojado;
+  const az=(w.h*2*Math.PI),el=Math.max(w.el,-12)*Math.PI/180;const S=this.u.sol.value.set(Math.cos(az)*Math.cos(el),Math.sin(el),.35).normalize();
+  this.u.alto.value.set('#0a1230').lerp(a.set('#2f78c8'),di).lerp(a.set('#4a4f7e'),oca*.55).lerp(a.set(w.noche>.5?'#0c1018':'#6f7f8c'),w.nubes*.75);
+  this.u.bajo.value.set('#1a2342').lerp(a.set('#bcd8ec'),di).lerp(a.set('#f2935a'),oca*.8*(1-w.nubes*.7)).lerp(a.set(w.noche>.5?'#171c26':'#a9b4bb'),w.nubes*.7);
+  this.u.csol.value.set(oca>.3?'#ffb070':'#fff2d0').multiplyScalar(di);this.u.noche.value=w.noche;this.u.nubes.value=w.nubes;this.u.t.value=t;this.u.cn.value.set('#ffffff').lerp(a.set('#ffc9a0'),oca*.8).lerp(a.set('#7c868e'),w.nubes*.6).multiplyScalar(.12+.88*di);
+  this.esc.fog.color.copy(this.u.bajo.value);this.esc.fog.density=.00085+.0011*w.nubes+.0014*w.lluvia+.0004*w.noche;
+  const so=w.noche>.6;this.sol.color.set(so?'#9db8ff':'#fff1d8').lerp(a.set('#ff9a55'),so?0:oca*.75);this.sol.intensity=(so?1.05*suave(.6,1,w.noche):2.7*suave(-2,14,w.el))*(1-w.nubes*.72);this.hem.color.set('#5b6d9c').lerp(a.set('#dbe9ff'),di).lerp(a.set('#ffc7a0'),oca*.4);this.hem.groundColor.set('#23263a').lerp(a.set('#93805c'),di);this.hem.intensity=1.35+.32*di-.15*w.nubes*di;
+  const L=so?a.setRGB(-S.x,Math.abs(S.y)+.5,-S.z):a.setRGB(S.x,Math.max(.16,S.y),S.z);this.sol.target.position.set(f.x,f.y,f.z);this.sol.position.set(f.x+L.r*70,f.y+L.g*70,f.z+L.b*70);
+  this.dom.position.copy(cam.position);const G=this.gota;G.visible=w.lluvia>.03;if(G.visible){G.material.uniforms.t.value=t%1000;G.material.uniforms.v.value.copy(cam.position);G.material.uniforms.a.value=w.lluvia*(.20+.12*di);G.material.uniforms.c.value.set('#dfe9f2').multiplyScalar(.45+.55*di)}
+  return w}
+ /** Faros del coche propio: esta sí es una luz de cálculo. */
+ faros(f,k,largo){const s=Math.sin(f.yaw),c=Math.cos(f.yaw),L=f.e.caja[1]/2,F=this.foco;F.color.set(f.e.luz);F.intensity=k*(largo?900:480);F.distance=largo?170:105;F.angle=largo?.8:.68;F.position.set(f.x+s*(L-.2),f.y+f.e.fa[1]+.35,f.z+c*(L-.2));F.target.position.set(f.x+s*(L+24),f.y-Math.sin(f.pit)*24-1,f.z+c*(L+24))}}
