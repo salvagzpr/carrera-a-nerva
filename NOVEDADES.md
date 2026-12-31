@@ -1,5 +1,16 @@
 # Novedades
 
+## 31/12/2026 · Cuarta versión
+
+- La calle Pizarro y el arranque de las cinco salidas, a tamaño real: edificios del Catastro con sus alturas, y fachadas casa por casa con rejas, balcones, zócalos, tapias y tejados.
+- Todo Nerva y La Puebla, con sus manzanas reales y casas variadas.
+- Copiloto que canta los giros y las curvas. Se puede callar en Ajustes.
+- Rebufo: pégate a otro coche, espera y sal para adelantar.
+- El móvil vibra con los golpes, los baches y los derrapes.
+- Al llegar, los personajes lo celebran en el cajón.
+- Lo que toca en cada caja sale en una etiqueta pequeña en la esquina, sin tapar la carretera.
+- Pasos de cebra, coches aparcados, barandillas y muretes en las calles de salida.
+
 ## 31/12/2026 · Presentación de los personajes
 
 - Antes de la primera carrera, cada uno camina hasta su coche, se monta y arranca. Se puede saltar, y en Ajustes, repetir siempre o quitar.

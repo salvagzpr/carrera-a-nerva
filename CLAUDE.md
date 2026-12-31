@@ -2,7 +2,7 @@
 
 Normas comunes de los proyectos personales: leer antes el `CLAUDE.md` de `salvagzpr/ops` (privado). Si hay conflicto, prevalecen las de este archivo.
 
-Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cinco calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales.
+Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales.
 
 - Publicado en: https://salvagzpr.github.io/carrera-a-nerva/
 - Datos: no guarda datos en ningún servidor. Preferencias, en el navegador de cada uno.
@@ -17,7 +17,7 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cinco calles 
 - Todo gratis y sin servidor propio. Lo que llega por la red se comprueba antes de usarlo.
 - La fluidez va antes que la imagen: nada pesado en un solo fotograma. Véase `docs/rendimiento.md`.
 - La rotonda de la Venta del Alto se conserva, con su control de policía: es un requisito.
-- Conservar `LICENCIAS.md` y los créditos de Ajustes. `datos/` deriva de OpenStreetMap (ODbL).
+- Conservar `LICENCIAS.md` y los créditos de Ajustes. `datos/` deriva de OpenStreetMap (ODbL) y del Catastro.
 - Antes de publicar, pasar `docs/pruebas.md` y subir `C` en `sw.js`; si no, los móviles siguen con la versión anterior.
 - Con cada versión, entrada nueva arriba de `NOVEDADES.md`.
 - Tras cada cambio medianamente significativo, actualizar los `.md` y subirlos en el mismo turno.
@@ -27,7 +27,7 @@ Juego 3D de carreras para cuatro amigos, cada uno en su móvil: de cinco calles 
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
 - `docs/funcionamiento.md`: reglas, objetos y archivos.
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
-- `docs/calles.md`: calle Pizarro y salidas, hechas a mano.
+- `docs/calles.md`: calle Pizarro y salidas, a tamaño real y casa por casa.
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
 - `docs/texturas.md`: fotos de suelo y fachadas, hojas y coches ligeros; cómo regenerarlas.
 - `docs/siniestros.md`: golpes, muerte, reaparición y precipicios.
