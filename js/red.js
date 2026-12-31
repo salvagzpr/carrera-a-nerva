@@ -31,5 +31,5 @@ export class Sala{
   async senal(id,t,d){if(!window.RTCPeerConnection||!Array.isArray(d)||d[0]!=this.id)return;try{let r=this.rtc.get(id);if(t=='#o'){if(r)this.corta(id);r=this.nueva(id);await r.pc.setRemoteDescription({type:'offer',sdp:String(d[1])});await r.pc.setLocalDescription(await r.pc.createAnswer());this.manda('#a',[id,r.pc.localDescription.sdp])}else if(!r)return;else if(t=='#a')await r.pc.setRemoteDescription({type:'answer',sdp:String(d[1])});else if(t=='#c'){if(!r.pc.remoteDescription){r.c.push(d[1]);return}await r.pc.addIceCandidate(d[1])}for(const c of r.c.splice(0))await r.pc.addIceCandidate(c)}catch{}}
   corta(id){const r=this.rtc.get(id);if(r){this.rtc.delete(id);try{r.pc.close()}catch{}}}
   /** Manda el más antiguo de la sala. */
-  jefe(){let m=[this.t0,this.id];for(const[id,g]of this.gente){const t=+g.d?.t0||9e15;if(t<m[0]||t==m[0]&&id<m[1])m=[t,id]}return m[1]}
+  jefe(){let m=[this.yo().tele?9.1e15:this.t0,this.id];for(const[id,g]of this.gente){const t=g.d?.tele?9.1e15:+g.d?.t0||9e15;if(t<m[0]||t==m[0]&&id<m[1])m=[t,id]}return m[1]}
   cierra(){this.manda('adios',0);clearInterval(this.la);for(const id of[...this.rtc.keys()])this.corta(id);setTimeout(()=>this.b.forEach(b=>b.cierra()),300)}}
