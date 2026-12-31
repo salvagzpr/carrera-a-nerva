@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Hace un mapa a tamaño real de un pueblo entero, con circuitos cerrados por sus calles.
 Uso: python3 fuente/pueblo.py CARPETA_DATOS SALIDA
-Lee osm.json (OpenStreetMap), catastro.txt (partes de edificio) y mdt.json (relieve del IGN). Escribe mapa.json y suelo.bin con el mismo formato que fuente/mapa.py.
+Lee osm.json y osm2.json (OpenStreetMap: pueblo y carretera de la Venta El Cruce), catastro.txt (partes de edificio), terreno.npz (relieve: MDT de 50 cm del IGN, ver terreno.py), lz/ y los mosaicos de ras.py (nube LiDAR) y pnoa.jpg (ortofoto).
+Escribe puebla.json, puebla-suelo.txt y puebla-fino.txt (relieve), puebla-suelo.webp y puebla-casco.webp (color del suelo).
 Ejes: x = este, z = sur, y = arriba, en metros reales.
 """
-import json,sys,math,random,heapq
+import json,os,sys,math,random,heapq
 import numpy as np
 from collections import defaultdict
 from shapely.geometry import Polygon,box,Point,LineString,MultiPolygon
@@ -13,21 +14,29 @@ from shapely.prepared import prep
 from shapely.strtree import STRtree
 from shapely import contains_xy
 from scipy.ndimage import map_coordinates,gaussian_filter,label,binary_opening
+import scipy.ndimage as ND_
 D,OUT=sys.argv[1:3];random.seed(7)
 LA0,LO0=37.2665,-6.0635;KX=111320*math.cos(math.radians(LA0));KY=110990
 loc=lambda lo,la:((lo-LO0)*KX,-(la-LA0)*KY)
-XA,XB,ZA,ZB=-1260,1010,-1010,1080  # lo que se construye
+XA,XB,ZA,ZB=-1260,1010,-1010,1080  # el pueblo: se construye entero. Fuera, lo que hay a los lados de la carretera de la Venta El Cruce
+import nube,ras
 # ---------- OpenStreetMap ----------
-j=json.load(open(D+'/osm.json'));c=j['c'];x=y=0;N=[]
-for i in range(0,len(c),2):x+=c[i];y+=c[i+1];N.append(loc(x/1e7,y/1e7))
-W=[]
-for i,t,n in j['W']:
-    k=0;o=[]
-    for q,v in enumerate(n):k=v if q==0 else k+v;o.append(k)
-    W.append((t,o))
-T=[(t,N[i]) for t,i in j['T']]
+N=[];W=[];T=[];deN={};vis=set()
+for f in('osm.json','osm2.json','osm3.json'):
+    j=json.load(open(D+'/'+f));c=j['c'];x=y=0;I=[]
+    for i in range(0,len(c),2):
+        x+=c[i];y+=c[i+1]
+        if (x,y) not in deN:deN[x,y]=len(N);N.append(loc(x/1e7,y/1e7))
+        I.append(deN[x,y])
+    for i,t,n in j['W']:
+        k=0;o=[]
+        for q,v in enumerate(n):k=v if q==0 else k+v;o.append(I[k])
+        if (i,len(o)) not in vis:vis.add((i,len(o)));W.append((t,o))
+    T+=[(t,N[I[i]]) for t,i in j['T'] if (I[i],str(t)) not in vis and not vis.add((I[i],str(t)))]
+# carretera de la Venta El Cruce, desde la glorieta de la avenida de Isla Mayor hasta pasada la venta
+REC=sorted([[N[i] for i in n] for t,n in W if t.get('ref')=='A-8050' and t.get('highway')=='secondary' and not t.get('junction')],key=lambda p:-max(q[0] for q in p));REC=unary_union([LineString(p) for p in REC if len(p)>2]).intersection(box(-7560,250,-1000,4300));BAN=REC.buffer(230);PB=prep(BAN);PB1=prep(REC.buffer(140));CASCO=box(XA,ZA,XB,ZB)
 CL=['motorway','trunk','primary','secondary','tertiary','unclassified','residential','living_street','service']
-den=lambda p,m=0:XA+m<p[0]<XB-m and ZA+m<p[1]<ZB-m
+den=lambda p,m=0:XA+m<p[0]<XB-m and ZA+m<p[1]<ZB-m or p[0]<=XA+m and PB.contains(Point(p[:2]))
 VIA=[]
 for t,n in W:
     h=t.get('highway')
@@ -90,14 +99,14 @@ def camino(a,b,gasto):
     while b!=a:u,i=pr[b];o.append((i,1 if R[i]['a']==u else -1));b=u
     return o[::-1]
 pix=lambda x,y:(-6.0765+x*1.0332/(88530*.85),37.2785-y*1.0332/(111000*.85))
-CIR=json.load(open(sys.path[0]+'/circuitos-puebla.json'))
+CIR=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/circuitos-puebla.json'))
 for C in CIR:
-    q=[nodo(*(pix(*p) if abs(p[0])>10 else p)) for p in C['via']];us=set();ruta=[]
-    for a,b in zip(q,q[1:]+q[:1]):
+    q=[nodo(*(pix(*p) if abs(p[0])>10 else p)) if len(p)<3 else min({x for e in R for x in(e['a'],e['b'])},key=lambda i:math.dist(N[i],p[:2])) for p in C['via']];us=set();ruta=[]
+    for a,b in zip(q,q[1:]+([] if C.get('ab') else q[:1])):
         for i,s in camino(a,b,us):
             if ruta and ruta[-1]==(i,-s):ruta.pop();continue   # ida y vuelta por la misma calle
             ruta.append((i,s));us.add(i)
-    while len(ruta)>1 and ruta[0]==(ruta[-1][0],-ruta[-1][1]):ruta=ruta[1:-1]
+    while not C.get('ab') and len(ruta)>1 and ruta[0]==(ruta[-1][0],-ruta[-1][1]):ruta=ruta[1:-1]
     C['ruta']=ruta;C['L']=sum(R[i]['L'] for i,_ in ruta);rep=len(ruta)-len({i for i,_ in ruta})
     cal=[]
     for i,_ in ruta:
@@ -113,29 +122,30 @@ if '--plan' in sys.argv:
         q=R[C['ruta'][0][0]];a,b=P(q['p'][0 if C['ruta'][0][1]>0 else -1]);d.ellipse([a-9,b-9,a+9,b+9],fill=k)
     im.save('/tmp/plan.png');sys.exit()
 from scipy.interpolate import RegularGridInterpolator
-# ---------- Relieve: modelo del terreno del IGN de 5 m, promediado a 10, sin retocar ----------
-m=json.load(open(D+'/mdt.json'));HM=np.cumsum(m['d']).reshape(m['m'],m['n'])/20;x0,z0=loc(m['x'],m['y']);dx,dz=m['c']*KX,m['c']*KY
-CE=6;lo=np.array([XA-540,ZA-520]);gx=int((XB+500-lo[0])//CE)+1;gz=int((ZB+520-lo[1])//CE)+1
-XX,ZZ=np.meshgrid(lo[0]+np.arange(gx)*CE,lo[1]+np.arange(gz)*CE)
-celda=lambda A,x,z,o=1:map_coordinates(A,[(np.asarray(z)-z0)/dz-.5,(np.asarray(x)-x0)/dx-.5],order=o,mode='nearest')
+# ---------- Relieve: dos rejillas, una de 2 m para el pueblo y otra de 8 para lo demás (terreno.py: MDT de 50 cm y suelo LiDAR del IGN) ----------
+_t=np.load(D+'/terreno.npz');HF=_t['F'].astype(float);HH=_t['G'].astype(float);xf,zf,CF=[float(v) for v in _t['f']];xg,zg,CE=[float(v) for v in _t['g']];CE=int(CE);CF=int(CF);lo=np.array([xg,zg]);gz,gx=HH.shape;fz,fx=HF.shape
+XX,ZZ=np.meshgrid(xg+np.arange(gx)*CE,zg+np.arange(gz)*CE);XF,ZF=np.meshgrid(xf+np.arange(fx)*CF,zf+np.arange(fz)*CF);H0,F0=HH.copy(),HF.copy()
+def alt(x,z,A=None,B=None):
+    A=F0 if A is None else A;B=H0 if B is None else B;x=np.asarray(x,float);z=np.asarray(z,float);a=map_coordinates(A,[np.atleast_1d((z-zf)/CF),np.atleast_1d((x-xf)/CF)],order=1,mode='constant',cval=np.nan);b=map_coordinates(B,[np.atleast_1d((z-zg)/CE),np.atleast_1d((x-xg)/CE)],order=1,mode='nearest');return np.where(np.isnan(a),b,a)
 # ---------- Río: lo que el modelo del terreno da a ras de agua, unido al eje del río ----------
-LA_,_=label(HM<.75);eje=[N[k] for t,n in W if t.get('waterway')=='river' for k in n]
-ids={int(LA_[min(max(int((z-z0)/dz),0),m['m']-1),min(max(int((x-x0)/dx),0),m['n']-1)]) for x,z in eje if x0<x<x0+dx*m['n'] and z0<z<z0+dz*m['m']}-{0}
-MW=np.isin(LA_,list(ids));filas=[]
-for r in range(m['m']):
-    q=np.nonzero(np.diff(np.r_[0,MW[r],0]))[0]
-    for a,b in zip(q[::2],q[1::2]):filas.append(box(x0+a*dx-.5,z0+r*dz-.5,x0+b*dx+.5,z0+(r+1)*dz+.5))
-RIO=unary_union(filas).buffer(14).buffer(-22).buffer(14).intersection(box(lo[0],lo[1],lo[0]+gx*CE,lo[1]+gz*CE)).simplify(3)
-RIO=max(RIO.geoms,key=lambda g:g.area) if hasattr(RIO,'geoms') else RIO;YR=.55
+def manchas(M,x0,z0,k,cerca):
+    L,_=label(M);ids={int(L[int((z-z0)/k),int((x-x0)/k)]) for x,z in cerca if 0<=(z-z0)/k<M.shape[0] and 0<=(x-x0)/k<M.shape[1]}-{0};M=np.isin(L,list(ids));o=[]
+    for r in range(M.shape[0]):
+        q=np.nonzero(np.diff(np.r_[0,M[r],0]))[0]
+        for a,b in zip(q[::2],q[1::2]):o.append(box(x0+(a-.5)*k-.05,z0+(r-.5)*k-.05,x0+(b-.5)*k+.05,z0+(r+.5)*k+.05))
+    return unary_union(o)
+eje=[LineString([N[k] for k in n]) for t,n in W if t.get('waterway')=='river'];eje=[l.interpolate(v).coords[0] for l in eje for v in np.arange(0,l.length,15)];CF_=box(xf+4,zf+4,xf+(fx-3)*CF,zf+(fz-3)*CF)
+RIO=unary_union([manchas(HH<.75,xg,zg,CE,eje).difference(CF_),manchas(HF<.62,xf,zf,CF,eje).intersection(CF_)]).buffer(5).buffer(-9).buffer(4).simplify(1.2);RIO=max(RIO.geoms,key=lambda g:g.area) if hasattr(RIO,'geoms') else RIO;RIO=Polygon(RIO.exterior,[r for r in RIO.interiors if Polygon(r).area>900]);YR=.5
 AGUA=[(RIO,YR,'Río Guadalquivir')]
 for t,n in W:
-    if t.get('natural')=='water' and n[0]==n[-1]:
+    if t.get('natural')=='water' and n[0]==n[-1] and len(n)>3:
         q=Polygon([N[i] for i in n]).buffer(0)
-        if q.area>120 and not q.intersects(RIO):c=q.centroid;AGUA.append((q,float(celda(HM,[c.x],[c.y])[0])-.35,''))
-HH=gaussian_filter(celda(HM,XX,ZZ),.75)
-orilla=contains_xy(RIO.buffer(-5),XX,ZZ);HH[orilla]=YR-3;f=contains_xy(RIO.buffer(7),XX,ZZ);HH[~f]=np.maximum(HH[~f],YR+.75)
-for q,y,n in AGUA[1:]:HH[contains_xy(q.buffer(-2),XX,ZZ)]=y-1.4
-print('río',round(RIO.area),'m2; láminas',len(AGUA),'; altura',HH.min().round(1),HH.max().round(1))
+        if q.area>120 and not q.intersects(RIO) and den(q.centroid.coords[0]):cc=q.centroid;AGUA.append((q,float(np.percentile(alt(*np.array(q.exterior.coords).T),20))-.25,''))
+def moja(H,X,Z,a,b):
+    H[contains_xy(RIO.buffer(-a),X,Z)]=YR-3;f=contains_xy(RIO.buffer(b),X,Z);H[~f]=np.maximum(H[~f],YR+.5)
+    for q,y,n in AGUA[1:]:H[contains_xy(q.buffer(-a*.4),X,Z)]=y-1.4
+moja(HH,XX,ZZ,5,8);moja(HF,XF,ZF,1.5,2.5)
+print('río',round(RIO.area),'m2; láminas',len(AGUA),'; altura',HF.min().round(1),HF.max().round(1))
 # ---------- Edificios del Catastro ----------
 def utm29(E,N_):
     a,f,k0=6378137.,1/298.257222101,.9996;n=f/(2-f);A=a/(1+n)*(1+n*n/4+n**4/64);x=N_/(k0*A);y=(E-5e5)/(k0*A)
@@ -152,10 +162,12 @@ for l in open(D+'/catastro.txt'):
     if n<1:continue
     q=[tuple(map(int,a.split(','))) for a in c_.split()];x=y=0;p=[]
     for a,b in q:x+=a;y+=b;p.append(tuple(o+ux*x/10+uy*y/10))
-    if not den(p[0]) or len(p)<3:continue
+    if not(XA<p[0][0]<XB and ZA<p[0][1]<ZB) or len(p)<3:continue
     g=Polygon(p).buffer(0)
     if g.area>2:par[r,n].append(g)
 BR=[]
+# casas del campo y del polígono, junto a la carretera de la Venta: su planta sale de la nube
+RE=np.load(D+'/recta.npz');CAS=nube.casas(RE,lambda x,z:alt(x,z),lambda p:not(XA<p[0]<XB and ZA<p[1]<ZB) and den(p));print('casas junto a la carretera',len(CAS));BR+=CAS
 for(r,n),g in par.items():
     for q in trozos(unary_union([a.buffer(.06,join_style=2) for a in g]).buffer(-.06,join_style=2)):
         if q.area>9:BR.append((n,q))
@@ -184,10 +196,18 @@ for _ in range(3):
 from scipy.spatial import cKDTree
 SM=[]
 for e in R:
-    l=LineString(e['p']);n=max(2,int(l.length/3)+1);s=np.linspace(0,l.length,n);q=np.array([l.interpolate(v).coords[0] for v in s]);h=map_coordinates(HH,[(q[:,1]-lo[1])/CE,(q[:,0]-lo[0])/CE],order=1,mode='nearest')
-    if n>6:g=gaussian_filter(h,2.2,mode='nearest');t=np.minimum(np.arange(n),np.arange(n)[::-1])/4;t=np.clip(t,0,1);h=h*(1-t)+g*t
+    l=LineString(e['p']);n=max(2,int(l.length/2)+1);v=np.linspace(0,l.length,n);q=np.array([l.interpolate(k).coords[0] for k in v]);h=np.maximum(alt(q[:,0],q[:,1]),YR+.8)
+    if n>6:
+        g=gaussian_filter(h,3.2 if e['c']>4 else 5,mode='nearest');t=np.minimum(np.arange(n),np.arange(n)[::-1])/5;t=np.clip(t,0,1);h=h*(1-t)+g*t
+    if n>3:# ninguna calle pasa del 15 %, salvo que sus dos puntas lo exijan: en las pasarelas y muros el modelo del terreno da el suelo de debajo
+        k=max(.15,abs(h[-1]-h[0])/v[-1]*1.06);h=np.clip(h,np.maximum(h[0]-k*v,h[-1]-k*(v[-1]-v)),np.minimum(h[0]+k*v,h[-1]+k*(v[-1]-v)));dv=k*abs(v[:,None]-v[None]);h=((h[None]+dv).min(1)+(h[None]-dv).max(1))/2
     SM+=[(x,z,y,e['w']) for (x,z),y in zip(q,h)]
-SM=np.array(SM);dd,ii=cKDTree(SM[:,:2]).query(np.stack([XX.ravel(),ZZ.ravel()],1),k=4);pe=1/(dd+.6)**2;hc=(SM[ii,2]*pe).sum(1)/pe.sum(1);t=np.clip((dd[:,0]-SM[ii[:,0],3]-3.2)/7,0,1);t=t*t*(3-2*t);HH=(hc*(1-t)+HH.ravel()*t).reshape(HH.shape)
+SM=np.array(SM);ST=cKDTree(SM[:,:2])
+def nivela(H,X,Z,r,a,b):
+    p=np.stack([X.ravel(),Z.ravel()],1);dd,ii=ST.query(p,k=r,distance_upper_bound=40);ok=np.isfinite(dd[:,0]);dd,ii=dd[ok],np.minimum(ii[ok],len(SM)-1);pe=np.where(np.isfinite(dd),1/(np.minimum(dd,1e3)+.5)**3,0);hc=(SM[ii,2]*pe).sum(1)/pe.sum(1);t=np.clip((dd[:,0]-SM[ii[:,0],3]-a)/b,0,1);t=t*t*(3-2*t);h=H.ravel();h[ok]=hc*(1-t)+h[ok]*t;return h.reshape(H.shape)
+HF=nivela(HF,XF,ZF,4,2.4,3.6);HH=nivela(HH,XX,ZZ,4,3.2,8)
+# donde está la fina, la gruesa es su media
+q=map_coordinates(gaussian_filter(HF,1.6),[(ZZ-zf)/CF,(XX-xf)/CF],order=1,mode='constant',cval=np.nan);HH=np.where(np.isnan(q),HH,q)
 CAL=[LineString(e['p']).buffer(e['w']+1.0,quad_segs=3) for e in R];TC=STRtree(CAL);TR=STRtree([LineString(e['p']).buffer(e['w']) for e in R]);CA0=[LineString(e['p']).buffer(e['w']+.35,quad_segs=3) for e in R]
 def fuera(g,cal=CAL):
     k=TC.query(g,predicate='intersects');return g.difference(unary_union([cal[i] for i in k])) if len(k) else g
@@ -210,6 +230,23 @@ for n,q in BR:
         g=Polygon(g.exterior)
         st=5 if uI.contains(c) else 6 if uP.contains(c) else 4 if uN.contains(c) or(g.area>950 and n<=2) else 3 if n>=4 else 0
         ED.append([st,min(n,2 if st==4 else 4 if st==6 else 8),g]);EP.append(g)
+# cubierta de cada edificio, de la nube. El que no tiene ni un punto de tejado ya no existe (o es un patio) y se quita
+def fT(t,x,z):
+    if t[0]=='p':return t[1]
+    _,h,a,r,p1,p2=t;u=x*math.cos(a)+z*math.sin(a);return h-p1*max(r-u,0)-p2*max(u-r,0)
+sue=[float(min(alt([c_[0] for c_ in q.exterior.coords],[c_[1] for c_ in q.exterior.coords],HF,HH))) for q in EP];CU=nube.cubiertas(np.concatenate([nube.puntos(D,ras.juego,[XA-60,XB+40,ZA-40,ZB+40],[6]),nube.puntos(D,ras.juego,[-7500,XA-60,150,4150],[6])]),EP,sue)
+E2=[];ALT=[];COL=[]
+for (st,n,q),r,su in zip(ED,CU,sue):
+    if r is None and q.area>10:continue
+    cs=list(q.exterior.coords)[:-1];cx,cz=np.mean([v[0] for v in cs]),np.mean([v[1] for v in cs])
+    if r is None:t=('p',su+3*n);k=(190,180,170)
+    else:t,k=r[0],r[1]
+    al=[fT(t,x-cx,z-cz) for x,z in cs]
+    if t[0]=='t' and(min(al)<su+1.6 or max(al)-min(al)>7):t=('p',float(np.median(al)));al=[t[1]]
+    h=(min(al)+(t[1] if t[0]=='p' else max(al)))/2-su;f=int(round(h/3.25));f=max(1,min(max(f,n-1),n+1)) if st not in(4,5) else n
+    if h<2.1:continue
+    E2.append([st,f,q]);ALT.append((t,min(al)));COL.append([int(v) for v in k])
+print('edificios sin cubierta en la nube, quitados:',len(ED)-len(E2),'; a dos aguas o a una:',sum(t[0]=='t' for t,_ in ALT),'de',len(E2));ED=E2;EP=[q for _,_,q in ED]
 TE=STRtree(EP)
 def dentro(x,z,no=-1):return [i for i in TE.query(Point(x,z),predicate='intersects') if i!=no]
 CAR=[]
@@ -219,7 +256,7 @@ for i,(st,n,q) in enumerate(ED):
     fl=''
     for a,b in zip(c,c[1:]+c[:1]):
         L=math.dist(a,b) or 1;nx,nz=(b[1]-a[1])/L,-(b[0]-a[0])/L;m_=((a[0]+b[0])/2+nx*.7,(a[1]+b[1])/2+nz*.7);ve=dentro(*m_,i)
-        if ve:fl+='3' if any(ED[v][1]>=n and ED[v][0]==st for v in ve) else '0'
+        if ve:fl+='3' if any(ALT[v][1]>=ALT[i][1]-.25 for v in ve) else '0'
         elif len(TR.query(Point(m_).buffer(4.6),predicate='intersects')):fl+='1'
         else:# fachada retirada de la calzada: también da a la calle si no hay otra casa en medio
             ray=LineString([m_,(m_[0]+nx*13,m_[1]+nz*13)]);h=[TR.geometries[v].distance(Point(m_)) for v in TR.query(ray,predicate='intersects')];b=[EP[v].distance(Point(m_)) for v in TE.query(ray,predicate='intersects') if v!=i];fl+='1' if L>3 and h and min(h)<min(b or [99]) else '2'
@@ -237,44 +274,62 @@ for t,n in W:
     for g in trozos(fuera(q).simplify(.3)):
         if 8<g.area<60000:VE.append((v,g))
 VE.sort(key=lambda a:-a[1].area)
-AT=['naranjo','platanero','palmera','jacaranda','ficus','encina','cipres'];ARB=[];ya=set()
-def especie(t,x,z):
-    e=' '.join(str(t.get(k,'')) for k in('species','genus','leaf_type','taxon')).lower();h=(int(x*7)^int(z*13))%10
-    for a,b in(('citrus','naranjo'),('platanus','platanero'),('palm','palmera'),('jacar','jacaranda'),('ficus','ficus'),('needle','cipres')):
-        if a in e:return b
-    return ['naranjo','naranjo','platanero','palmera','jacaranda','naranjo','platanero','ficus','naranjo','palmera'][h]
-def arbol(k,x,z):
-    if not den((x,z)):return
-    i=TR.nearest(Point(x,z));l=LineString(R[i]['p']);s=l.interpolate(l.project(Point(x,z)));d=math.dist((x,z),(s.x,s.y));mi=R[i]['w']+.6
-    if d<mi:
-        if d<.05:return
-        x,z=s.x+(x-s.x)*mi/d,s.y+(z-s.y)*mi/d
+AT=['naranjo','platanero','palmera','jacaranda','ficus','encina','cipres','olivo','pino','eucalipto'];ARB=[];ya=set()
+# los árboles salen uno a uno de la nube LiDAR, con su altura y su copa; la especie se deduce del tamaño, la forma y el color, así que es aproximada
+urbe=np.zeros((gz,gx))
+for _,_,q in ED:urbe[int((q.centroid.y-lo[1])/CE),int((q.centroid.x-lo[0])/CE)]+=min(q.area,400)
+urbe=gaussian_filter(urbe,4)
+def especie(x,z,h,d,r,g,b,t,y):
+    if b>g*1.15 and r>g*1.05 and h>3.8 and 190<r+g+b<470 and d>2.6 and urbe[int((z-lo[1])/CE),int((x-lo[0])/CE)]>3:return 'jacaranda'
+    ciu=urbe[int((z-lo[1])/CE),int((x-lo[0])/CE)]>7
+    if h>6 and d<.62*h and t>.86 and d<5.6 and ciu:return 'palmera'
+    if h>4.6 and d<.36*h:return 'cipres' if ciu else 'eucalipto'
+    if ciu:return 'naranjo' if h<4.7 else 'ficus' if d>7.2 and h>7 and r+g+b<270 else 'platanero'
+    if h<4.7:return 'naranjo' if y<9 and g>b*1.12 and r+g+b<260 else 'olivo'
+    if y<4.6 and z>-1000 and x>-900:return 'platanero' if h>6 else 'naranjo'
+    if b>=g*.93 and h>7:return 'eucalipto'
+    return 'pino' if h>5.6 and g>=r*.98 else 'encina'
+def arbol(k,x,z,h,d):
+    i=TR.nearest(Point(x,z));l=LineString(R[i]['p']);v=l.interpolate(l.project(Point(x,z)));g=math.dist((x,z),(v.x,v.y));mi=R[i]['w']+.6;ca=nom[R[i]['n']]
+    if g<R[i]['w']+6:  # especies que se ven en cada calle
+        if ca=='Calle Larga':k='naranjo';h=min(h,4.4);d=min(d,3.4)
+        elif ca=='Avenida de Al-Mutámid' and h>3.4 and k!='palmera':k='jacaranda'
+    if g<mi:
+        if g<.05:return
+        x,z=v.x+(x-v.x)*mi/g,v.y+(z-v.y)*mi/g
         if len(TR.query(Point(x,z).buffer(.3),predicate='intersects')):return
-    q=(round(x/1.7),round(z/1.7))
+    q=(round(x/1.5),round(z/1.5))
     if q in ya or dentro(x,z):return
-    ya.add(q);ARB.append((AT.index(k),x,z))
-for t,p in T:
-    if t.get('natural')=='tree':arbol(especie(t,*p),*p)
-for t,n in W:
-    if t.get('natural')=='tree_row':
-        l=LineString([N[i] for i in n]);k=especie(t,*N[n[0]])
-        for s in np.arange(.5,l.length,5):c=l.interpolate(s);arbol(k,c.x,c.y)
-nA=len(ARB);hay=STRtree([Point(a[1],a[2]) for a in ARB])
-for v,g in VE:
-    if v!=0 or g.area<90 or len(hay.query(g,predicate='intersects')):continue
-    a,b,c,d=g.bounds;ph=prep(g.buffer(-.9))
-    for _ in range(int(min(g.area/55,60))):
-        x,z=random.uniform(a,c),random.uniform(b,d)
-        if ph.contains(Point(x,z)):arbol(especie({},x,z),x,z)
-# la ribera: huertas y arboleda entre la cornisa y el agua, que en OpenStreetMap no está
-rib=RIO.buffer(75,quad_segs=3).difference(RIO.buffer(5,quad_segs=3));hu=STRtree([Point(a[1],a[2]) for a in ARB]);nR=0
-for _ in range(9000):
-    a,b,c,d=rib.bounds;x,z=random.uniform(a,c),random.uniform(b,d);p=Point(x,z)
-    if not den((x,z),-200) or not rib.contains(p) or len(TE.query(p.buffer(5),predicate='intersects')) or len(TR.query(p.buffer(3.5),predicate='intersects')) or len(hu.query(p.buffer(2),predicate='intersects')):continue
-    q=(round(x/5),round(z/5))
-    if q in ya:continue
-    ya.add(q);ARB.append((AT.index(random.choice(['platanero','platanero','ficus','naranjo','naranjo','platanero','palmera'])),x,z));nR+=1
-print('arboleda de ribera',nR)
+    ya.add(q);ARB.append((AT.index(k),x,z,h,d))
+for caja in([XA-30,XB+30,ZA-30,ZB+30],[-7490,XA-30,160,4140]):
+    A=nube.arboles(nube.puntos(D,ras.juego,caja,[4,5]),lambda x,z:alt(x,z),caja);nv=0
+    for x,z,h,d,r,g,b,t in A.tolist():
+        if not den((x,z)) or h<2.3 or d<1 or r+g+b>465 or r>g*1.16 and not(b>g*1.1 and r+g+b<420) or RIO.contains(Point(x,z)):continue
+        if x<XA and not PB1.contains(Point(x,z)) and (int(x*3)^int(z*7))%3:continue   # lejos de la carretera, uno de cada tres
+        y=float(alt(x,z)[0]);arbol(especie(x,z,h,d,r,g,b,t,y),x,z,h,min(d,h*1.15));nv+=1
+print('árboles',len(ARB),dict(zip(AT,np.bincount([a[0] for a in ARB],minlength=len(AT)).tolist())))
+# coches aparcados el día del vuelo: al borde de la calzada del juego, o fuera si no caben
+COC=[];GA=[(q[0],q[1]) for q in []];C=np.concatenate([nube.coches(nube.puntos(D,ras.juego,k,[64]),lambda x,z:alt(x,z),k) for k in([XA,XB,ZA,ZB],[-7490,XA,160,4140])]);oc=[]
+for x,z,a,L,w,h,r,g,b in C.tolist():
+    if not den((x,z)) or L<3.1 or L>6.2:continue
+    L0,L=L,max(4.4,min(L,5))# el modelo mide 4,2 m aunque el coche fuera menor
+    i=TR.nearest(Point(x,z));l=LineString(R[i]['p']);m=l.project(Point(x,z));v=l.interpolate(m);k=math.dist((x,z),(v.x,v.y));e=R[i];p0,p1=l.interpolate(max(0,m-1)),l.interpolate(min(l.length,m+1));ru=math.atan2(p1.y-p0.y,p1.x-p0.x);par=abs(math.sin(a-ru))<.38;mi=e['w']+(1.02 if par else L/2+.1)
+    if k<mi:
+        if k<e['w']*.45 or 'm_' in e:continue
+        if par:a=ru if math.cos(a-ru)>0 else ru+math.pi
+        x,z=v.x+(x-v.x)*mi/k,v.y+(z-v.y)*mi/k
+    ca,sa=math.cos(a),math.sin(a);q=Polygon([(x+ca*f*L*.46-sa*n*.8,z+sa*f*L*.46+ca*n*.8) for f,n in((1,1),(1,-1),(-1,-1),(-1,1))])
+    if len(TR.query(q.buffer(.16),predicate='intersects')) or len(TE.query(q,predicate='intersects')) or any(abs(x-X)<5 and abs(z-Z)<5 and q.intersects(Q) for X,Z,Q in oc[-900:]):continue
+    oc.append((x,z,q));COC.append((x,z,a+(math.pi if (int(x*5)^int(z*3))%2 else 0),L0,h,int(r),int(g),int(b)))
+print('coches aparcados',len(C),'en la nube;',len(COC),'puestos')
+# pasos de cebra y color de cada calle
+z_=np.load(D+'/pueblo.npz');rgb=z_['rgb'];CEB=[];ce,CO=nube.calzada(R,rgb,XA,ZA,.5);veg=(z_['vT']>-90)
+for i,m,l_,v in ce:
+    e=R[i];l=LineString(e['p']);p=l.interpolate(m);a,b=int((p.y-ZA)/.5),int((p.x-XA)/.5)
+    if not nom[e['n']] or not(8<a<veg.shape[0]-8 and 8<b<veg.shape[1]-8) or veg[a-6:a+6,b-6:b+6].mean()>.3 or any(math.hypot(p.x-c_[0],p.y-c_[1])<7 for c_ in CEB):continue
+    p0,p1=l.interpolate(max(0,m-1)),l.interpolate(min(l.length,m+1));CEB.append((p.x,p.y,math.atan2(p1.x-p0.x,p1.y-p0.y),e['w']))
+print('pasos de cebra',len(CEB));zr=np.load(D+'/recta.npz')['rgb'];_,C2=nube.calzada([e if e['p'][0][0]<XA else dict(p=[(0,0),(.1,0)],w=1) for e in R],zr,-7500,150,1.)
+for i,e in enumerate(R):e['co']=CO[i] if e['p'][0][0]>=XA else C2[i]
 BT={'wall':0,'retaining_wall':0,'fence':1,'hedge':2};VAL=[]
 for t,n in W:
     k=t.get('barrier')
@@ -304,14 +359,14 @@ for t,p in T:
     i=TR.nearest(Point(p));l=LineString(R[i]['p']);s=l.interpolate(l.project(Point(p)));d=math.dist(p,(s.x,s.y));mi=R[i]['w']+(1.5 if k==4 else .9)
     if d<mi and d>.1:p=(s.x+(p[0]-s.x)*mi/d,s.y+(p[1]-s.y)*mi/d)
     if not len(TR.query(Point(p).buffer(.5),predicate='intersects')) and not dentro(*p):MOB.append((k,*p))
-print('verde',len(VE),'árboles',nA,'+',len(ARB)-nA,'vallas',len(VAL),'rótulos',len(ROT),'mobiliario',len(MOB))
+print('verde',len(VE),'vallas',len(VAL),'rótulos',len(ROT),'mobiliario',len(MOB))
 # ---------- Zonas ----------
-ZN=np.zeros((gz,gx),np.uint8);rng=np.random.default_rng(5);nz=gaussian_filter(rng.normal(size=(gz,gx)),16);nz/=nz.std()
-dens=np.zeros((gz,gx))
-for _,_,q in ED:dens[int((q.centroid.y-lo[1])/CE),int((q.centroid.x-lo[0])/CE)]+=min(q.area,400)
-urb=gaussian_filter(dens,5)>5
-ZN[:]=np.where(HH<3.4,8,np.where(nz>-.4,1,0));ZN[(HH>12)&(nz>.9)]=3
-ZN[urb]=5;ZN[contains_xy(uN,XX,ZZ)]=7;ZN[contains_xy(RIO,XX,ZZ)]=6
+from PIL import Image
+PN=np.asarray(Image.open(D+'/pnoa.jpg').convert('RGB')).astype(np.float32);PX0,PX1,PZ0,PZ1=-7880,1568,-1600,4560
+def mues(I,x,z,x0,x1,z0,z1):return np.stack([map_coordinates(I[...,k],[(z-z0)/(z1-z0)*I.shape[0]-.5,(x-x0)/(x1-x0)*I.shape[1]-.5],order=1,mode='nearest') for k in range(3)],-1)
+ZN=np.zeros((gz,gx),np.uint8);O=mues(gaussian_filter(PN,(2,2,0)),XX,ZZ,PX0,PX1,PZ0,PZ1);lu=O.mean(-1)
+ZN[:]=np.where(HH<4.3,8,1);ZN[(HH>5)&(gaussian_filter((lu<82).astype(float),3)>.55)]=3;ZN[(HH>5)&(ZN==1)]=2
+urb=urbe>4;ZN[urb]=5;ZN[contains_xy(uN,XX,ZZ)]=7;ZN[contains_xy(RIO,XX,ZZ)]=6
 # ---------- Glorietas ----------
 an=[i for i,e in enumerate(R) if e['fl']&1];ANI=[]
 while an:
@@ -334,6 +389,7 @@ for C in CIR:
     p=[]
     for i,s in C['ruta']:q=R[i]['p'][::s];p+=q if not p else q[1:]
     l=LineString(p);L=l.length;at=lambda s:np.array(l.interpolate(s%L).coords[0]);mj=None;ob=np.array(loc(*C['sal']))if 'sal' in C else None
+    if C.get('ab'):C['s0']=75.;C['fin']=round(L-55,1);print(C['n'],'abierto, de',C['s0'],'a',C['fin']);continue   # detrás de la salida, la parrilla; detrás de la meta, sitio para frenar
     for s in np.arange(0,L,3):
         d=[at(s+k)-at(s+k-6) for k in range(-54,43,6)];a=np.unwrap([math.atan2(*v) for v in d]);w=min(R[TR.nearest(Point(at(s+k)))]['w'] for k in(-30,0,20));v=abs(a-a[9]).max()*2.2-w*.25+(0 if ob is None else np.hypot(*(at(s)-ob))/160)
         if mj is None or v<mj[0]:mj=(v,s)
@@ -341,13 +397,33 @@ for C in CIR:
 dm=lambda c:[v for i,(x,z) in enumerate(c) for v in((round(x*10),round(z*10)) if i==0 else(round(x*10)-round(c[i-1][0]*10),round(z*10)-round(c[i-1][1]*10)))]
 s0=idx[R[CIR[0]['ruta'][0][0]]['a']]
 out=dict(v=1,pueblo='La Puebla del Río',lo=[round(float(v),2) for v in lo],ce=CE,gx=gx,gz=gz,nom=nom,nod=[v for n in used for v in(round(N[n][0],2),round(N[n][1],2),0)],meta=s0,sal={},cam=[],agua=[],hitos=[],gas=[],pue=[],venta=[9e5,9e5],anillos=ANI,cen=[[0,0,1,2000]],gan=[round(v,2) for v in loc(-6.0625283,37.2653694)])  # gan: de donde salen las medidas de las fachadas de Gañanes
-for e in R:out['cam'].append([e['c'],e['w'],e['n'],0,(1 if e['fl']&1 else 0),idx[e['a']],idx[e['b']],1,dm(simp(e['p'],.1))])
-out['cir']=[dict(n=C['n'],d=C['d'],v=C['v'],s0=C['s0'],r=[(i+1)*s for i,s in C['ruta']]) for C in CIR]
+h12=lambda k:0 if k is None else sum(min(15,int(round(float(v)/17)))<<b for v,b in zip(k,(8,4,0)))
+for e in R:out['cam'].append([e['c'],e['w'],e['n'],0,(1 if e['fl']&1 else 0),idx[e['a']],idx[e['b']],1,dm(simp(e['p'],.1)),h12(e.get('co'))])
+out['cir']=[dict(n=C['n'],d=C['d'],v=C['v'],s0=C['s0'],r=[(i+1)*s for i,s in C['ruta']],**({'ab':1,'fin':C['fin']} if C.get('ab') else {})) for C in CIR]
 for q,y,n in AGUA:
     for g in trozos(q.buffer(4 if n else 1).simplify(1.5)):out['agua'].append(dict(y=round(y,2),p=[round(v,1) for c in g.exterior.coords[:-1] for v in c],n=n))
-out['edif']=[[st,n,fl,dm(c)] for(st,n,_),(c,fl) in zip(ED,CAR)];out['verde']=[[v]+[dm(list(a.coords)[:-1]) for a in[g.exterior,*g.interiors]] for v,g in VE]
-out['arb']=[v for t,x,z in ARB for v in(t,round(x*10),round(z*10))];out['val']=[[t,dm(c)] for t,c in VAL];out['rot']=[v for t,x,z,a,w in ROT for v in(t,round(x*10),round(z*10),round(a*1000),round(w*10))];out['mob']=[v for t,x,z in MOB for v in(t,round(x*10),round(z*10))];out['casas']=[]
+# cubierta: [cota en dm, color] si es llana; si es de teja o chapa, además [rumbo en milésimas, distancia de la cumbrera al centro en dm, pendientes en centésimas]
+cub=lambda t,k:[round(t[1]*10),h12(k)]+([] if t[0]=='p' else [round(t[2]*1000),round(max(-60,min(60,t[3]))*10),round(t[4]*100),round(t[5]*100)])
+out['edif']=[[st,n,fl,dm(c),cub(t,k)] for(st,n,_),(c,fl),(t,_y),k in zip(ED,CAR,ALT,COL)];out['verde']=[[v]+[dm(list(a.coords)[:-1]) for a in[g.exterior,*g.interiors]] for v,g in VE]
+CH=np.array([[238,240,239],[194,198,201],[134,140,145],[35,38,43],[28,45,77],[112,26,28],[217,211,196],[60,74,68],[79,111,146],[167,160,143]],float)
+def coche(L,h,r,g,b):# 0 familiar, 1 compacto, 2 y 4 furgonetas pequeñas, 3 furgón
+    k=np.array([r,g,b],float);return (3 if h>1.95 or L>5.2 else 2 if h>1.72 else 1 if L<4.15 else 0),int(np.argmin(((CH-k*1.05)**2).sum(1)+((CH-CH.mean(1,keepdims=True))-(k-k.mean()))**2@np.ones(3)*2))
+out['coc']=[v for x,z,a,L,h,r,g,b in COC for v in(*coche(L,h,r,g,b),round(x*10),round(z*10),round(a*100)%628)];out['ceb']=[v for x,z,a,w in CEB for v in(round(x*10),round(z*10),round(a*100),round(w*10))]
+out['fin']=dict(lo=[xf,zf],ce=CF,gx=fx,gz=fz);out['arb']=[v for t,x,z,h,d in ARB for v in(t,round(x*10),round(z*10),round(h*10),round(d*10))];out['val']=[[t,dm(c)] for t,c in VAL];out['rot']=[v for t,x,z,a,w in ROT for v in(t,round(x*10),round(z*10),round(a*1000),round(w*10))];out['mob']=[v for t,x,z in MOB for v in(t,round(x*10),round(z*10))];out['casas']=[]
 import os;os.makedirs(OUT,exist_ok=True)
 json.dump(out,open(OUT+'/puebla.json','w'),ensure_ascii=False,separators=(',',':'))
-open(OUT+'/puebla.bin','wb').write(np.clip(np.round(HH*50),-32768,32767).astype('<i2').tobytes()+ZN.tobytes())
+# relieve como texto: cada letra es lo que cambia la altura (en 2 cm) respecto a lo que harían prever las vecinas. GitHub lo sirve comprimido y no hace falta descomprimir nada en el juego
+def texto(H):
+    q=np.round(H*50).astype(int);p=np.zeros_like(q);p[0,1:]=q[0,:-1];p[1:,0]=q[:-1,0];p[1:,1:]=(q[1:,:-1]*3+q[:-1,1:]*3-q[:-1,:-1]*2)//4;d=(q-p).ravel();o=[chr(79+v) if -44<=v<=44 else '!'+chr(35+(v+4000)//90)+chr(35+(v+4000)%90) for v in d.tolist()];return ''.join(o)
+tg,tf=texto(HH),texto(HF);open(OUT+'/puebla-suelo.txt','w').write(tg+'\n'+''.join(chr(48+v) for v in ZN.ravel().tolist())+'\n'+tf)
+import gzip;print('relieve',len(gzip.compress(open(OUT+'/puebla-suelo.txt','rb').read()))//1024,'KB comprimido; mapa',len(gzip.compress(open(OUT+'/puebla.json','rb').read()))//1024,'KB comprimido')
+# ---------- Color del suelo ----------
+S=nube.suelo_visto(z_);im=Image.fromarray(np.clip(S,0,255).astype(np.uint8));im=im.resize((int((XB-XA)/.75),int((ZB-ZA)/.75)),Image.LANCZOS);im.save(OUT+'/puebla-casco.webp',quality=72,method=6)
+P3=3.;w,h=int((PX1-PX0)/P3),int((PZ1-PZ0)/P3);xx,zz=np.meshgrid(PX0+(np.arange(w)+.5)*P3,PZ0+(np.arange(h)+.5)*P3);A=mues(PN,xx,zz,PX0,PX1,PZ0,PZ1)
+# la ortofoto se lleva al tono de la nube, comparando las dos en el pueblo
+C1=mues(ND_.gaussian_filter(S,(2.5,2.5,0)),xx,zz,XA,XB,ZA,ZB);k=(xx>XA+20)&(xx<XB-20)&(zz>ZA+20)&(zz<ZB-20)&~contains_xy(RIO.buffer(20),xx,zz)&(urbe[np.clip(((zz-lo[1])/CE).astype(int),0,gz-1),np.clip(((xx-lo[0])/CE).astype(int),0,gx-1)]<1)
+for v in range(3):p_,q_=[np.percentile(I[...,v][k],[12,50,88]) for I in(A,C1)];a_=min(max((q_[2]-q_[0])/(p_[2]-p_[0]),.8),1.5);b_=q_[1]-a_*p_[1];A[...,v]=A[...,v]*a_+b_;print('tono',v,round(a_,2),round(float(b_),1))
+zr_=np.load(D+'/recta.npz');S2=nube.suelo_visto(zr_);ok=ND_.uniform_filter(np.isfinite(zr_['su']).astype(np.float32),25)>.35;C3=mues(ND_.gaussian_filter(S2,(1.2,1.2,0)),xx,zz,-7500,-1160,150,4150);t=map_coordinates(ND_.gaussian_filter(ok.astype(np.float32),9),[zz-150,xx+7500],order=1,mode='constant')[...,None];t=np.clip(t*2-1,0,1);A=A*(1-t)+C3*t
+x_=np.clip(np.minimum(np.minimum(xx-XA,XB-xx),np.minimum(zz-ZA,ZB-zz))/12,0,1)[...,None];A=A*(1-x_)+C1*x_
+Image.fromarray(np.clip(A,0,255).astype(np.uint8)).save(OUT+'/puebla-suelo.webp',quality=62,method=6);out2=[os.path.getsize(OUT+'/'+f)//1024 for f in('puebla-casco.webp','puebla-suelo.webp')];print('color del suelo, KB',out2)
 print('caminos',len(R),'zonas',np.bincount(ZN.ravel()),'rejilla',gx,gz,'json',os.path.getsize(OUT+'/puebla.json')//1024,'KB')
