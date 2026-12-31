@@ -19,3 +19,4 @@ Del 31/12/2026.
 - **Lo que toca en las cajas, en una esquina:** en el centro tapaba la carretera. Pedido por Salvador tras jugar; la jugabilidad de la tercera versión les ha gustado mucho y hay que seguir por ahí.
 - **Edificios del Catastro** en las salidas y Nerva: el mapa abierto apenas los traía. Datos públicos, con su cita en `LICENCIAS.md`.
 - **Grito de salida**, `SALE` en `js/juego.js`: lo eligió Salvador; no cambiarlo.
+- 31/12/2026: el derrape pasa a la mano del volante. Descartados: botón propio (tapaba y pedía un tercer dedo), pulgar del gas a la izquierda (se soltaba el gas) y acelerar solo (no gustó).
