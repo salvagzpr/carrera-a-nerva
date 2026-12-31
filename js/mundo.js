@@ -290,7 +290,7 @@ export function monta(escena,ren){esc=escena;esc.add(G);
     mas=texture2D(uMas,vMapUv).rgb;float fr=${fijas?'-1.':`floor((1.-vMapUv.y)*${F0}.)`},pa=${fijas?'vMapUv.y>.997?0.:1.-mas.g':'fr>9.5&&fr<11.5||fr==8.?0.:1.-mas.g'};vec2 q=abs(vNo.x)>abs(vNo.z)?vec2(vP.z,vP.y):vec2(vP.x,vP.y);
     if(pa>.5){vec3 a=foto(q*.46,10.);diffuseColor.rgb*=mix(vec3(1.),a,.8);rl=relieve(q*.46,10.)*(1.-smoothstep(10.,45.,length(vP-cameraPosition)));}
     if(fr==11.)diffuseColor.rgb=vColor.rgb*foto2(vP.xz*.55,7.,.2)*vec3(.40,.235,.165);diffuseColor.rgb*=1.-mojado*.14;`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nif(rl.x!=0.){vec3 tx=abs(vNo.x)>abs(vNo.z)?vec3(0.,0.,1.):vec3(1.,0.,0.);normal=normalize(normal+(viewMatrix*vec4(tx*rl.x+vec3(0.,rl.y,0.),0.)).xyz*.34);}').replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-    if(mas.g>.4){vec3 V=normalize(cameraPosition-vP);float fre=.10+.75*pow(1.-abs(dot(V,normalize(vNo))),3.);totalEmissiveRadiance+=uCielo*fre*(1.-uNoche*.7)*.75;totalEmissiveRadiance+=mas.r*uNoche*mix(vec3(1.,.66,.30),vec3(.82,.88,1.),step(.78,mas.b))*.85;}`)};m.customProgramCacheKey=()=>'casa'+fijas;return m};
+    if(mas.g>.4){vec3 V=normalize(cameraPosition-vP);float fre=.10+.75*pow(1.-abs(dot(V,normalize(vNo))),3.);totalEmissiveRadiance+=uCielo*fre*(1.-uNoche*.7)*.75;totalEmissiveRadiance+=mas.r*uNoche*mix(vec3(1.,.66,.30),vec3(.82,.88,1.),step(.78,mas.b))*.85;}`)};m.userData.mas=tm;m.customProgramCacheKey=()=>'casa'+fijas;return m};
   mCasa=casa(fachadas(),0);mFre=casa(FR.pinta(M.caras,azar,movil&&chica()?.75:1.125,movil?4096:8192),1);
   mVerde=visteVerde(new T.MeshLambertMaterial({polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1}),U);{const t=tex(rotulos(),false);mRot=new T.MeshLambertMaterial({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.05,side:T.DoubleSide})}
   mFig=new T.MeshLambertMaterial({vertexColors:true});mTraf=chapa();mAgua=new T.MeshStandardMaterial({color:0x3f6f86,roughness:.12,metalness:.35,transparent:true,opacity:.93});
@@ -313,6 +313,8 @@ export function monta(escena,ren){esc=escena;esc.add(G);
     const gg=new T.BufferGeometry();gg.setAttribute('position',new T.Float32BufferAttribute(P,3));gg.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));gg.setAttribute('normal',new T.Float32BufferAttribute(Nn,3));const mp=mRot.clone();mp.map=mp.emissiveMap=tex(tx,false);const ip=new T.InstancedMesh(gg,mPre=mp,M.gas.length);for(let i=0;i<M.gas.length;i++){im.getMatrixAt(i,O.matrix);ip.setMatrixAt(i,O.matrix)}ip.frustumCulled=false;G.add(ip)}
   protege();LU.monta(G,mFig,fijo);for(const o of M.saltos)fijo(o.t?'salto':'rampa',o.x,base(o.x,o.z)+.02,o.z,o.a);senales();return{mTraf,mPelo:pelo(),mFig,mVia,mSuelo,mCasa,mAgua}}
 export const fig=mFigura=>mFig;
+/** Vuelve a subir los lienzos de fachadas. En algunas gráficas (visto en una Intel UHD con Windows) la primera subida deja negras las copias reducidas y las casas lejanas salen como manchas; la segunda sale bien. */
+export function repasa(){for(const m of[mCasa,mFre,mRot,mVia])for(const t of[m?.map,m?.userData.mas])if(t)t.needsUpdate=true}
 let obra=null;const quita=p=>{for(const m of p.m)if(m){G.remove(m);m.geometry.dispose()}};
 export function pon(radio){calidad=radio}
 /** Carga y descarga parcelas. todo: hazlo de una vez (al empezar). */
