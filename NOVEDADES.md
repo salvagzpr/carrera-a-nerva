@@ -1,5 +1,13 @@
 # Novedades
 
+## 1/1/2027 · La Puebla, con sus casas
+
+- Las calles de los circuitos, casa por casa: color, zócalo, rejas, balcones, puertas y cocheras de cada una, mirando cómo son. Son más de seiscientas.
+- Paredes con textura de verdad: cal, ladrillo, granito, azulejo y desconchones. Las puertas y ventanas van metidas en su hueco, con sus persianas.
+- Bares y comercios con su nombre, toldo y mesas en la puerta.
+- La Pasarela, el pretil de la calle Betis, los muretes rojos de la avenida, la carpa de rayas y el pabellón de Isla Mayor.
+- Azulejos con el nombre de la calle en las esquinas.
+
 ## 1/1/2027 · Policía y ladrones
 
 - Modo nuevo: uno es la policía y va a por los demás. Para pillar a alguien hay que aguantar pegado a su coche hasta llenar la barra. Tres minutos.
