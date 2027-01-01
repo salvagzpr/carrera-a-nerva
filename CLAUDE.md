@@ -29,6 +29,8 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
 - `docs/puebla.md`: el segundo mapa, sus circuitos y lo mirado en cada calle.
 - `docs/casas-puebla.md`: las casas de La Puebla una a una, sus bares y cómo cambiar cualquiera.
+- `docs/aplicaciones.md`: cómo sale de aquí la aplicación de La Puebla, y qué falta para otros pueblos.
+- `docs/luz.md`: sombras de todo el pueblo, cielo visible, reflejos y revelado.
 - `docs/puebla-datos.md`: LiDAR, relieve y ortofoto de La Puebla, y cómo se regenera.
 - `docs/calles.md`: calle Pizarro y salidas, a tamaño real y casa por casa.
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.

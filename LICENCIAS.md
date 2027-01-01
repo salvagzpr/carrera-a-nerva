@@ -4,7 +4,7 @@
 
 `datos/mapa.json`, `datos/suelo.bin`, `datos/puebla.json`, `datos/puebla.bin` y `datos/puebla-suelo.txt` son una base de datos derivada de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, y se ofrecen con la misma licencia: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se generan con `fuente/mapa.py` y `fuente/pueblo.py`.
 
-La planta y las alturas de los edificios de las salidas, de Nerva y de La Puebla del Río proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. No tienen valor oficial.
+La planta y las alturas de los edificios de las salidas, de Nerva y de La Puebla del Río proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. El color, los huecos y los remates de las fachadas de La Puebla se han leído en las fotos de fachada de su sede electrónica (enero de 2027): es información transformada, y las fotos no se incluyen ni se publican. No tienen valor oficial.
 
 El relieve de las salidas y de Nerva deriva del Modelo Digital del Terreno de 5 m del [Instituto Geográfico Nacional](https://www.ign.es) (CC BY 4.0, scne.es), transformado para el juego.
 
