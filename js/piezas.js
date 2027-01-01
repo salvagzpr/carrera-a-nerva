@@ -84,6 +84,8 @@ export const FIG={
  albero:()=>P().pon(rug(new T.IcosahedronGeometry(.45,1),.1),'#d99a35',{p:[0,.4,0],s:[1,.85,1]}).cil(.14,.24,.24,'#b97e25',{p:[0,.82,0]}).geo(),
  abanico:()=>{const p=P();for(let i=0;i<9;i++){const a=-1.2+i*.3;p.caja(.17,.85,.02,i%2?'#c8231c':'#e94b36',{p:[Math.sin(a)*.5,.2+Math.cos(a)*.5,i*.004],r:[0,0,-a]}).bola(.045,'#ffffff',{p:[Math.sin(a)*.72,.2+Math.cos(a)*.72,.03],n:0})}return p.geo()},
  garrafa:()=>P().caja(.6,.72,.32,'#c8231c',{p:[0,.38,0]}).caja(.3,.08,.1,'#8f1712',{p:[-.05,.82,0]}).cil(.05,.06,.2,'#f1c31f',{p:[.24,.82,0],r:[0,0,-.4]}).caja(.36,.36,.34,'#f3efdd',{p:[0,.4,0]}).geo(),
+ /** Moneda de cinco duros, la del agujero. */
+ duro:()=>P().pon(new T.TorusGeometry(.36,.15,8,20),'#e9c34a',{s:[1,1,.42]}).pon(new T.TorusGeometry(.5,.045,5,20),'#c9962a',{}).geo(),
  caja:()=>{const p=P().caja(1.15,1.15,1.15,'#c8231c',{});for(const e of[[0,1],[0,-1],[1,0],[-1,0]])for(const[u,v]of[[-.3,-.3],[.3,-.3],[0,0],[-.3,.3],[.3,.3]])p.pon(new T.CylinderGeometry(.115,.115,.02,10),'#ffffff',e[0]?{p:[e[0]*.58,v,u],r:[0,0,Math.PI/2]}:{p:[u,v,e[1]*.58],r:[Math.PI/2,0,0]});return p.geo()},
 };
 function animal(a,b,cu){const p=P().pon(new T.BoxGeometry(.72,.82,1.75,2,2,3),a,{p:[0,1.12,0],sombra:.35}).pon(new T.IcosahedronGeometry(.5,1),b,{p:[0,1.42,.62],s:[.85,.75,1]}).caja(.4,.46,.62,b,{p:[0,1.42,1.28],r:[.35,0,0]}).caja(.3,.2,.2,'#d9b9a0',{p:[0,1.22,1.58],r:[.35,0,0]});for(const s of[1,-1])p.cil(.075,.06,.75,a,{p:[s*.24,.37,.66],n:5}).cil(.085,.06,.75,a,{p:[s*.24,.37,-.68],n:5}).pon(new T.ConeGeometry(.055,.5,5),cu,{p:[s*.36,1.72,1.18],r:[.2,0,-s*.95]}).caja(.24,.05,.12,a,{p:[s*.32,1.54,1.05]});return p.cil(.03,.02,.8,a,{p:[0,1.05,-.92],r:[.15,0,0],n:4}).geo()}

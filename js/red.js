@@ -3,7 +3,7 @@
 const BR=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];const ENC=new TextEncoder(),DEC=new TextDecoder();
 const cad=s=>{const b=ENC.encode(s);return[b.length>>8,b.length&255,...b]};
 const paq=(t,c)=>{const l=[];let n=c.length;do{let d=n%128;n=n>>7;if(n)d|=128;l.push(d)}while(n);const u=new Uint8Array(1+l.length+c.length);u[0]=t;u.set(l,1);u.set(c,1+l.length);return u};
-class Mqtt{constructor(url,tema,oye,cambia){Object.assign(this,{url,tema,oye,cambia,ok:false,fin:false,esp:800});this.abre()}
+export class Mqtt{constructor(url,tema,oye,cambia){Object.assign(this,{url,tema,oye,cambia,ok:false,fin:false,esp:800});this.abre()}
   abre(){if(this.fin)return;let w;try{w=this.w=new WebSocket(this.url,'mqtt')}catch{return this.otra()}w.binaryType='arraybuffer';const guard=setTimeout(()=>{if(!this.ok)try{w.close()}catch{}},9000);
     w.onopen=()=>w.send(paq(0x10,[...cad('MQTT'),4,2,0,25,...cad('nerva_'+Math.random().toString(36).slice(2,12))]));
     // Un mensaje puede llegar partido en varias tramas, o varios en una: se acumula y se lee solo lo completo
@@ -12,7 +12,8 @@ class Mqtt{constructor(url,tema,oye,cambia){Object.assign(this,{url,tema,oye,cam
         if(t==2&&c[1]==0){clearTimeout(guard);w.send(paq(0x82,[0,1,...cad(this.tema+'/#'),0]))}else if(t==9){this.ok=true;this.esp=800;this.cambia()}else if(t==3){const l=c[0]*256+c[1];try{this.oye(DEC.decode(c.subarray(2+l)))}catch(q){console.error(q)}}}};
     w.onclose=()=>{clearTimeout(guard);if(this.w!=w)return;const a=this.ok;this.ok=false;if(a)this.cambia();this.otra()};w.onerror=()=>{};clearInterval(this.pi);this.pi=setInterval(()=>{if(this.ok)try{w.send(new Uint8Array([0xC0,0]))}catch{}},15000)}
   otra(){if(this.fin)return;clearTimeout(this.re);this.re=setTimeout(()=>this.abre(),this.esp);this.esp=Math.min(8000,this.esp*1.7)}
-  envia(sub,s){if(!this.ok||this.w.bufferedAmount>60000)return false;try{const b=ENC.encode(s),t=cad(this.tema+'/'+sub);const c=new Uint8Array(t.length+b.length);c.set(t);c.set(b,t.length);this.w.send(paq(0x30,c));return true}catch{return false}}
+  /** ret: se queda guardado en el intermediario y lo recibe quien llegue después. */
+  envia(sub,s,ret){if(!this.ok||this.w.bufferedAmount>60000)return false;try{const b=ENC.encode(s),t=cad(this.tema+'/'+sub);const c=new Uint8Array(t.length+b.length);c.set(t);c.set(b,t.length);this.w.send(paq(ret?0x31:0x30,c));return true}catch{return false}}
   cierra(){this.fin=true;clearInterval(this.pi);clearTimeout(this.re);try{this.w.close()}catch{}}}
 export class Sala{
   constructor(cod,yo,oye){this.cod=cod;this.yo=yo;this.oye=oye;this.id=Math.random().toString(36).slice(2,8);this.gente=new Map();this.vis=new Map();this.n=0;this.t0=Date.now();this.rtc=new Map();const tema='carreranerva/v1/'+cod;this.b=BR.map(u=>new Mqtt(u,tema,s=>this.llega(s),()=>oye('red',this.estado())));this.la=setInterval(()=>this.late(),1500);this.late()}
