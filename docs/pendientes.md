@@ -16,7 +16,6 @@
 - Música: que Salvador o el autor digan si prefieren otros minutos (`docs/musica.md`).
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.
-- Icono en la aplicación Logos del móvil de Salvador: falta la línea `{"repo": "carrera-a-nerva"}` en `aplicaciones-android/logos/aplicaciones.json`. Al añadirla se publica al momento otra versión de Logos; esperar a que haya probado el juego y lo pida. Ya está en `notas-aplicaciones/catalogo.json` y en `ops/docs/inventario.md`.
 - `js/calles.js` y `datos/puebla.bin` ya no se usan: se pueden borrar.
 - Un móvil no tenía ni motor ni música: confirmar con «Probar sonido» si queda arreglado y qué móvil es.
 - Oír en varios móviles reales si la música va a la vez.
