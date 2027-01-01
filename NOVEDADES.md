@@ -1,5 +1,12 @@
 # Novedades
 
+## 1/1/2027 · Policía y ladrones
+
+- Modo nuevo: uno es la policía y va a por los demás. A quien alcanza, queda eliminado. Tres minutos.
+- Se juega por las calles de Nerva o de La Puebla, en sala o contra la máquina.
+- La policía cambia en cada ronda. El pillado se queda mirando a los que siguen.
+- Más fluido en La Puebla.
+
 ## 1/1/2027 · La Puebla, a fondo
 
 - Dos carreras nuevas de una tirada: de la avenida a la Venta El Cruce, casi nueve kilómetros, y de vuelta hasta el Ayuntamiento.

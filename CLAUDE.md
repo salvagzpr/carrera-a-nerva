@@ -36,6 +36,7 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - `docs/presentacion.md`: los personajes que se montan en su coche.
 - `docs/musica.md`: qué suena, cuándo y cómo cambiar el minuto.
 - `docs/jugabilidad.md`: tráfico, policía, daños, atajos, etapas y repetición.
+- `docs/policia-y-ladrones.md`: el modo de persecución, sus reglas y su código.
 - `docs/tele.md`: pantalla partida y retransmisión.
 - `docs/conduccion.md`: arcade y realista, volante, palanca, derrape y suelo.
 - `docs/coches.md`: física y ficha de cada coche, con lo confirmado y lo aproximado.
