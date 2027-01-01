@@ -1,0 +1,61 @@
+# Calle Huerta
+104,419|w|#a08a72|0|vv|xv|m
+109,416|w|#a08a72|0|vv|xv|m
+125,387|w|-|0|p8vv||m
+132,382|w|#c07a55|0|vvp3||m
+134,375|w|#c07a55|0|vvp3||m
+138,366|w|-|0|vvh4||m
+168,318|w|#c07a55|0|xW||m
+174,312|w|-|0|V||m
+179,345|q|-|0|x|n|t
+177,309|b|-|0|g4xn3|nx|0
+172,267|#d9cdb6|#c08a6a|0|pn||m
+177,300|w|-|0|xW3x||m
+177,272|#eadfb4|l|0|Vp8V||m
+176,278|w|#b98a6a|0|h4V||R
+177,284|#cfa27c|l|a|xVx||lR
+177,291|#de7f3c|P|P|pV||lR
+189,314|w|-|#8a4a34|Vg2||t
+193,307|A#cdb196|-|0|pV||R
+194,300|w|#c99a3c|0|xg4x||0
+199,294|w|#c99a3c|0|xg4x||0
+196,285|b|-|0|xg1x||0
+212,261|w|m|0|vvp5p8vvxvvp5p8vv||m
+# Calle Macarena del Río
+-73,-590|b|-|0|vxg4xx|(ddd)|t
+-67,-620|w+#8a3a2c|l|0|pg2||l
+-75,-607|H|-|0|xK6xp||0
+-70,-613|w+#8a3a2c|l|0|pg2||l
+-52,-583|w|-|0|xVxxVx|xnxxnx|m
+-63,-622|#dccba6|-|0|p2V|bb|t
+-49,-598|b|-|0|h7W||lR
+-46,-604|b|-|0|h7W|xB|lR
+-63,-633|w+s|s|s|xg2xV|bvxbb|t
+-44,-622|w|t|#4a3020|xg8x|B|m
+-41,-629|k|-|0|xK7||0
+-40,-637|#e6d6b4|-|0|VVh|(dd)o|m
+# Calle Manuel García Soriano
+177,-261|#efe2c4|-|0|E^7E^7H|(d8dd8)/(d8dd8)|0|BAR LA ESQUINA DEL RELOJ@#efe9dc,#8a2430
+182,-264|w|-|#4a2a3a|E^4|B|m|DESAYUNOS Y TAPAS@#1c1c1e,#d9c06a
+183,-283|w|t|0|Ph4W|v(dd)|m
+184,-261|w|-|#4a2a3a|E^4|B|m
+190,-265|#eddcb0|p|w|VH|bb/bb|m
+190,-282|w|m|w|VV|(dd)|m
+196,-279|w|m|w|Vx^p8|(dd)|m
+206,-262|#ecd9ab|p|w|vVxVxvV|nbxbxnb|y
+204,-282|#ecd49a|m|w|p2Wp8|(ddd)|m
+208,-284|w|#6a3a2c|0|h8|b|m
+# Plaza de Blas Infante
+235,225|w|#d39a3c|0|vpv|bb|m
+243,219|w|#d39a3c|0|pV|bb|m
+243,213|w|#d39a3c|0|p|b|m
+244,207|w|#d39a3c|y|p3xp3||m
+245,194|w|#c9714a|s|pV||l
+250,185|#a9a8a6|-|w|WxW||m
+248,176|#a9a8a6|-|w|WxW||m
+252,169|q|-|0|xxx||t
+253,160|q|-|0|xxx||t
+263,216|w+l|l|l|VP|bv|lR
+271,205|w|t|y|P2VV||yR|TABERNA EL VELERO@#f4f1e6,#24509a
+268,192|w|l|l|vpv||m
+279,154|w|#c9a878|0|xxxx||m

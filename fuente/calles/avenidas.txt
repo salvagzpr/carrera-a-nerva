@@ -1,0 +1,166 @@
+# Avenida de Al-Mutámid
+-340,-554|w|p|s|xVxVx||0
+-342,-524|w|t|s|Vp|vv|s
+-340,-513|w|m|0|v|v|m
+-344,-491|#b8433c|#b8433c|0|xx||y
+-342,-472|#c03f3a|l|0|xnx|xx|y
+-345,-450|w|#8a3a28|0|xnx|xnx|m
+-371,-437|#cfb896|g|0|nnn|xxx|m
+-347,-435|w|t|0|xxx|xbb|m
+-340,-411|L|-|0|xxg1xx|xxxx|0
+-393,-343|w|-|0|h7xxV||m
+-357,-317|#a3a881|-|0|vx|xn|m
+-358,-302|#dcbc8c|-|0|xv|xn|t
+-359,-283|w|#b5483c|r|xvx|nx|t
+-360,-270|w|-|r|nx|xn|t
+-362,-250|w|-|r|xn|nx|t
+-363,-237|w|-|r|nx|xn|t
+-387,-238|#ecdcb2|-|0|xxx|nxn|m
+-391,-188|#b8473f|-|w|nxn|nxn|m
+# Avenida de Isla Mayor
+-383,357|#8a7d6a|l|#c9643c|VpV|vvv|m
+-388,364|w|l|0|vpv||l
+-398,365|w|l|s|vpv||mR
+-425,381|#e6a070|P|s|VpV|bb|y
+-433,383|#f3e6c8|-|l|EhE|vbv|l|FARMACIA@#eef4ea,#1f7a3f
+-435,395|#a8402f|l|r|VpV||lR
+-498,371|k|-|0|xG6xxxG8xxx|xxxxxx|r
+-464,409|w|g|0|vpv||0
+-468,417|w|m|l|vpv||mR
+-474,424|#efe0bc|#b5533c|r|vpv||m
+-551,411|A#dfe2e2|-|0|K5xhxK5K5|xxwwx|0
+-503,438|#dfc79a|-|0|E^2xh|bb|m
+-510,440|#e6cf9c|l|l|VpV||lB
+-515,447|w|l|l|vpv||mR
+-544,464|w|y|y|vpv||yR
+-553,463|w|y|y|vpv|vv|y
+-558,469|w|#3a3a3e|s|vpv|(dd)v|s
+-583,490|w|l|s|vpv||m
+-588,497|w|l|l|vpv||l
+-602,491|w/#8d9094|-|0|hK|xvv|m
+-625,514|w|l|l|pg1|bb|m
+-650,529|A#b5b3ae|-|0|E7E7||0|ZONA VIP@#1b1b1d,#e6c25a
+-740,541|w/#cfa27c|-|0|xx|xx/xx|s
+-752,599|w+r|-|r|K8xKx||r|FERRETERÍA@#d93a34,#ffffff
+-766,609|w+#2a4fb0|#2a4fb0|#2a4fb0|xK5||#2a4fb0
+# Avenida de la Blanca Paloma
+41,-91|w|m|0|xE^4xhxE^4|xvxvvx|m
+92,-73|w+l|l|0|p3E^5|(dd)|lR|CAFÉ BAR EL POYETÓN@#1f4f9f,#ffffff
+87,-73|#d9c0a8|m|p|E7v|bb|mR
+77,-71|w/#b59a80|-|0|xp1x|nn|0
+52,-65|w/A#5b5f66|-|0|ExhKE|nnnnnn|m
+15,-51|#e6ddcf/A#a9a9a8|-|0|Eh|nn|#d9302c
+-3,-39|b/#efe2c4|r|r|vE|wB|r|DÖNER KEBAB@#d94848,#ffffff
+-6,-39|w|l|0|g4||m
+-13,-36|w/A#b09a86|-|0|p1xE|x(DxD)|0
+-29,-28|w|g|0|p1xE|nbn|m
+-50,-13|w|y|y|h4VV|b(dd)b|y
+-69,7|w|p|0|p1v|bb|m
+-74,11|w|#8a3528|0|p1V|xv|t
+-81,13|w|l|l|h4nh4|bob|m
+# Avenida de los Tartesos: casi todo son costados de casa
+-449,-414|w|-|0|xxx|xxx|m
+-455,-343|#e9e2cf|-|#3557b8|nx|xx|#3557b8
+-460,-292|#9fa3a4|P|0|xxx|xnx|0
+-461,-278|#e0c48c|-|0|xxx|nx|0
+-462,-260|#e0c48c|-|0|xxx|xn|0
+-463,-245|#e0c48c|-|0|xxx|nx|0
+-470,-188|#b23a30|p|w|vv|xx|t
+-470,-185|#b23a30|p|w|vv|xx|t
+# Avenida de los Trabajadores
+-131,161|w/#efdcae|-|0|w^2hw^2xp1v|BvBxn|t|CLÍNICA VETERINARIA@#efe6c6,#2a4a34
+-124,170|w|m|0|HVE|(ddd)b|m
+-114,179|w|m|0|E6hE^6|(ddd)b|m
+-111,190|w|#5a5a5e|s|HKK|(dddd)|m
+-111,200|w|#5a5a5e|s|Hn|(dd)|m
+-106,203|w+l|l|0|E^2||lR
+-103,208|b/w|l|0|Gp2|B|m
+-100,216|w+s|l|l|E|b|s
+-95,223|w+s|l|l|EhE|(vdd)|s|LÍNEA COLOR · PINTURAS@#e6e2d8,#c0392b
+-56,252|#e8e2d2/k|-|0|nxg3xx|nnnnn|0
+-50,272|#ecdcbc|p|0|xG7|(dd)|mR
+-54,282|#ecdcbc|p|0|g6v|bv|t
+-53,288|#efe3bf|#c9825a|0|G7p|B|lR|CLÍNICA DENTAL@#1d5a66,#d9e6e4
+-50,294|#ecd9b6|#c9825a|p|Wp|(dd)|mR
+-77,294|w|y|y|vvp8v||y
+-66,309|#efe2c4+#a8683f|p|p|VVp4|bb|mR
+-60,316|#efe2c4+#a8683f|p|p|VVp4p4VV|bbbb|mR
+-57,327|#efe6d2|l|a|G1VVp8|(dddd)|lR
+-48,331|w|l|0|vv|(dd)|yR
+-47,338|w|l|0|vvp|B|yR
+-42,340|#aaa69e/l|-|0|vp1|bb|m
+# Avenida del Pozo Concejo
+-122,115|w|#2f4a3a|0|E^3EV|xx|m
+-125,122|#efdcae|#2f4a3a|y|E^3h|bbb|mR|MAMÁ CONCHITA · TIENDA BAR@#17181a,#ffffff
+-247,264|#cdb196|-|0|vv|nn|m
+-260,273|#cdb196|-|0|vv|nn|m
+-313,265|w|#b5533c|0|xEG||m
+-321,280|w|#b5533c|0|KGxvh4||m|VIAJES@#f4f1e8,#2a5aa0
+-312,307|#e0bf86|P|0|xnn|xn|y
+-325,316|w|l|0|Vp|bb|m
+-336,326|w|l|0|vp|bb|m
+# Avenida de la Barqueta
+99,338|w+r|l|r|hV|bb|rR
+94,339|H|-|0|G7h5|vv|lR
+61,341|l|-|0|xxG6||0
+30,339|w|l|0|P2Vp2V|vbbv|lR
+20,341|w|l|0|VP2Vp2|bbb|lR
+-5,345|L|l|0|Vp7|(dd)|lB
+-2,373|w|l|0|Vp1|B|lR
+# Avenida de la Vega
+115,182|w|l|y|vVg3|bb|yR
+121,208|#d9a877|-|l|VHV|(dd)b|tR
+114,204|w|k|0|nvh|(dd)b|m
+# Calle Almería
+-353,336|w|l|0|xV|xn|mR
+-356,344|w|l|0|vn|nn|mR
+-345,355|w|l|0|xvx|xx|m
+-369,365|w|l|0|vp1|(dd)|t
+-366,373|b|-|0|h3Vh3|(dd)|R
+-366,384|l|-|0|p1v||lR
+-333,368|w|l|0|nv|nn|m
+-335,375|w|l|0|nv|nn|m
+-326,380|w|l|0|nv|nn|m
+# Calle Juan Ramón Jiménez
+70,68|w|-|0|Vh|v|m
+87,79|l|-|0|V|xx|0
+74,92|q|-|l|P1|B|m
+90,100|w|p|0|Vh1|(dd)|m
+92,109|#eaddc6|p|0|pVV|bb|m
+78,109|#f0c9ac|#a5583c|c|V|b|m
+79,114|w|l|l|p2V|xb|s
+# Calle Sol
+72,428|w|l|s|hVV|bb|l
+65,427|w|l|0|vv||l
+37,432|w|p|0|p5vv||mB
+30,430|#b5433c|l|w|Vp5V||mB
+3,438|w|P|0|xvv||m
+-4,442|w|s|s|vvp||lR
+-32,444|w|m|s|vVV||l
+-39,444|#f3e2b8|m|s|vv||m
+-45,447|#ecd88a|m|0|Vx||m
+-50,453|w|#c9c0b0|s|vhv||y
+-64,453|w|l|l|Wx||l
+-70,456|w|#b25a48|0|vp7v||mR
+-76,454|w|l|0|vpv||lR
+-82,458|w|t|0|pv||mR
+-88,455|w|m|0|vpv||m
+-238,458|w|p|0|xx|xx|m
+-100,456|w|g|g|vp|(dd)|mR
+-112,456|#efe2c4|m|0|vp|(bb)|mB
+-118,457|#e9c3ac|#a5583c|0|vhv||mR
+-123,454|w|m|0|vp5||m
+-129,457|w|P|0|vp7|(dd)|m
+-136,455|#d9b795|P|0|vpv||0
+-178,460|#e0b184|m|0|W|(dd)|mB
+-171,454|w|#55565a|r|vp3v||rR
+-166,456|w|P|s|vpv||m
+-159,460|#efd08c|-|0|E^2E^2|(vv)|y
+# Avenida del Cerro Cantares: los bloques
+-186,-226|w|l|0|vnxhxnn|nnbxnbn|m
+-187,-169|w|l|0|nnxhxnn|nnbxnbn|m|BAR LOS MONTEROS@#1f3f2c,#f2ead0
+-181,-89|w|l|0|vnxhxnn|nnbxnbn|m
+-169,-19|w|l|0|vnxhxnn|nnbxnbn|m
+-297,179|#dfae62|-|0|V|V|t
+-282,211|#e3a878|-|b|V|(dd)|tB
+-384,-417|#c58f74|-|0|xxxxx||m
