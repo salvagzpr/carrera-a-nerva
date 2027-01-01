@@ -2,6 +2,8 @@
 import {M,via,lim,azar,dentro,casasCerca} from './mapa.js';
 /** Segundos que dura, segundos para volver a la zona y ventaja de velocidad de la policía. */
 export const DURA=180,VUELVE=8,VENTAJA=1.1;
+/** Para pillar hay que aguantar pegado: metros entre los dos coches, segundos seguidos y segundos que tarda en vaciarse la barra al escaparse. */
+export const PEGADO=5.5,AGUANTA=3.5,VACIA=4.5;
 let Z,R;
 /** El casco de Nerva o el de La Puebla. Fuera de aquí, la persecución sería una recta sin fin. */
 export const zona=()=>Z??=M.pueblo?{x:-80,z:-60,r:480,n:'La Puebla'}:{x:M.cen[0][0],z:M.cen[0][1],r:470,n:'Nerva'};
@@ -30,6 +32,8 @@ export function persigue(p,l){const f=p.f;if(!l.length)return[];const D=lejos(en
 /** Camino de quien huye: el cruce más alejado de la policía al que se llega antes que ella. Mantiene el plan mientras valga. */
 export function huye(p,po){const f=p.f,v=enRed(f.x,f.z),P=lejos(enRed(po.x,po.z),null).d,g=x=>P.get(x)??900;let D=lejos(v,f.yaw,(n,m)=>m<620&&m<g(n)-9);if(!D.d.size)D=lejos(v,f.yaw);p.gus??=Math.random()*9;
   let mj=null,mv=-1e9;for(const[n,m]of D.d){if(m<45)continue;const s=red().sale.get(n)||[];let w=Math.min(g(n),640)-m*.42-(s.length<2?420:s.length<3?60:0)+Math.sin(n*12.9+p.gus)*55+(n==p.plan?90:0);if(w>mv){mv=w;mj=n}}if(mj==null)for(const[n]of D.d)if(mj==null||g(n)>g(mj))mj=n;p.plan=mj;return mj==null?[]:camino(D,mj)}
+/** Cómo va la barra de uno que huye después de dt segundos. Pegado se llena; dándole, algo más deprisa; si se aleja, se vacía poco a poco. */
+export function aprieta(q,po,f,dt){const d=Math.hypot(po.x-f.x,po.z-f.z)-(po.e.caja[1]+f.e.caja[1])/2;if(d<PEGADO&&Math.abs((po.y||0)-(f.y||0))<4)return Math.min(1,q+dt/AGUANTA*(toca(po,f)?1.35:1));return Math.max(0,q-dt/VACIA)}
 /** ¿Toca el coche a al b? Cuenta lo que ocupa cada uno según cómo esté girado, con un palmo de margen: en línea, las posiciones llegan con un pelín de retraso. */
 export function toca(a,b){const dx=b.x-a.x,dz=b.z-a.z;if(Math.abs(dx)+Math.abs(dz)>14||Math.abs((b.y||0)-(a.y||0))>3)return false;const s=Math.sin(b.yaw),c=Math.cos(b.yaw),S=Math.abs(Math.sin(a.yaw-b.yaw)),K=Math.abs(Math.cos(a.yaw-b.yaw)),A=a.e.caja,B=b.e.caja;return Math.abs(dx*s+dz*c)<(B[1]+A[1]*K+A[0]*S)/2+.7&&Math.abs(dx*c-dz*s)<(B[0]+A[0]*K+A[1]*S)/2+.45}
 /** Sitios de salida: el primero, la policía; los demás, por las calles de alrededor, mirando hacia donde se escapa. Con la misma semilla salen iguales en todos los móviles. */
