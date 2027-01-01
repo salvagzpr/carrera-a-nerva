@@ -1,11 +1,11 @@
 # Policía y ladrones
 
-Pedido por Salvador el 1/1/2027. Uno es policía y va a por los demás; a quien alcanza, queda eliminado, y sigue con el siguiente. Tres minutos.
+Pedido por Salvador el 1/1/2027. Uno es policía y va a por los demás; a quien pilla, queda eliminado, y sigue con el siguiente. Tres minutos.
 
 ## Reglas
 
 - **Dónde:** el casco de Nerva (radio de 470 m) o el de La Puebla (480 m), según el mapa puesto. Todas las calles abiertas: en La Puebla se quitan las talanqueras del circuito (`calles()`).
-- **Pillar:** los dos coches tocándose, con un palmo de margen (`toca()`), porque en línea la posición llega con algo de retraso. Lo decide el móvil del policía y lo manda a los demás (`caza`); lo repite hasta que el coche pillado lo confirma (bandera 64 del mensaje de posición).
+- **Pillar:** hay que aguantar pegado al coche hasta llenar una barra: a menos de 5,5 m de parachoques a parachoques, 3,5 segundos seguidos. Dándole va algo más deprisa; si se escapa, se vacía poco a poco (`aprieta()`, con `PEGADO`, `AGUANTA` y `VACIA`). La primera versión pillaba nada más tocar, y Salvador la vio muy falsa. La barra que cuenta es la del móvil del policía, que avisa a los demás (`caza`) y lo repite hasta que el coche pillado lo confirma (bandera 64 del mensaje de posición).
 - **Eliminado:** su coche desaparece a los 1,6 s y pasa a mirar. Empieza por la policía y cambia de coche con un botón.
 - **Final:** todos pillados, tres minutos, o el policía se va. Contra la máquina, también cuando te pillan.
 - **Policía:** por turnos, al azar entre quienes no lo hayan sido; quien organiza puede fijar a uno. Contra la máquina se elige el papel en la portada.

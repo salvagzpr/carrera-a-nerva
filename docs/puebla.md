@@ -28,23 +28,24 @@ Los abiertos llevan `"ab":1`: una sola tirada, con sitio detrás de la salida pa
 - Saltos: `node fuente/saltos-pueblo.mjs` y después `node pruebas/saltos.mjs puebla --quita`. No se ponen donde otro circuito los encontraría del revés. En la carretera de la Venta solo hay placas, y van por la derecha: quien viene de vuelta tiene las suyas en su carril.
 - Relieve: `base()` usa la rejilla de 2 m en el pueblo y la de 8 fuera, con 14 m de paso de una a otra. La malla del suelo es más fina donde el terreno se quiebra (`divideP`), y las costuras entre parcelas de distinta finura se cosen (`cose`).
 - Suelo: `visteFoto`, en `js/paisaje.js`. El color sale de la ortofoto y el grano, de las texturas de siempre.
-- Casas: `real`, en `js/mundo.js`. Azotea con pretil o tejado a una o dos aguas, a su altura y con su color.
-- Fachadas: `casaP`, `casaC` y `viste`, en `js/frentes.js`. Con balcones y rejas de bulto en las calles de los circuitos; pintados en las demás.
+- Casas: `js/muros.js`, con la descripción de cada una. Ver `docs/casas-puebla.md`. Sustituye a las fachadas pintadas en un lienzo, que siguen en Nerva; `casaP` y `casaC` ya no se usan en el pueblo.
 
 ## Mirado en la calle con Street View
 
-Unas 60 vistas, el 31/12/2026 y el 1/1/2027. Solo se ha mirado: ni una imagen ni una textura salen de ahí.
+Unas 60 vistas el 31/12/2026 y, el 1/1/2027, todas las calles de los circuitos, fachada por fachada. Solo se ha mirado: ni una imagen ni una textura salen de ahí.
 
 - Fachadas: blanco y crema casi a partes iguales, recercados de albero o de ladrillo, zócalos de granito, terrazo o barro, rejas grandes y cocheras. Barandilla de forja o balaustrada sobre el pretil. Muchas medianeras de ladrillo sin enfoscar.
 - Cerro Cantares y Esparragueros: hileras blancas con albero o ladrillo. Trajano, Séneca y Alfonso X: cada casa de un color, con cancela negra.
 - Suelo: adoquín en Larga, Blas Infante, Guadalquivir y Palmillas; acera de cuadros rojos y crema en Practicante y Pozo Concejo; losa gris en las demás.
 - Betis y el Rincón: barandilla de hierro, faroles de fundición y la arboleda debajo.
 - Modelados aparte (`PUEBLA`, en `js/lugares.js`): la parroquia de la Granada, con su torre y su reloj; la ermita de San Sebastián; el Ayuntamiento; la Torre de la Guardia; el embarcadero, y la Venta El Cruce, con su terraza, su carpa y los tocones quemados.
+- La Pasarela (puente azul con torres de ladrillo), el pretil de ladrillo y hierro de Betis, los muretes rojos con macetones de Practicante, la carpa de rayas y el pabellón de tubo rojo de Isla Mayor.
 - A-8050: quitamiedos corrido, postes de madera, eucaliptos y arrozal.
 
 ## Sin hacer
 
-- Las fachadas llevan las maneras de cada barrio, no el dibujo de cada casa: solo Gañanes va casa por casa.
-- Capilla del Corpus Christi, San Juan Bautista, mercado y colegios: planta, altura y color, sin dibujo propio.
+- Calles por las que no se corre: sus casas se parecen a las de al lado, pero no son las suyas.
+- En Trajano, Velázquez y Cerro Cantares se ha mirado una de cada cinco casas; el resto sigue el modelo de la hilera.
+- Capilla del Corpus Christi, San Juan Bautista y colegios: planta, altura y color, sin dibujo propio.
 - La especie de cada árbol es aproximada.
 - La presentación de los personajes no sale en este mapa.

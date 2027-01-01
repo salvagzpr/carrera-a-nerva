@@ -26,3 +26,7 @@
 - **Gris no es verde:** para poner hierba según la ortofoto hay que pedir saturación además de verde; si no, crece en las plazas.
 - **Playwright** solo admite una ventana de prueba por proceso con `J(...)`; para otra, `b=A.b` o un proceso nuevo.
 - **Revancha:** mientras se preparaba la carrera nueva, el bucle le aplicaba el reloj de la anterior y la daba por acabada. `empieza()` pone ahora `modo='carga'` hasta que está lista.
+- **Nada de `flat` en los sombreados:** en Windows (y por lo mismo debería pasar en el iPhone) obliga a rehacer los triángulos. Las casas de La Puebla costaban 10 ms por imagen y sin él, 4. Se pasa el dato normal y se redondea.
+- **Medir la tarjeta con la ventana tapada:** Chrome limita a una imagen por segundo, pero se puede dibujar treinta veces seguidas y leer un punto. Hay que calentar antes y alternar las variantes: la frecuencia de la tarjeta sube a mitad de prueba.
+- **Dos calles, dos mallas:** lo que descarta puntos (rejas) va en su propio material; si no, la tarjeta pinta también lo que queda tapado.
+- **Mirar una calle entera con pocas capturas:** ocho vistas de Street View en una misma página, cada una en su marco, y una sola captura.

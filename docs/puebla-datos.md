@@ -15,7 +15,7 @@ Salvador pidió el MDT01 o el MDT02; se usa el de 50 cm, que es más fino.
 
 ## Qué da la nube
 
-- 7.082 edificios con su cota y su cubierta: 1.033 a una o dos aguas y el resto azoteas, con su color. Antes se ponía teja al azar al 80 %: en La Puebla mandan las azoteas pintadas de rojo.
+- 7.045 edificios con su cota y su cubierta (las manzanas con patio, partidas, y fuera los que no tienen tejado en la nube, como un parque que salía de nave): 1.033 a una o dos aguas y el resto azoteas, con su color. Antes se ponía teja al azar al 80 %: en La Puebla mandan las azoteas pintadas de rojo.
 - 116 edificios del Catastro no tienen ni un punto de tejado: se quitan.
 - 279 casas y naves junto a la carretera, con la planta sacada de la propia nube.
 - 22.074 árboles, uno a uno, con altura y copa. La especie se deduce de la forma y el color.
