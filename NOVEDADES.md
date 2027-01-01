@@ -5,7 +5,7 @@
 - Las casas dan sombra en todo el pueblo, no solo cerca del coche, y las calles estrechas están en penumbra.
 - Las 3.270 casas que faltaban tienen ya su color, su zócalo, sus puertas y sus balcones, sacados de las fotos del Catastro.
 - La chapa y los cristales reflejan una calle de verdad.
-- El asfalto tiene grietas y parches.
+- El asfalto tiene más grietas y parches, y no se repiten.
 - El título de La Puebla ya no se mete debajo de los botones.
 
 ## 1/1/2027 · Contrarreloj
