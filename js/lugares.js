@@ -81,6 +81,23 @@ const PUEBLA={
     p.caja(3,2.6,.6,'#fdfbf5',{p:[0,6.9,-.2]}).caja(3.3,.22,.8,ALB,{p:[0,8.2,-.2]}).pon(new T.CylinderGeometry(1.1,1.1,.6,16,1,false,-PI/2,PI),'#fdfbf5',{p:[0,8.3,-.2],r:[-PI/2,0,0]});arcoP(p,1.1,1.7,'#23262a',0,6,.13);p.bola(.32,'#8a6a2c',{p:[0,6.85,.2]}).cil(.03,.03,1,'#1b1d1f',{p:[0,9.8,-.2],n:4}).caja(.5,.05,.05,'#1b1d1f',{p:[0,9.95,-.2]});
     // banco corrido de azulejo y reja, delante
     p.caja(10.5,.55,.5,'#c99a62',{p:[0,.27,3.4]}).caja(10.6,.12,.62,A,{p:[0,.6,3.4]}).caja(10.4,.04,.04,'#1b1d1f',{p:[0,1.5,3.4]});for(let i=0;i<=34;i++)p.caja(.03,.85,.03,'#1b1d1f',{p:[-5.1+i*.3,1.08,3.4]});return p.geo()},
+  /** La Pasarela: puente peatonal azul con cubierta de lamas blancas. x a lo largo, de oeste a este; alturas del terreno real. Las torres de ladrillo van con las casas (js/obra.js). */
+  pasarela(){const p=P(),A='#2f78c4',A2='#6fb0e6',BL='#eef1f2',N='#1f3f7a',S=[[-47.7,14.25],[-26,15.3],[-5.6,16.7],[14.3,16.85],[30,17.05],[47.7,17.35]];
+    for(let i=0;i<S.length-1;i++){const[x0,y0]=S[i],[x1,y1]=S[i+1],L=Math.hypot(x1-x0,y1-y0),a=Math.atan2(y1-y0,x1-x0),xm=(x0+x1)/2,ym=(y0+y1)/2,o=(dy,z)=>({p:[xm-Math.sin(a)*dy,ym+Math.cos(a)*dy,z],r:[0,0,a]});p.caja(L+.1,.34,2.7,A,o(-.2,0)).caja(L+.1,.06,2.4,'#8b8f92',o(0,0));
+      for(const z of[-1.32,1.32])p.caja(L,.42,.07,A,o(.1,z)).caja(L,.78,.035,A2,o(.68,z)).caja(L,.08,.1,N,o(1.1,z)).caja(L,.1,.1,BL,o(2.62,z));
+      const n=Math.round(L/3.3);for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;for(const z of[-1.34,1.34])p.caja(.09,2.7,.09,BL,{p:[x,y+1.35,z]});p.caja(.08,.1,2.8,BL,{p:[x,y+2.66,0]})}
+      const m=Math.round(L/.42);for(let k=0;k<m;k++){const t=(k+.5)/m;p.caja(.2,.035,2.7,BL,{p:[x0+(x1-x0)*t,y0+(y1-y0)*t+2.76,0],r:[0,0,a+.35]})}}
+    for(let x=-27;x<-7;x+=4.6){const y=14.2+(x+47.7)*.058;for(const z of[-.95,.95])p.caja(.24,y-11.5,.24,N,{p:[x,(y+11.5)/2-.2,z]})}for(const x of[21,29])for(const z of[-.95,.95])p.caja(.24,4.6,.24,N,{p:[x,14.6,z]});
+    // remate azul de las torres, con sus ventanitas
+    for(const x of[-4.5,15.2]){p.caja(3.1,.25,4.3,'#1c2a5c',{p:[x,19.1,0]}).caja(3.3,2.3,4.5,'#26357a',{p:[x,20.35,0]}).caja(3.5,.2,4.7,'#1c2a5c',{p:[x,21.55,0]});for(const s of[-1,1])for(let k=0;k<4;k++){p.caja(.06,.34,.34,'#c9d6ee',{p:[x+s*1.66,20.9,-1.35+k*.9]}).caja(.34,.34,.06,'#c9d6ee',{p:[x-1.05+k*.7,20.9,s*2.26]})}}return p.geo()},
+  /** Carpa de rayas de la explanada: pilares y zuncho granates, faldones rojos y blancos y cabecera redonda al oeste. */
+  carpa(){const p=P(),R='#bf4a4c',B='#efebe2',G='#7c3a30',H=4.1,U=1.9,W=9.4;for(let k=0;k<6;k++){const x=-5+k*3.5+1.75,c=k%2?B:R,l=Math.hypot(W,U),a=Math.atan2(U,W);for(const s of[-1,1])p.caja(3.5,.06,l,c,{p:[x,H+U/2,s*W/2],r:[s*a,0,0]})}
+    for(let k=0;k<8;k++)p.pon(new T.ConeGeometry(W,U,1,1,true,PI+k*PI/8,PI/8),k%2?R:B,{p:[-5,H+U/2,0]});
+    for(let k=0;k<7;k++)for(const s of[-1,1])p.caja(.28,H,.28,G,{p:[-5+k*3.5,H/2,s*(W-.2)]});for(let k=1;k<8;k++){const a=PI/2+k*PI/8;p.caja(.28,H,.28,G,{p:[-5+Math.cos(a)*(W-.2),H/2,Math.sin(a)*(W-.2)]})}
+    for(const s of[-1,1])p.caja(21.2,.55,.16,G,{p:[5.5,H-.2,s*W]}).caja(21.2,.12,.2,'#33584a',{p:[5.5,H-.55,s*W]});for(let k=0;k<8;k++){const a=PI/2+(k+.5)*PI/8;p.caja(3.75,.55,.16,G,{p:[-5+Math.cos(a)*W*.985,H-.2,Math.sin(a)*W*.985],r:[0,-a-PI/2,0]})}return p.geo()},
+  /** Pabellón de la avenida de Isla Mayor: marquesina alta de tubo rojo y pilares a dos colores. x a lo largo de la fachada, z hacia la avenida. */
+  pabellon(){const p=P(),R='#c8322e',Z='#2b4fa6',W=44,D=9,H=6.6;p.caja(W,.18,D,'#3b4347',{p:[0,H+1.5,D/2]}).caja(W,.4,.2,'#d9dcdb',{p:[0,H+1.4,D]});for(let k=0;k<=8;k++){const x=-W/2+2+k*5;p.caja(.42,2.6,.42,k%2?R:Z,{p:[x,1.3,D-1.2]}).caja(.3,3,.3,'#e9ebe8',{p:[x,4.1,D-1.2]});for(const s of[-1,1])for(const z of[-2.6,1])p.cil(.07,.07,3.2,R,{p:[x+s*1.1,H+.1,D-1.2+z/2],r:[z*.28,0,-s*.75],n:5})}
+    for(const z of[1,D/2,D-.3])for(const y of[H+.35,H+1.25])p.cil(.06,.06,W,R,{p:[0,y,z],r:[0,0,PI/2],n:5});for(let k=0;k<36;k++)for(const z of[1,D/2,D-.3])p.cil(.045,.045,1.5,R,{p:[-W/2+.6+k*1.22,H+.8,z],r:[0,0,k%2?.9:-.9],n:4});return p.geo()},
   /** Venta El Cruce: nave baja granate con porche acristalado, terraza con pretil calado y una carpa blanca. x a lo largo de la A-8053. */
   venta(){const p=P(),G='#8f2b24',G2='#a83a2e',B='#ece8df';p.caja(26.3,3.3,13.6,G,{p:[0,1.65,0]}).caja(26.9,.95,14.2,G2,{p:[0,3.4,0]}).caja(25.6,.1,12.9,'#7d8083',{p:[0,3.9,0]}).cil(.28,.28,2.6,'#1f2123',{p:[-9.5,5,3],n:8}).cil(.42,.42,.25,'#1f2123',{p:[-9.5,6.3,3],n:8}).cil(.03,.03,5,'#9aa0a3',{p:[-11.5,6.2,-4],n:4}).caja(1.6,.9,1.2,'#c9cdcc',{p:[4,4.4,-2]}).caja(1.3,.8,1.2,'#c9cdcc',{p:[7.5,4.35,1]});
     // porche: paños blancos con ventana corrida
@@ -107,5 +124,8 @@ export function montaPuebla(grupo,mf,{fijo,tapa,solido}){
     const c=Math.cos(m.rotation.y),s=Math.sin(m.rotation.y),w=(x,z)=>[m.position.x+x*c+z*s,m.position.z-x*s+z*c],ob=(x,z,W,D)=>{const[X,Z]=w(x,z);tapa({x:X,z:Z,a:-m.rotation.y,w:W,d:D,f:1,s:9})};ob(0,0,26.4,13.8);ob(-17,-6.6,8,.4);ob(-21,-.3,.4,12.6);ob(-17,6,8,.4);
     for(const[x,z]of[[-15,-4],[-18.5,-2.5],[-15.5,2.5],[-18.5,3.5]]){const[X,Z]=w(x,z);fijo('mesa',X,base(X,Z),Z,x,1,1);solido(X,Z,.6)}
     const g=PUEBLA.tocon();for(let i=0;i<7;i++){const X=-7150+i*6.2+(i%3),Z=3850-i*5.4+(i%2)*1.5;if(borde(X,Z,6)<1.5)continue;const t=new T.Mesh(g,mf);t.position.set(X,base(X,Z)-.1,Z);t.rotation.y=i*1.7;t.scale.setScalar(.8+(i*7%5)*.12);t.castShadow=true;grupo.add(t);solido(X,Z,.8)}}
+  {const m=pon('pasarela',-144.5,-132.8,.088,0);for(const s of[1,-1])hijo(m,letreroP(9.5,.72,'LA PUEBLA DEL RÍO','#b8262b','#ffffff'),5,17.45,s*1.42,s>0?0:PI)}
+  {pon('carpa',-258,-121.4,0,base(-250,-121));for(let k=0;k<5;k++)for(const s of[-1,1])solido(-263+k*5.2,-121.4+s*9.2,.3)}
+  if(M.pabellon)pon('pabellon',...M.pabellon.slice(0,2),M.pabellon[2],base(...M.pabellon));
   {const x=284.6,z=231,y=base(280,228);pon('pantalan',x,z,Math.atan2(18.5,13.5),y+.55)}
 }
