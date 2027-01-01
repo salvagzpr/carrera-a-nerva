@@ -1,0 +1,46 @@
+// Taller: tuneo y pegatinas. El panel va en una franja abajo y la cámara encuadra el coche entero en lo que queda libre; lo que gira es el coche, así no se cruza nada por delante.
+import * as T from '../vendor/three.min.js';import * as PG from './pegatinas.js';import {GOMAS} from './coche.js';import {lim,alto} from './mapa.js';
+const $=s=>document.querySelector(s),PI=Math.PI;
+let X,tab='pintura',giro=.5,gObj=.5,base=null,alt=0,lib=0,sel=-1,paq='rally',mov=null,nP=0;
+/** x: lo que necesita del juego: {yo, guarda, ponCoche, hola, tic, avisa, coche(), fis(), puntos(), libre, cam}. */
+export const monta=x=>{X=x;const L=$('#lienzo');L.addEventListener('pointerdown',baja);addEventListener('pointermove',mueve);for(const q of['pointerup','pointercancel'])addEventListener(q,sube)};
+export const abierto=()=>!$('#tunea').hidden;
+const tun=()=>X.yo.tun[X.yo.coche],peg=()=>tun().peg??=[];
+const graba=()=>{X.guarda('tuneo',X.yo.tun);X.hola()};
+// ---------- Opciones
+const COLS=[null,'#f1f3f3','#1a1c1f','#a81f2b','#1f4e9e','#1f7a4a','#e0a11b','#e8641b','#7a3f8f','#7d858b','#d4478b'],LLA=['#c4cacd','#1c1f22','#d8a632','#f1f3f3','#d7261e'];
+/** giro: qué parte del coche se enseña en cada apartado; 0 es de frente. */
+const TAB={pintura:['Pintura',.62],llanta:['Llantas',1.45],peg:['Pegatinas',1.25],gomas:['Neumáticos',1.2,Object.entries(GOMAS).map(([k,g])=>[k,g.n,g.d])],aleron:['Alerón',2.5,[[0,'Sin alerón',''],[1,'De calle','Más aplomo en curva rápida'],[2,'De carreras','Más aplomo, algo menos de punta']]],baca:['Baca',.8,[[0,'Sin baca',''],[1,'Barras','Luce, pero frena un poco'],[2,'Con maletas','De viaje al pueblo']]],faros:['Faros',.35,[[0,'Los de serie',''],[1,'En el morro','La noche se ve más lejos'],[2,'En el techo','La noche se ve más lejos']]],rally:['Aspecto',.95,[[0,'De serie',''],[1,'De rally','Más alto, faldillas y dorsal']]]};
+const bot=(t,f,p,d)=>{const b=document.createElement('button');if(p!=null)b.setAttribute('aria-pressed',!!p);const x=document.createElement('b');x.textContent=t;b.append(x);if(d){const s=document.createElement('small');s.textContent=d;b.append(s)}b.onclick=f;return b};
+const pon=(k,v)=>{tun()[k]=v;graba();pinta();X.ponCoche();X.tic()};
+const color=(k,c,nom)=>{const b=document.createElement('button');b.className='col';b.style.setProperty('--c',c||'#'+new T.Color(X.serie()).getHexString());b.setAttribute('aria-pressed',tun()[k]==c);b.setAttribute('aria-label',c?nom+' '+c:'Color de serie');if(!c)b.textContent='Serie';b.onclick=()=>pon(k,c);return b};
+export function abre(){$('#tunea').hidden=false;document.body.classList.add('taller');base=X.fis().yaw;sel=-1;lib=0;giro=gObj=TAB[tab][1];alt=0;pinta()}
+export function cierra(){if(!document.body.classList.contains('taller'))return;document.body.classList.remove('taller');if(sel>=0){sel=-1;X.coche()?.pegatinas(tun())}if(base!=null)X.fis().yaw=base;base=null}
+export function pinta(){const r=$('#tOpc'),t=tun();$('#tTabs').replaceChildren(...Object.entries(TAB).map(([k,[n]])=>bot(n,()=>{if(tab!=k){tab=k;lib=0;gObj=TAB[k][1];if(sel>=0)elige(-1)}pinta();X.tic()},k==tab)));$('#tTabs [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});const P=$('#tPaq');P.hidden=tab!='peg';
+  if(tab=='pintura')r.replaceChildren(...COLS.map(c=>color('col',c,'Color')));else if(tab=='llanta')r.replaceChildren(...LLA.map(c=>color('llanta',c,'Llanta')));else if(tab!='peg')r.replaceChildren(...TAB[tab][2].map(([v,a,d])=>bot(a,()=>pon(tab,v),t[tab]==v,d)));else pintaPeg(P,r)}
+// ---------- Pegatinas
+const abrePaq=p=>X.libre||X.puntos()>=p.pts,minis=new Map();
+const mini=(id,x,c)=>{const k=id+x+c;let u=minis.get(k);if(!u){const q=document.createElement('canvas');q.width=q.height=112;PG.dibuja(q,112,0,0,PG.pegatina(id),x,c);minis.set(k,u=q.toDataURL())}return u};
+const punt=n=>n.toLocaleString('es-ES');
+function pintaPeg(P,r){const l=peg();if(sel>=0&&l[sel]){const q=l[sel],lat=q[1]=='I'||q[1]=='D',ca=(i,v)=>()=>{q[i]=v();cambia()};P.replaceChildren(Object.assign(document.createElement('p'),{textContent:PG.pegatina(q[0]).n+'. Arrástrala por el coche.'}));/* texto y número se escriben aquí mismo */if(q[0]=='txt'||q[0]=='num'){const e=document.createElement('input'),nu=q[0]=='num';e.maxLength=nu?2:14;e.value=q[7];e.autocomplete='off';e.spellcheck=false;if(nu)e.inputMode='numeric';else e.placeholder='Hasta 14 letras';e.setAttribute('aria-label',nu?'Número del dorsal':'Texto de la pegatina');e.oninput=()=>{const v=nu?e.value.replace(/\D/g,''):PG.limpia([[...q.slice(0,7),e.value,q[8]]])[0][7];if(nu)e.value=v;q[7]=v;clearTimeout(tE);tE=setTimeout(()=>{graba();X.coche()?.pegatinas(tun(),sel)},250)};P.prepend(e)}
+    const o=[bot('Más grande',ca(4,()=>lim(+(q[4]*1.15).toFixed(3),.08,2.4))),bot('Más pequeña',ca(4,()=>lim(+(q[4]/1.15).toFixed(3),.08,2.4))),bot('Girar',ca(5,()=>{const a=Math.round(q[5]/(PI/12)+1)*PI/12;return+(a>PI+.01?a-2*PI:a).toFixed(3)}))];
+    if(q[0]=='txt')o.push(bot('Color',ca(8,()=>(q[8]+1)%PG.COLT.length)));
+    if(lat)o.push(bot(q[6]?'En los dos lados':'Solo en este lado',ca(6,()=>q[6]?0:1),q[6]));o.push(bot('Quitar',()=>{l.splice(sel,1);sel=-1;cambia()}),bot('Hecho',()=>{elige(-1);pinta();X.tic()}));o.at(-1).className='si';o.at(-2).className='no';r.replaceChildren(...o);return}
+  P.replaceChildren(...[...PG.PAQUETES,{k:'txt',n:'Tu texto',pts:0}].map(p=>bot(p.n,()=>{if(p.k=='txt'){nueva('txt');return}paq=p.k;pinta();X.tic()},p.k==paq)));const p=PG.PAQUETES.find(p=>p.k==paq),ok=abrePaq(p);
+  const im=p.l.map(([id,n])=>{const b=document.createElement('button');b.className='peg';const i=new Image(112,112);i.src=mini(id,id=='num'?String(tun().dorsal||21):'',0);i.alt=n;b.append(i);b.title=n;b.disabled=!ok;b.onclick=()=>nueva(id);return b});
+  if(!ok){const a=document.createElement('p');a.className='llave';a.textContent=`Se abre con ${punt(p.pts)} puntos. Llevas ${punt(X.puntos())}.`;im.unshift(a)}else if(l.length){const a=bot('Quitar todas',()=>{if(nP!=l.length){nP=l.length;X.avisa('¿Quitar las '+l.length+'?','Pulsa otra vez para confirmar');return}nP=0;tun().peg=[];sel=-1;cambia()});a.className='no';im.push(a)}r.replaceChildren(...im)}
+function cambia(){graba();X.coche()?.pegatinas(tun(),sel);pinta();X.tic()}
+function elige(i){if(i==sel)return;sel=i;X.coche()?.pegatinas(tun(),sel)}
+/** La pone donde se está mirando: se busca la chapa en el centro del hueco. */
+function nueva(id){const l=peg();if(l.length>=PG.MAX){X.avisa('Ya no caben más','Quita alguna');return}const d=PG.pegatina(id);const h=innerHeight-$('#tunea').offsetHeight;let s=null;for(const[x,y]of[[.5,.52],[.45,.5],[.55,.55],[.5,.6],[.5,.42]])if(s=toca(innerWidth*x,h*y))break;s??=['I',0,.7];
+  l.push(PG.limpia([[id,s[0],s[1],s[2],d.s,0,1,id=='num'?String(tun().dorsal||21):id=='txt'?'A NERVA':'',0]])[0]);sel=l.length-1;cambia()}
+const ray=new T.Raycaster();
+/** Punto de la carrocería bajo un píxel de la pantalla: [lado, a, b]. */
+function toca(x,y){const m=X.coche();if(!m)return null;const v=new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2);X.cam.updateMatrixWorld();ray.setFromCamera(v,X.cam);m.g.updateMatrixWorld(true);const h=ray.intersectObject(m.caja.children[0],true)[0];if(!h)return null;const I=m.caja.matrixWorld.clone().invert(),p=h.point.clone().applyMatrix4(I),n=h.face.normal.clone().transformDirection(h.object.matrixWorld).transformDirection(I);return PG.situa(p,n)}
+function baja(e){if(!abierto())return;mov={id:e.pointerId,x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,peg:0,g:giro,a:alt};if(tab!='peg')return;const s=toca(e.clientX,e.clientY);if(!s)return;const i=PG.debajo(peg(),...s);if(i>=0){mov.peg=1;if(i!=sel){elige(i);pinta()}const q=peg()[i],si=q[1]==s[0]?1:-1;mov.d=[q[2]*si-s[1],q[3]-s[2]];mov.l=s[0]}}
+function mueve(e){if(!mov||e.pointerId!=mov.id)return;mov.x=e.clientX;mov.y=e.clientY;if(mov.peg){const s=toca(mov.x,mov.y),q=peg()[sel];if(!s||!q)return;if(s[0]!=mov.l){mov.d=[0,0];mov.l=s[0]}q[1]=s[0];q[2]=+(s[1]+mov.d[0]).toFixed(3);q[3]=+(s[2]+mov.d[1]).toFixed(3);mov.s=1;return}lib=1;giro=gObj=mov.g+(mov.x-mov.x0)*.011;alt=lim(mov.a+(mov.y-mov.y0)*.006,-.5,1.7)}
+function sube(e){if(!mov||e.pointerId!=mov.id)return;const q=mov;mov=null;if(q.peg){if(q.s)cambia();return}/* toque corto fuera de una pegatina, con otra elegida: la lleva ahí */if(tab=='peg'&&sel>=0&&Math.hypot(q.x-q.x0,q.y-q.y0)<8){const s=toca(q.x,q.y),p=peg()[sel];if(s&&p){p[1]=s[0];p[2]=s[1];p[3]=s[2];cambia()}else{elige(-1);pinta()}}}
+let tR=0,tE=0;
+/** Encuadre: el coche entero en el hueco que deja el panel. */
+export function camara(dt,f){const c=X.cam,W=innerWidth,H=innerHeight,p=$('#tunea').offsetHeight,h=Math.max(120,H-p),ve=W<H;base??=f.yaw;if(!lib&&tab=='pintura')gObj=TAB.pintura[1]+.35*Math.sin(tR+=dt*.5);giro+=Math.atan2(Math.sin(gObj-giro),Math.cos(gObj-giro))*Math.min(1,dt*6);f.yaw=base-giro+.1;/* mientras se arrastra, se recoloca 20 veces por segundo */if(mov?.s&&(mov.t=(mov.t||0)-dt)<0){mov.t=.05;mov.s=1;X.coche()?.pegatinas(tun(),sel)}
+  const fo=ve?46:40,al=f.e.caja[2]+(tun().baca>1?.5:tun().faros>1||tun().aleron>1?.25:0),L=f.e.caja[1],r=Math.max((L*1.16)/W,(al*1.55)/h)*H/(2*Math.tan(fo*PI/360))+f.e.caja[0]*.5,a=base+.1,x=f.x+Math.sin(a)*r,z=f.z+Math.cos(a)*r;c.fov=fo;c.up.set(0,1,0);c.position.set(x,Math.max(alto(x,z)+.5,f.y+al*.62+.35+alt*1.6),z);c.lookAt(f.x,f.y+al*.47,f.z);c.setViewOffset(W,H,0,p/2,W,H);c.updateProjectionMatrix()}

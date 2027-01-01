@@ -19,8 +19,11 @@ export class Sala{
   estado(){return{ok:this.b.some(b=>b.ok),directos:[...this.rtc.values()].filter(r=>r.dc?.readyState=='open').length}}
   late(){this.manda('hola',this.yo());const h=Date.now();for(const[id,g]of this.gente)if(h-g.vez>14000){this.gente.delete(id);this.corta(id);this.oye('sale',id,g)}else if(h-g.vez<4000&&this.id<id&&!this.rtc.has(id))this.llama(id)}
   /** tipo, datos. rapido: posiciones; se admite perder alguna. */
-  manda(tipo,datos,rapido=false){const m=[this.id,(this.n=(this.n+1)%1e9),tipo,datos],s=JSON.stringify(m);if(rapido){let todos=this.gente.size>0;for(const id of this.gente.keys()){const d=this.rtc.get(id)?.dc;if(d?.readyState=='open'){if(d.bufferedAmount<20000)try{d.send(s)}catch{}}else todos=false}if(!todos)for(const b of this.b)if(b.envia('p',s))break;return}
+  manda(tipo,datos,rapido=false){const m=[this.id,(this.n=(this.n+1)%1e9),tipo,datos],s=JSON.stringify(m);if(rapido){let todos=this.gente.size>0;for(const id of this.gente.keys()){const d=this.rtc.get(id)?.dc;if(d?.readyState=='open'){if(d.bufferedAmount<20000)try{d.send(s)}catch{}}else todos=false}/* quien no está en directo la recibe por los dos intermediarios: vale la que llegue antes */if(!todos)for(const b of this.b)b.envia('p',s);return}
     for(const r of this.rtc.values())if(r.dc?.readyState=='open')try{r.dc.send(s)}catch{}for(const b of this.b)b.envia('e',s)}
+  /** A uno solo, por el camino más corto. */
+  a(id,tipo,datos){const s=JSON.stringify([this.id,(this.n=(this.n+1)%1e9),tipo,datos]),d=this.rtc.get(id)?.dc;if(d?.readyState=='open')try{d.send(s);return}catch{}for(const b of this.b)b.envia('p',s)}
+  directo(id){return this.rtc.get(id)?.dc?.readyState=='open'}
   llega(s){if(s.length>9000)return;let m;try{m=JSON.parse(s)}catch{return}if(!Array.isArray(m)||m.length!=4)return;const[id,n,t,d]=m;if(typeof id!='string'||id.length>8||id==this.id||typeof t!='string')return;const k=id+t+n;if(this.vis.has(k))return;this.vis.set(k,1);if(this.vis.size>900){let i=0;for(const q of this.vis.keys()){this.vis.delete(q);if(++i>400)break}}
     if(t=='adios'){const g=this.gente.get(id);if(g){this.gente.delete(id);this.corta(id);this.oye('sale',id,g)}return}
     if(t[0]=='#')return this.senal(id,t,d);let g=this.gente.get(id);if(!g){if(t!='hola'||this.gente.size>=11)return;g={vez:0};this.gente.set(id,g)}g.vez=Date.now();if(t=='hola'){const nuevo=!g.d;g.d=d;this.oye(nuevo?'entra':'hola',id,g);if(nuevo)setTimeout(()=>this.manda('hola',this.yo()),200);return}this.oye(t,id,d)}
