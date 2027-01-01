@@ -26,6 +26,7 @@ La licencia es la que declaran sus autores; no se ha comprobado que toda la obra
 ## Texturas
 
 - Suelos, asfalto y fachadas (`texturas/suelos.webp`, `relieve.webp`): fotografías de [Poly Haven](https://polyhaven.com/license) y [ambientCG](https://docs.ambientcg.com/license/), CC0, recortadas e igualadas de color.
+- Paredes de La Puebla (`texturas/muros.webp` y `piezas.webp`, con su relieve): fotografías de [Poly Haven](https://polyhaven.com/license), CC0: box_profile_metal_sheet, brown_floor_tiles, brown_planks_03, clay_roof_tiles_02, concrete_wall_008, coral_stone_wall, damaged_plaster, dark_wood, granite_tile_03, granular_concrete, large_red_bricks, marble_01, oak_veneer_01, painted_plaster_wall y patterned_clay_plaster. El ladrillo visto, los azulejos y las puertas, ventanas y rejas son dibujo propio.
 - Ramas, hojas y cortezas (`texturas/hojas.webp`): de [EZ-Tree](https://github.com/dgreenheck/ez-tree), de Daniel Greenheck, MIT.
 
 ## Música
