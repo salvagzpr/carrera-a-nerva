@@ -1,0 +1,66 @@
+// La luz del pueblo. Con la planta y la altura de cada edificio se sabe cuánto cielo ve cada punto y dónde da el sol, a cualquier distancia, con una sola lectura de textura por punto.
+// Sin esto, las sombras de las casas acababan a 26 m del coche y una calle estrecha tenía la misma luz que una plaza.
+import * as T from '../vendor/three.min.js';import {M,base,cubierta,lim} from './mapa.js';
+const MOVIL=typeof matchMedia!='undefined'&&matchMedia('(pointer:coarse)').matches;
+/** Casco urbano: [x0, z0, ancho, alto]. Fuera de ahí, todo al sol. */
+const CA=[-1260,-1010,2270,2090],ALT=25.5,LADO=MOVIL?300:420;
+const u={uLz:{value:0},uLzC:{value:new T.Vector4(CA[0],CA[1],1/CA[2],1/CA[3])},uLzV:{value:new T.Vector4(0,0,1/LADO,0)},tLzC:{value:null},tLzS:{value:null},uLzG:{value:1}};
+// ---------- Lo que se añade a todos los materiales con luz ----------
+const CAB=`uniform float uLz,uLzG;uniform vec4 uLzC,uLzV;uniform sampler2D tLzC,tLzS;\n`;
+const MIDE=`float lzSol=1.,lzCie=1.;
+#ifdef LUZ_P
+if(uLz>.5){ vec3 lzW=(-vViewPosition)*mat3(viewMatrix)+cameraPosition;
+#ifdef FLAT_SHADED
+vec3 lzN=normal*mat3(viewMatrix);
+#else
+vec3 lzN=normalize(vNormal)*mat3(viewMatrix);
+#endif
+vec2 lzQ=lzW.xz+lzN.xz*1.1,lzU=(lzQ-uLzC.xy)*uLzC.zw;vec2 lzB=step(vec2(0.),lzU)*step(lzU,vec2(1.));
+if(lzB.x*lzB.y>.5){ vec4 c=texture2D(tLzC,lzU);/* r: cielo que se ve desde el suelo; g: altura media de lo que tapa; b: cota del suelo */
+float y=max(0.,lzW.y-c.b);lzCie=mix(c.r,1.,smoothstep(0.,1.,y/max(c.g*1.15,1.)));
+vec2 v=(lzQ-uLzV.xy)*uLzV.z+.5;float bo=max(abs(v.x-.5),abs(v.y-.5));
+if(bo<.5){float s=texture2D(tLzS,v).r;lzSol=mix(smoothstep(-.18,.32,lzW.y-s),1.,smoothstep(.44,.5,bo));} } }
+#endif
+`;
+const C=T.ShaderChunk,LB=C.lights_fragment_begin,AO=C.aomap_fragment;
+C.lights_fragment_begin=MIDE+LB.replace('getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );\n\t\tdirectLight.color*=lzSol;');
+/* la luz del cielo baja donde no se ve cielo, pero en una calle encalada rebota: de ahí el suelo de 0,3 y el tono algo cálido */
+C.aomap_fragment=AO+`
+#ifdef LUZ_P
+{ float k=mix(.34,1.,lzCie)*uLzG;vec3 kc=vec3(k)*mix(vec3(1.05,1.,.93),vec3(1.),lzCie);reflectedLight.indirectDiffuse*=kc;
+#ifdef STANDARD
+reflectedLight.indirectSpecular*=mix(.3,1.,lzCie);
+#endif
+}
+#endif
+`;
+/* revelado: la curva de cine de siempre, con algo más de color y de contraste. Va en el propio material: no cuesta una pasada más */
+C.tonemapping_pars_fragment=C.tonemapping_pars_fragment.replace('vec3 CustomToneMapping( vec3 color ) { return color; }','vec3 CustomToneMapping(vec3 color){color=ACESFilmicToneMapping(color);float l=dot(color,vec3(.2126,.7152,.0722));color=clamp(mix(vec3(l),color,1.07),0.,1.);return mix(color,color*color*(3.-2.*color),.22);}');
+const conLuz=m=>m.isMeshLambertMaterial||m.isMeshStandardMaterial;
+/* cada material pone su propio onBeforeCompile; aquí se envuelve para sumarle la luz sin tocar ninguno */
+Object.defineProperty(T.Material.prototype,'onBeforeCompile',{configurable:true,set(f){this._propio=f},get(){const m=this;return(s,r)=>{m._propio?.(s,r);if(!conLuz(m))return;Object.assign(s.uniforms,u);s.fragmentShader=s.fragmentShader.replace('#include <common>',()=>'#define LUZ_P\n#include <common>\n'+CAB)}}});
+T.Material.prototype.customProgramCacheKey=function(){return(this._propio||'').toString()};
+// ---------- Pasadas ----------
+const VS='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}';
+const COM=`precision highp float;varying vec2 q;uniform sampler2D tH,tB;uniform vec4 uC;
+float suelo(vec2 p){return texture2D(tB,(p-uC.xy)*uC.zw).r;}float alto(vec2 p){return texture2D(tH,(p-uC.xy)*uC.zw).r*${ALT};}\n`;
+let plano,cam1,esc1,mSol,rtS,listo=false,turno=0;const ult=new T.Vector3(9,9,9);
+const pasa=(ren,m,rt)=>{const a=ren.getRenderTarget(),ac=ren.autoClear,sh=ren.shadowMap.autoUpdate;ren.autoClear=false;ren.shadowMap.autoUpdate=false;plano.material=m;ren.setRenderTarget(rt);ren.render(esc1,cam1);ren.setRenderTarget(a);ren.autoClear=ac;ren.shadowMap.autoUpdate=sh};
+/** Prepara el pueblo: alturas, cota del suelo y cielo visible. Una vez, al cargar. */
+export function prepara(ren){if(!M.pueblo||!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))return;
+  const W=MOVIL?2048:4096,H=Math.round(W*CA[3]/CA[2]),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),e=W/CA[2];g.fillStyle='#000';g.fillRect(0,0,W,H);
+  for(const o of M.edif){if(o.bb[2]<CA[0]||o.bb[0]>CA[0]+CA[2]||o.bb[3]<CA[1]||o.bb[1]>CA[1]+CA[3])continue;const s=base(o.x,o.z),h=lim((o.te?cubierta(o,o.x,o.z)-s+(o.te.pre||0):(o.f||1)*3.1),0,ALT),v=Math.round(h/ALT*255);g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();for(let i=0;i<o.p.length;i+=2)g[i?'lineTo':'moveTo']((o.p[i]-CA[0])*e,(o.p[i+1]-CA[1])*e);g.closePath();g.fill()}
+  const tH=new T.CanvasTexture(c);tH.flipY=false;tH.colorSpace=T.NoColorSpace;tH.generateMipmaps=false;tH.minFilter=tH.magFilter=T.LinearFilter;
+  const n=8,gx=Math.ceil(CA[2]/n)+1,gz=Math.ceil(CA[3]/n)+1,B=new Uint16Array(gx*gz);for(let j=0;j<gz;j++)for(let i=0;i<gx;i++)B[j*gx+i]=T.DataUtils.toHalfFloat(base(CA[0]+(i+.5)*CA[2]/gx,CA[1]+(j+.5)*CA[3]/gz));
+  const tB=new T.DataTexture(B,gx,gz,T.RedFormat,T.HalfFloatType);tB.minFilter=tB.magFilter=T.LinearFilter;tB.needsUpdate=true;
+  plano=new T.Mesh(new T.PlaneGeometry(2,2));plano.frustumCulled=false;esc1=new T.Scene();esc1.add(plano);cam1=new T.OrthographicCamera(-1,1,1,-1,0,1);const comun={tH:{value:tH},tB:{value:tB},uC:u.uLzC},op={depthTest:false,depthWrite:false};
+  const mCie=new T.ShaderMaterial({...op,uniforms:comun,vertexShader:VS,fragmentShader:COM+`void main(){vec2 p=uC.xy+q/uC.zw;float y=suelo(p),s=0.,m=0.;for(int i=0;i<16;i++){float a=(float(i)+.5)*.3926991;vec2 d=vec2(cos(a),sin(a));float t=.9,k=0.,hm=0.;for(int j=0;j<8;j++){vec2 r=p+d*t;float h=suelo(r)+alto(r)-y;k=max(k,h/t);hm=max(hm,h);t*=1.62;}s+=1./(1.+k*k);m+=hm;}gl_FragColor=vec4(s/16.,m/16.,y,1.);}`});
+  const ho={type:T.HalfFloatType,format:T.RGBAFormat,depthBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false},w=MOVIL?1024:2048,rt=new T.WebGLRenderTarget(w,Math.round(w*CA[3]/CA[2]),ho);pasa(ren,mCie,rt);mCie.dispose();u.tLzC.value=rt.texture;
+  /* sombra del sol: para cada punto, hasta qué cota llega la sombra de lo que tiene delante */
+  mSol=new T.ShaderMaterial({...op,uniforms:{...comun,uV:u.uLzV,uS:{value:new T.Vector3()}},vertexShader:VS,fragmentShader:COM+`uniform vec4 uV;uniform vec3 uS;void main(){vec2 p=uV.xy+(q-.5)/uV.z;float l=length(uS.xz),s=-99.;vec2 d=uS.xz/max(l,1e-3);float ta=uS.y/max(l,1e-3),t=.7,pa=.55;for(int i=0;i<26;i++){vec2 r=p+d*t;float a=alto(r);if(a>.3)s=max(s,suelo(r)+a-t*ta);t+=pa;pa*=1.13;}gl_FragColor=vec4(s,0.,0.,1.);}`});
+  const k=MOVIL?512:1024;rtS=new T.WebGLRenderTarget(k,k,ho);u.tLzS.value=rtS.texture;listo=true}
+/** En cada imagen: la ventana de sombras sigue al coche y al sol. dir: hacia el sol (o la luna). */
+export function pon(ren,f,dir){if(!listo||fuera){u.uLz.value=0;u.uLzG.value=listo?.8:1;return}u.uLz.value=1;u.uLzG.value=1;const V=u.uLzV.value,cel=LADO/(MOVIL?512:1024),x=Math.round(f.x/cel)*cel,z=Math.round(f.z/cel)*cel,lejos=Math.hypot(x-V.x,z-V.y);if(lejos<12&&ult.angleTo(dir)<.004&&++turno<9)return;turno=0;V.x=x;V.y=z;ult.copy(dir);mSol.uniforms.uS.value.copy(dir).normalize();pasa(ren,mSol,rtS)}
+export const quita=()=>{u.uLz.value=0},vuelve=()=>{if(listo)u.uLz.value=1};
+/** En el escalón más bajo de calidad se apaga: una lectura de textura menos por punto. */
+let fuera=false;export const apaga=b=>{fuera=b};

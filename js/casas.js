@@ -27,7 +27,8 @@ const PISO=[['w|l|0|nnxhxnn|nnxnxnn/nnxnxnn/nnxnxnn|m'],['w|m|0|vvxhxvv|(dd)xnx(
 const PUB={mB:'#fbf7ec',mA:0,pil:0,zo:['lad','#bb764c'],ma:0,ba:trocea('wwHww'),al:[trocea('wwwww'),trocea('wwwww')],re:'m',R:0,ro:0};
 export const CALLES=new Set();
 /** A cada edificio, su ficha. */
-export function asigna(M){const mapa=new Map();for(const f of FI){let b=null,d=9;for(const o of M.edif){const q=Math.abs(o.x-f.x)+Math.abs(o.z-f.z);if(q<d){d=q;b=o}}if(b)mapa.set(b,f)}
+export function asigna(M){const mapa=new Map(),G=new Map(),g=(x,z)=>Math.round(x/16)*1e4+Math.round(z/16);for(const o of M.edif){const k=g(o.x,o.z);G.get(k)?.push(o)??G.set(k,[o])}
+  for(const f of FI){let b=null,d=9;for(let i=-16;i<17;i+=16)for(let j=-16;j<17;j+=16)for(const o of G.get(g(f.x+i,f.z+j))||[]){const q=Math.abs(o.x-f.x)+Math.abs(o.z-f.z);if(q<d){d=q;b=o}}if(b)mapa.set(b,f)}
   let n=0;for(const o of M.edif){if(o.fr||o.s==4&&!mapa.has(o)||o.s==5||o.x<-1260&&!mapa.has(o))continue;let f=mapa.get(o);const h=mezcla(o.x*10|0,o.z*10|0,11)>>>0,P=o.p,m=P.length/2,L=i=>{const k=(i+1)%m;return Math.hypot(P[k*2]-P[i*2],P[k*2+1]-P[i*2+1])};let mj=-1,lm=0;for(let i=0;i<m;i++)if(o.fl[i]=='1'&&L(i)>lm){lm=L(i);mj=i}if(mj<0)continue;
     if(f)n++;else if(o.s==3)f=PISO[h%5==4?4:(mezcla(o.x/60|0,o.z/60|0,3)>>>0)%4];else if(o.s==6)f=PUB;else if(o.f==2&&BARRIO.some(b=>o.x>b[0]&&o.x<b[1]&&o.z>b[2]&&o.z<b[3]&&(f=b[4][h%b[4].length])));else{const l=TIPO[Math.min(2,o.f-1)];let b=1e9;for(let k=0;k<7;k++){const c=l[(h+k*7919)%l.length],q=Math.abs(c.a-lm)+k*.25;if(q<b){b=q;f=c.f}}}
     if(f.re=='A'&&o.te)o.te={...o.te,t:false,h:o.te.mi,pre:.9};/* almenas: pretil, no alero */o.fi=f;o.fiP=mj;o.fr=[];for(let i=0;i<m;i++)if(o.fl[i]=='1'&&L(i)>2)o.fr[i]=[[0,1,{rec:f,pral:i==mj||L(i)>lm*.9,exacta:mapa.has(o),W:L(i)},0,L(i)]];o.ci=mj;o.hf=4;

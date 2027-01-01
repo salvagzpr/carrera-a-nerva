@@ -1,8 +1,9 @@
 // El mapa: carreteras reales de OpenStreetMap a escala reducida, relieve y consultas rápidas (altura, carretera más próxima, distancia a la meta).
 import {reparte} from './frentes.js';
+import {APP,GUARDA} from './edicion.js';
 export const M={};
 /** Mapa elegido: 'nerva' (carretera, de Sevilla a Nerva) o 'puebla' (La Puebla del Río entera, a tamaño real, con carreras por vueltas). Cambiarlo recarga la página. */
-export const MAPA_=(()=>{try{const q=new URLSearchParams(location.search).get('mapa');if(q=='puebla'||q=='nerva'){localStorage.setItem('nerva-mapa',q);return q}return localStorage.getItem('nerva-mapa')=='puebla'?'puebla':'nerva'}catch{return globalThis.MAPA_PRUEBA||'nerva'}})();
+export const MAPA_=(()=>{if(APP.mapas.length==1)return APP.mapas[0];try{const q=new URLSearchParams(location.search).get('mapa');if(q=='puebla'||q=='nerva'){localStorage.setItem(GUARDA+'mapa',q);return q}return localStorage.getItem(GUARDA+'mapa')=='puebla'?'puebla':'nerva'}catch{return globalThis.MAPA_PRUEBA||'nerva'}})();
 const CEL=48;                         // lado de la casilla para buscar carreteras
 export const azar=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 export const mezcla=(...n)=>{let h=2166136261;for(const v of n)h=Math.imul(h^(v|0),16777619)^(h>>>13);return h|0};

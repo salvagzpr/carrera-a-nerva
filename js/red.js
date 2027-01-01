@@ -1,5 +1,6 @@
 // Partida en línea sin servidor propio. Los móviles se encuentran en dos intermediarios MQTT públicos y gratuitos y, si pueden, pasan a hablarse directamente (WebRTC).
 // Por la red solo viajan el coche elegido y la posición en el juego. Lo que llega se trata como no fiable: se comprueba antes de usarlo.
+import {APP} from './edicion.js';
 const BR=window.__BROKERS||['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];const ENC=new TextEncoder(),DEC=new TextDecoder();
 const cad=s=>{const b=ENC.encode(s);return[b.length>>8,b.length&255,...b]};
 const paq=(t,c)=>{const l=[];let n=c.length;do{let d=n%128;n=n>>7;if(n)d|=128;l.push(d)}while(n);const u=new Uint8Array(1+l.length+c.length);u[0]=t;u.set(l,1);u.set(c,1+l.length);return u};
@@ -16,7 +17,7 @@ export class Mqtt{constructor(url,tema,oye,cambia){Object.assign(this,{url,tema,
   envia(sub,s,ret){if(!this.ok||this.w.bufferedAmount>60000)return false;try{const b=ENC.encode(s),t=cad(this.tema+'/'+sub);const c=new Uint8Array(t.length+b.length);c.set(t);c.set(b,t.length);this.w.send(paq(ret?0x31:0x30,c));return true}catch{return false}}
   cierra(){this.fin=true;clearInterval(this.pi);clearTimeout(this.re);try{this.w.close()}catch{}}}
 export class Sala{
-  constructor(cod,yo,oye){this.cod=cod;this.yo=yo;this.oye=oye;this.id=Math.random().toString(36).slice(2,8);this.gente=new Map();this.vis=new Map();this.n=0;this.t0=Date.now();this.rtc=new Map();const tema='carreranerva/v1/'+cod;this.b=BR.map(u=>new Mqtt(u,tema,s=>this.llega(s),()=>oye('red',this.estado())));this.la=setInterval(()=>this.late(),1500);this.late()}
+  constructor(cod,yo,oye){this.cod=cod;this.yo=yo;this.oye=oye;this.id=Math.random().toString(36).slice(2,8);this.gente=new Map();this.vis=new Map();this.n=0;this.t0=Date.now();this.rtc=new Map();const tema=APP.red+'/v1/'+cod;this.b=BR.map(u=>new Mqtt(u,tema,s=>this.llega(s),()=>oye('red',this.estado())));this.la=setInterval(()=>this.late(),1500);this.late()}
   estado(){return{ok:this.b.some(b=>b.ok),directos:[...this.rtc.values()].filter(r=>r.dc?.readyState=='open').length}}
   late(){this.manda('hola',this.yo());const h=Date.now();for(const[id,g]of this.gente)if(h-g.vez>14000){this.gente.delete(id);this.corta(id);this.oye('sale',id,g)}else if(h-g.vez<4000&&this.id<id&&!this.rtc.has(id))this.llama(id)}
   /** tipo, datos. rapido: posiciones; se admite perder alguna. */

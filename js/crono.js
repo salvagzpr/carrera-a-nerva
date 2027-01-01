@@ -1,12 +1,12 @@
 // Contrarreloj: de La Puebla a Nerva, solo contra el reloj. Lo mismo para todos: mismo tráfico, mismas monedas y motores igualados. Se compite en tiempo, en duros y en golpes.
-import {M,via,ruta,falta,ponRuta,azar,lim,base,suelo} from './mapa.js';import {COCHES,Fisica,crea,tunBase} from './coche.js';import {Mqtt} from './red.js';
+import {M,via,ruta,falta,ponRuta,azar,lim,base,suelo} from './mapa.js';import {COCHES,Fisica,crea,tunBase} from './coche.js';import {Mqtt} from './red.js';import {APP,GUARDA} from './edicion.js';
 /** Semilla fija: si se cambia, cambian el tráfico y los duros, y las marcas dejan de ser comparables: subir también TEMA. */
 export const SEM=2027,RUTAS=[['Por la Venta del Alto','La corta, con tráfico'],['Por Berrocal','La larga, sin un alma']],SAL='gan';
-const TEMA='carreranerva/v1/crono-1',CAT=['t','m','c'];
+const TEMA=APP.red+'/v1/crono-1',CAT=['t','m','c'];
 /** Medallas: oro, plata y bronce. Tiempo en segundos, parte de los duros de la ruta y golpes. */
 export const MED={t:[405,450,510],m:[.9,.7,.45],c:[0,3,8]};
 const $=s=>document.querySelector(s),num=(...a)=>a.every(Number.isFinite);
-const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem('nerva-'+k))??d}catch{return d}},guarda=(k,v)=>{try{localStorage.setItem('nerva-'+k,JSON.stringify(v))}catch{}};
+const lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(GUARDA+k))??d}catch{return d}},guarda=(k,v)=>{try{localStorage.setItem(GUARDA+k,JSON.stringify(v))}catch{}};
 /** 6:42,3 */
 export const reloj3=t=>{const d=Math.round(t*10);return`${Math.floor(d/600)}:${String(Math.floor(d/10)%60).padStart(2,'0')},${d%10}`};
 // ---------- Duros ----------
