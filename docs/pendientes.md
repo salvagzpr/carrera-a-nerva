@@ -1,7 +1,12 @@
 # Pendientes
 
+- **Contrarreloj:** ajustar las medallas de tiempo con las primeras marcas reales.
+- **Edición de venta:** puerta con código, informe legal y estudio para otros municipios, hechos y fuera de este repositorio, que es público. Falta crear su repositorio privado.
+- **Casas de La Puebla:** faltan 3.482, y volver a verificar las 634 hechas con las fotos de fachada del Catastro. Street View no se usa más: sus condiciones no permiten hacer un producto con él. En su lugar, Catastro, imágenes con licencia abierta y grabaciones propias.
 - **Comprobar en los móviles la v29:** que dos jugadores en el mismo wifi ven lo mismo y notan los dos los choques. En la sala sale si van en directo o por internet, y los milisegundos.
-- **Música:** pedir al autor el archivo y el permiso por escrito. Sin él, en iPhone hay que pulsar una vez el reproductor.
+- **Música:** hay permiso del autor, según Salvador (1/1/2027), y se pueden usar otras sesiones suyas publicadas. Sale en los créditos con su nombre y su página. Falta el archivo: con él suena también en iPhone, sin reproductor.
+- **Más tipos de música** en el juego, más adelante. Por decidir cómo.
+- **Voces:** pedir permiso al amigo que puso la suya para la edición de venta. Salvador añadirá más, probablemente suyas.
 - **Pegatinas:** esperar los stickers de Salvador; condiciones en `docs/taller.md`.
 - Policía y ladrones: jugarlo en los móviles y ver si la ventaja de la policía (10 %), los tres minutos y la zona están bien para cinco. Se cambian en `js/caza.js`: `VENTAJA`, `DURA` y `zona()`.
 - La Puebla: que Salvador y los de allí digan qué casas o bares no se parecen; cada uno se cambia en su línea (`docs/casas-puebla.md`). Y si los circuitos gustan, sobre todo la recta del Cruce. Lo que falta está al final de `docs/puebla.md`.

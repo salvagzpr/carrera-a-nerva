@@ -9,6 +9,7 @@ Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Pyth
 - `python3 pruebas/sala-puebla.py`: dos ventanas con mapas distintos acaban en la misma sala, el mismo mapa y la misma carrera.
 - `node pruebas/caza.mjs`, `python3 pruebas/caza.py`, `sala-caza.py` y `tele-caza.py`: policía y ladrones (`docs/policia-y-ladrones.md`).
 - `node pruebas/fisica.mjs`: volante, aceleración, frenada, derrape, muros y árboles a 10, 20 y 60 imágenes por segundo, y tráfico.
+- `python3 pruebas/mandos.py`, `tumba.py`, `crono.py` y `juntos.py`, y `node pruebas/rival.mjs`: controles, borde de la carretera, contrarreloj y dos móviles viendo lo mismo.
 - `python3 pruebas/objetos.py`: dados, cada objeto, reserva, mirar atrás y flecha.
 - `python3 pruebas/carrera.py`: cinco carreras completas con piloto automático, una por coche.
 - `python3 pruebas/actualiza.py`: al publicar otra versión, el juego se pone al día antes del menú; sin red, abre con la guardada.
@@ -29,3 +30,5 @@ Resultado del 31/12/2026, quinta versión: superadas geometría, objetos, cinco 
 Séptima versión, 31/12/2026: superadas geometría, física y cinco carreras (412 a 491 s) con el relieve nuevo. Las caídas del piloto automático están en la sierra, igual que en la versión anterior.
 
 Resultado del 1/1/2027, La Puebla ampliada: superadas geometría, física, saltos de los dos mapas (31 saltos y 67 placas en La Puebla), los seis circuitos sin obstáculos, una carrera por circuito con rivales (de 5,6 a 6,1 minutos las dos abiertas, con el piloto automático) y la sala con dos ventanas y mapas distintos.
+
+Resultado del 1/1/2027, versiones 29 y 30: superadas mandos, borde de la carretera, dos móviles, sala con y sin conexión directa, policía y ladrones, objetos, tele, presentación, circuitos 0 y 4, contrarreloj, física, geometría y saltos. Las pruebas de varias ventanas ya no dibujan: van diez veces más rápido.

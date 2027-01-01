@@ -26,3 +26,6 @@ Del 31/12/2026.
 - **1/1/2027, derrape en una sola mano**, la que elija cada uno, pedido por Salvador. Con eso vuelve el pulgar del gas a la izquierda, descartado el 31/12: ahora no suelta el gas. Detalle en `docs/controles.md`.
 - **1/1/2027, sin logotipos reales en las pegatinas:** `docs/taller.md`.
 - **1/1/2027, dos ediciones:** la de los amigos, con todo abierto, y la de venta, con paquetes que se abren con puntos.
+- **1/1/2027, contrarreloj con dos caminos** y tres clasificaciones, pedido por Salvador. Aznalcóllar se descartó: en el mapa esa carretera no sigue hasta Nerva.
+- **1/1/2027, dos aplicaciones separadas**, pedido por Salvador: «Carrera a Nerva» queda para los amigos y como banco de pruebas; La Puebla pasa a ser otra, la que se quiere vender, y más adelante Coria del Río con el mismo método. El motor de conducción es común. Hasta que la nueva funcione, La Puebla sigue también aquí.
+- **1/1/2027, Street View no se usa más.** Las 634 casas ya hechas se quedan; para la aplicación de venta se comprueban una a una con el Catastro y con grabaciones propias.

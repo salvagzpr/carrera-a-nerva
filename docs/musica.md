@@ -1,6 +1,7 @@
 # Música
 
-- Sesión «Intertidal», de pmorales (61 min 40 s), con el reproductor oficial de SoundCloud. Necesita red; sin ella, el juego sigue igual y sin música.
+- Su autor da permiso para usarla y también otras sesiones suyas publicadas, según Salvador (1/1/2027). En los créditos: «Esta sesión es Intertidal, de P. Morales», con enlace a su página.
+- Sesión «Intertidal», de P. Morales (61 min 40 s), con el reproductor oficial de SoundCloud. Necesita red; sin ella, el juego sigue igual y sin música.
 - **Portada:** desde 9:57. **Al declarar ganador:** desde 47:30. Elegidos por la lista de temas, **sin haberlos oído**.
 - **Cambiarlos:** `MOMENTOS` en `js/musica.js` (`s`, segundo de inicio; `v`, volumen de 0 a 100).
 - Empieza con el primer toque: los navegadores no dejan sonar nada antes.
