@@ -44,7 +44,7 @@ T.Material.prototype.customProgramCacheKey=function(){return(this._propio||'').t
 const VS='varying vec2 q;void main(){q=uv;gl_Position=vec4(position.xy,0.,1.);}';
 const COM=`precision highp float;varying vec2 q;uniform sampler2D tH,tB;uniform vec4 uC;
 float suelo(vec2 p){return texture2D(tB,(p-uC.xy)*uC.zw).r;}float alto(vec2 p){return texture2D(tH,(p-uC.xy)*uC.zw).r*${ALT};}\n`;
-let plano,cam1,esc1,mSol,rtS,listo=false,turno=0;const ult=new T.Vector3(9,9,9);
+let plano,cam1,esc1,mSol,rtS,rtT,listo=false,fila=0;const VT=new T.Vector4(0,0,1/LADO,0),FILAS=MOVIL?4:8;
 const pasa=(ren,m,rt)=>{const a=ren.getRenderTarget(),ac=ren.autoClear,sh=ren.shadowMap.autoUpdate;ren.autoClear=false;ren.shadowMap.autoUpdate=false;plano.material=m;ren.setRenderTarget(rt);ren.render(esc1,cam1);ren.setRenderTarget(a);ren.autoClear=ac;ren.shadowMap.autoUpdate=sh};
 /** Prepara el pueblo: alturas, cota del suelo y cielo visible. Una vez, al cargar. */
 export function prepara(ren){if(!M.pueblo||!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))return;
@@ -57,10 +57,14 @@ export function prepara(ren){if(!M.pueblo||!ren.extensions.has('EXT_color_buffer
   const mCie=new T.ShaderMaterial({...op,uniforms:comun,vertexShader:VS,fragmentShader:COM+`void main(){vec2 p=uC.xy+q/uC.zw;float y=suelo(p),s=0.,m=0.;for(int i=0;i<16;i++){float a=(float(i)+.5)*.3926991;vec2 d=vec2(cos(a),sin(a));float t=.9,k=0.,hm=0.;for(int j=0;j<8;j++){vec2 r=p+d*t;float h=suelo(r)+alto(r)-y;k=max(k,h/t);hm=max(hm,h);t*=1.62;}s+=1./(1.+k*k);m+=hm;}gl_FragColor=vec4(s/16.,m/16.,y,1.);}`});
   const ho={type:T.HalfFloatType,format:T.RGBAFormat,depthBuffer:false,minFilter:T.LinearFilter,magFilter:T.LinearFilter,generateMipmaps:false},w=MOVIL?1024:2048,rt=new T.WebGLRenderTarget(w,Math.round(w*CA[3]/CA[2]),ho);pasa(ren,mCie,rt);mCie.dispose();u.tLzC.value=rt.texture;
   /* sombra del sol: para cada punto, hasta qué cota llega la sombra de lo que tiene delante */
-  mSol=new T.ShaderMaterial({...op,uniforms:{...comun,uV:u.uLzV,uS:{value:new T.Vector3()}},vertexShader:VS,fragmentShader:COM+`uniform vec4 uV;uniform vec3 uS;void main(){vec2 p=uV.xy+(q-.5)/uV.z;float l=length(uS.xz),s=-99.;vec2 d=uS.xz/max(l,1e-3);float ta=uS.y/max(l,1e-3),t=.7,pa=.55;for(int i=0;i<26;i++){vec2 r=p+d*t;float a=alto(r);if(a>.3)s=max(s,suelo(r)+a-t*ta);t+=pa;pa*=1.13;}gl_FragColor=vec4(s,0.,0.,1.);}`});
-  const k=MOVIL?512:1024;rtS=new T.WebGLRenderTarget(k,k,ho);u.tLzS.value=rtS.texture;listo=true}
+  mSol=new T.ShaderMaterial({...op,uniforms:{...comun,uV:{value:VT},uS:{value:new T.Vector3()}},vertexShader:VS,fragmentShader:COM+`uniform vec4 uV;uniform vec3 uS;void main(){vec2 p=uV.xy+(q-.5)/uV.z;float l=length(uS.xz),s=-99.;vec2 d=uS.xz/max(l,1e-3);float ta=uS.y/max(l,1e-3),t=.7,pa=.55;for(int i=0;i<26;i++){vec2 r=p+d*t;float a=alto(r);if(a>.3)s=max(s,suelo(r)+a-t*ta);t+=pa;pa*=1.13;}gl_FragColor=vec4(s,0.,0.,1.);}`});
+  const k=MOVIL?512:1024;rtS=new T.WebGLRenderTarget(k,k,ho);rtT=new T.WebGLRenderTarget(k,k,ho);u.tLzS.value=rtS.texture;u.uLzV.value.x=1e9;listo=true}
 /** En cada imagen: la ventana de sombras sigue al coche y al sol. dir: hacia el sol (o la luna). */
-export function pon(ren,f,dir){if(!listo||fuera){u.uLz.value=0;u.uLzG.value=listo?.8:1;return}u.uLz.value=1;u.uLzG.value=1;const V=u.uLzV.value,cel=LADO/(MOVIL?512:1024),x=Math.round(f.x/cel)*cel,z=Math.round(f.z/cel)*cel,lejos=Math.hypot(x-V.x,z-V.y);if(lejos<12&&ult.angleTo(dir)<.004&&++turno<9)return;turno=0;V.x=x;V.y=z;ult.copy(dir);mSol.uniforms.uS.value.copy(dir).normalize();pasa(ren,mSol,rtS)}
+export function pon(ren,f,dir){if(!listo||fuera){u.uLz.value=0;u.uLzG.value=listo?.8:1;return}u.uLz.value=1;u.uLzG.value=1;const V=u.uLzV.value,n=MOVIL?512:1024,cel=LADO/n,salto=Math.hypot(f.x-V.x,f.z-V.y)>70;
+  /* por franjas, una en cada imagen, en la copia que no se ve; al acabar se cambian. De golpe costaba 7 ms en una gráfica Intel, y daba un tironcito */
+  if(salto||!fila){VT.x=Math.round(f.x/cel)*cel;VT.y=Math.round(f.z/cel)*cel;mSol.uniforms.uS.value.copy(dir).normalize();fila=0}
+  rtT.scissorTest=!salto;if(!salto)rtT.scissor.set(0,fila*n/FILAS,n,n/FILAS);pasa(ren,mSol,rtT);if(!salto&&++fila<FILAS)return;
+  fila=0;const a=rtS;rtS=rtT;rtT=a;u.tLzS.value=rtS.texture;V.x=VT.x;V.y=VT.y}
 export const quita=()=>{u.uLz.value=0},vuelve=()=>{if(listo)u.uLz.value=1};
-/** En el escalón más bajo de calidad se apaga: una lectura de textura menos por punto. */
+/** Solo se apaga con la imagen en «Baja», elegida a mano. */
 let fuera=false;export const apaga=b=>{fuera=b};

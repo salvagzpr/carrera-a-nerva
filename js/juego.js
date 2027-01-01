@@ -324,7 +324,7 @@ function cuadro(ts){requestAnimationFrame(cuadro);const h=ts?ts/1000+salto:ahora
 let ambT=0,ambP=[0,0,999];function suenaCampo(dt,w){if((ambT-=dt)<0){ambT=.4;const f=mio,z=zona(f.x,f.z);let p=0;for(const[a,b]of[[0,0],[30,0],[-30,0],[0,30],[0,-30]])if(zona(f.x+a,f.z+b)==5)p+=.2;let d=999;for(const[x,q]of M.campanas)d=Math.min(d,Math.hypot(x-f.x,q-f.z));ambP=[z,p,d];SO.ambiente(w,z,p,d,Math.abs(f.vx),reloj,.4)}}
 /** Calidad automática: escalones de nitidez y distancia. Se elige midiendo el móvil en la pantalla de carga y, si durante la carrera no llega, se baja al momento. */
 const ESCALON=[[.75,.55],[.9,.62],[1.1,.75],[1.35,.9],[1.7,1],[2,1]];let niv=lim(lee('nivel',tactil?3:5)|0,0,5),rt=0,rn=0,tope=null,subido=false;
-function escala(n){niv=lim(n,0,ESCALON.length-1);const[p,r]=ESCALON[niv];pr=Math.min(devicePixelRatio||1,p);LZ.apaga(niv<1);if(radio!=r){radio=r;MU.pon(r)}talla()}
+function escala(n){niv=lim(n,0,ESCALON.length-1);const[p,r]=ESCALON[niv];pr=Math.min(devicePixelRatio||1,p);LZ.apaga(yo.aj.cal=='baja');if(radio!=r){radio=r;MU.pon(r)}talla()}
 /** Dibuja unas cuantas veces la escena de salida y espera a la gráfica: milisegundos por imagen. */
 function mide(n=4){const g=ren.getContext(),b=new Uint8Array(4),l=[];for(let i=0;i<n;i++){const t=performance.now();ren.render(esc,cam);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);l.push(performance.now()-t)}return l.sort((a,b)=>a-b)[n>>1]}
 function tantea(){if(yo.aj.cal!='auto'||document.hidden||esMando())return;tope=null;const m0=niv;if(!subido&&niv<ESCALON.length-1){subido=true;escala(niv+1)}mide(3);let ms=mide();const t=performance.now();while(ms>9.5&&niv>0&&performance.now()-t<1500){escala(niv-1);mide(1);ms=mide()}tantea.ms=ms;if(niv!=m0)guarda('nivel',niv)}
