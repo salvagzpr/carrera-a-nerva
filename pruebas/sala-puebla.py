@@ -1,8 +1,8 @@
 """Sala en La Puebla: quien entra con el otro mapa puesto recarga solo y vuelve a la sala. Necesita node pruebas/intermediario.mjs"""
 from base import *
 I="window.__BROKERS=['ws://localhost:9001/mqtt'];localStorage.setItem('nerva-ajustes','{\"cal\":\"baja\",\"mudo\":1}');"
-A=J(320,180,init=I,q='?mapa=puebla');A.js("JUEGO.yo.cir=2");A.js("JUEGO.eligeCircuito(2);JUEGO.entraSala('PBLA')");time.sleep(4);print('A en sala, circuito',A.js("JUEGO.sala.op.cir"),flush=True)
-B=J(320,180,init=I,b=A.b);print('B empieza en',B.js("JUEGO.M.pueblo||'Nerva'"),flush=True);B.js("JUEGO.entraSala('PBLA')")
+A=J(320,180,pinta=False,init=I,q='?mapa=puebla');A.js("JUEGO.yo.cir=2");A.js("JUEGO.eligeCircuito(2);JUEGO.entraSala('PBLA')");time.sleep(4);print('A en sala, circuito',A.js("JUEGO.sala.op.cir"),flush=True)
+B=J(320,180,pinta=False,init=I,b=A.b);print('B empieza en',B.js("JUEGO.M.pueblo||'Nerva'"),flush=True);B.js("JUEGO.entraSala('PBLA')")
 B.g.wait_for_function("window.JUEGO&&JUEGO.M&&JUEGO.M.pueblo&&JUEGO.sala&&JUEGO.sala.gente.size>0",timeout=200000);print('B ahora en',B.js("[JUEGO.M.pueblo,JUEGO.sala.cod,JUEGO.sala.op.cir,JUEGO.M.C.i,location.search]"),flush=True)
 A.js("document.querySelector('#bYa').click()");
 for p in(A,B):p.g.wait_for_function("JUEGO.modo=='carrera'&&JUEGO.reloj>3",timeout=200000)

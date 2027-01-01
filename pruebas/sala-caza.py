@@ -4,7 +4,7 @@ I="window.__BROKERS=['ws://localhost:9001/mqtt'];localStorage.setItem('nerva-aju
 mapa=sys.argv[1] if len(sys.argv)>1 else 'nerva';mal=0
 def ok(b,t):
     global mal;mal+=not b;print('bien ' if b else 'MAL  ',t,flush=True)
-A=J(420,200,init=I,q='?tactil&mapa='+mapa);V=[A]+[J(420,200,init=I,q='?tactil&mapa='+mapa,b=A.b) for _ in range(2)]
+A=J(420,200,pinta=False,init=I,q='?tactil&mapa='+mapa);V=[A]+[J(420,200,pinta=False,init=I,q='?tactil&mapa='+mapa,b=A.b) for _ in range(2)]
 for v,c in zip(V,['406','caddy','p208']):v.js("c=>{JUEGO.yo.coche=c;JUEGO.entraSala('CAZA')}",c);time.sleep(2)
 for v in V:v.g.wait_for_function("JUEGO.pil.size==2",timeout=120000)
 n=0
@@ -20,7 +20,7 @@ def ronda(k):
     ok(min(((d[i][3]-d[j][3])**2+(d[i][4]-d[j][4])**2)**.5 for i in range(3) for j in range(i))>40,'cada uno sale en su sitio')
     p=[x[0]==x[1] for x in d].index(True);yafue.append(d[p][1]);return p,[i for i in range(3) if i!=p],d
 p,l,d=ronda(0);P=V[p]
-P.g.wait_for_function("[...JUEGO.pil.values()].every(p=>p.jug&&p.buf.length>1)",timeout=120000)
+P.g.wait_for_function("[...JUEGO.pil.values()].every(p=>p.jug&&p.buf.length>0)",timeout=120000)
 def pilla(P,i):P.js("id=>{const f=JUEGO.pil.get(id).f,m=JUEGO.mio;m.coloca(f.x-Math.sin(f.yaw)*4.2,f.z-Math.cos(f.yaw)*4.2,f.yaw);JUEGO.pone()}",i)
 pilla(P,d[l[0]][1]);V[l[0]].g.wait_for_function("JUEGO.carr.yo.preso>0",timeout=60000);time.sleep(3)
 ok(all(v.js("id=>(id==JUEGO.carr.yo.id?JUEGO.carr.yo:JUEGO.pil.get(id)).preso>0",d[l[0]][1]) for v in V),'el primero, pillado para los tres; HUD del otro: '+V[l[1]].js("document.querySelector('#arriba').innerText").replace('\n',' '))
