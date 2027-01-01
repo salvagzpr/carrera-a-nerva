@@ -86,7 +86,7 @@ export const CASAS=`-340,-554|w|p|s|xVxVx||0
 -47,338|w|l|0|vvp|B|yR
 -42,340|#aaa69e/l|-|0|vp1|bb|m
 -122,115|w|#2f4a3a|0|E^3EV|xx|m
--125,122|#efdcae|#2f4a3a|y|E^3h|bbb|mR|BAR@#efe6c6,#7a2a20
+-125,122|#efdcae|#2f4a3a|y|E^3h|bbb|mR|MAMÁ CONCHITA · TIENDA BAR@#17181a,#ffffff
 -247,264|#cdb196|-|0|vv|nn|m
 -260,273|#cdb196|-|0|vv|nn|m
 -313,265|w|#b5533c|0|xEG||m
@@ -147,7 +147,7 @@ export const CASAS=`-340,-554|w|p|s|xVxVx||0
 -166,456|w|P|s|vpv||m
 -159,460|#efd08c|-|0|E^2E^2|(vv)|y
 -186,-226|w|l|0|vnxhxnn|nnbxnbn|m
--187,-169|w|l|0|vnxhxnn|nnbxnbn|m
+-187,-169|w|l|0|nnxhxnn|nnbxnbn|m|BAR LOS MONTEROS@#1f3f2c,#f2ead0
 -181,-89|w|l|0|vnxhxnn|nnbxnbn|m
 -169,-19|w|l|0|vnxhxnn|nnbxnbn|m
 -297,179|#dfae62|-|0|V|V|t
@@ -207,7 +207,7 @@ export const CASAS=`-340,-554|w|p|s|xVxVx||0
 129,-567|w|t|y|Vp8||yB
 125,-553|#ecd9ae|#9a5a3a|0|V^1pv|(ddd)|m|CASA JUAN@#5a4634,#f3e6c8
 137,-534|w+y|#4a2a22|y|E^4|v|y|BAR@#1c1c1e,#e8e8e8
-148,-606|w|g|0|h|B/B|m
+148,-606|#e8cf9a|g|0|xEhE|(dd)x(dd)/(dd)x(dd)|m|BAR LAS LOZAS@#4b2d4f,#efe6f2
 138,-527|w|t|0|V3p2V3|vbv|m
 164,-553|#efe0b0|m|p|V|b/b|m
 157,-547|#efe0b0|m|p|V|b/b|m
@@ -267,7 +267,7 @@ export const CASAS=`-340,-554|w|p|s|xVxVx||0
 252,169|q|-|0|xxx||t
 253,160|q|-|0|xxx||t
 263,216|w+l|l|l|VP|bv|lR
-271,205|w|l|l|Pvv||m
+271,205|w|t|y|P2VV||yR|TABERNA EL VELERO@#f4f1e6,#24509a
 268,192|w|l|l|vpv||m
 279,154|w|#c9a878|0|xxxx||m
 136,-522|w|m|w|VPV|bCb|mR
@@ -464,7 +464,6 @@ export const CASAS=`-340,-554|w|p|s|xVxVx||0
 125,-105|w|m|0|xEE|n|m|NOTARÍA@#cfe3da,#2a5a4a
 130,-105|w|m|0|E|x|m
 134,-78|w|-|0|ExxxE|xxx|m
--282,211|#e3a878|-|b|VV|(dd)|tB
 -299,226|w|l|0|p3Vh|nb|t
 -293,228|w|l|0|hWx|nb|t
 -288,231|w|l|0|hWx|nb|t
@@ -630,4 +629,6 @@ export const CASAS=`-340,-554|w|p|s|xVxVx||0
 121,176|w|#b98a74|a|V|v|m
 137,177|#efdca8|y|0|KK||t
 140,183|#efdca8|y|0|KK||t
-121,182|w|-|0|xx|xx|m`;
+121,182|w|-|0|xx|xx|m
+47,-597|w|#7a4a3a|0|xxP4xx|xxx|A|LA COPILLA@#eef0ef,#15171a
+37,-576|w|t|0|xg7x||m`;

@@ -90,6 +90,8 @@ const PUEBLA={
     for(let x=-27;x<-7;x+=4.6){const y=14.2+(x+47.7)*.058;for(const z of[-.95,.95])p.caja(.24,y-11.5,.24,N,{p:[x,(y+11.5)/2-.2,z]})}for(const x of[21,29])for(const z of[-.95,.95])p.caja(.24,4.6,.24,N,{p:[x,14.6,z]});
     // remate azul de las torres, con sus ventanitas
     for(const x of[-4.5,15.2]){p.caja(3.1,.25,4.3,'#1c2a5c',{p:[x,19.1,0]}).caja(3.3,2.3,4.5,'#26357a',{p:[x,20.35,0]}).caja(3.5,.2,4.7,'#1c2a5c',{p:[x,21.55,0]});for(const s of[-1,1])for(let k=0;k<4;k++){p.caja(.06,.34,.34,'#c9d6ee',{p:[x+s*1.66,20.9,-1.35+k*.9]}).caja(.34,.34,.06,'#c9d6ee',{p:[x-1.05+k*.7,20.9,s*2.26]})}}return p.geo()},
+  churreria(){const p=P();p.caja(3.6,2.7,3,'#f3eee2',{p:[-.9,1.35,0]}).caja(3.62,.9,3.02,'#c98a66',{p:[-.9,.45,0]}).caja(2.4,2.4,2.8,'#c07a58',{p:[2,1.2,0]}).caja(6.3,.14,3.3,'#8d9294',{p:[.1,2.77,0]}).caja(1.5,1,.08,'#2a62b4',{p:[-1.2,1.75,1.52]}).caja(.35,2.6,.06,'#fbf9f2',{p:[.5,1.3,1.53]});for(let k=0;k<9;k++)p.caja(.36,.05,1.5,k%2?'#efe6cc':'#d9b24a',{p:[-2.35+k*.36,2.35,2.15],r:[.32,0,0]});return p.caja(3.3,.06,.45,'#dfe2e1',{p:[-1.1,1.2,1.7]}).geo()},
+  terraza(){const p=P(),G='#565d62';for(let k=0;k<=6;k++)p.caja(.1,2.6,.1,G,{p:[-4.4+k*1.467,1.3,1.75]});for(const z of[-1.75,1.75])p.caja(8.9,.14,.14,G,{p:[0,2.55,z]}).caja(8.9,.1,.1,G,{p:[0,.9,z]});p.caja(8.8,.85,.06,'#8d8f90',{p:[0,.45,1.75]}).caja(8.8,1.5,.03,'#5f7480',{p:[0,1.72,1.75]});for(const x of[-4.4,4.4])p.caja(.06,.85,3.5,'#8d8f90',{p:[x,.45,0]}).caja(.03,1.5,3.5,'#5f7480',{p:[x,1.72,0]});return p.caja(9.3,.12,3.9,'#3b4247',{p:[0,2.68,0]}).geo()},
   /** Carpa de rayas de la explanada: pilares y zuncho granates, faldones rojos y blancos y cabecera redonda al oeste. */
   carpa(){const p=P(),R='#bf4a4c',B='#efebe2',G='#7c3a30',H=4.1,U=1.9,W=9.4;for(let k=0;k<6;k++){const x=-5+k*3.5+1.75,c=k%2?B:R,l=Math.hypot(W,U),a=Math.atan2(U,W);for(const s of[-1,1])p.caja(3.5,.06,l,c,{p:[x,H+U/2,s*W/2],r:[s*a,0,0]})}
     for(let k=0;k<8;k++)p.pon(new T.ConeGeometry(W,U,1,1,true,PI+k*PI/8,PI/8),k%2?R:B,{p:[-5,H+U/2,0]});
@@ -125,6 +127,9 @@ export function montaPuebla(grupo,mf,{fijo,tapa,solido}){
     for(const[x,z]of[[-15,-4],[-18.5,-2.5],[-15.5,2.5],[-18.5,3.5]]){const[X,Z]=w(x,z);fijo('mesa',X,base(X,Z),Z,x,1,1);solido(X,Z,.6)}
     const g=PUEBLA.tocon();for(let i=0;i<7;i++){const X=-7150+i*6.2+(i%3),Z=3850-i*5.4+(i%2)*1.5;if(borde(X,Z,6)<1.5)continue;const t=new T.Mesh(g,mf);t.position.set(X,base(X,Z)-.1,Z);t.rotation.y=i*1.7;t.scale.setScalar(.8+(i*7%5)*.12);t.castShadow=true;grupo.add(t);solido(X,Z,.8)}}
   {const m=pon('pasarela',-144.5,-132.8,.088,0);for(const s of[1,-1])hijo(m,letreroP(9.5,.72,'LA PUEBLA DEL RÍO','#b8262b','#ffffff'),5,17.45,s*1.42,s>0?0:PI)}
+  // Churrería junto a la Pasarela y terraza acristalada de la cafetería, frente a la explanada
+  {const v=via(-75,-123,40),a=v?Math.atan2(v.x+75,v.z+123):0,y=base(-75,-123),m=pon('churreria',-75,-123,a,y);hijo(m,letreroP(2.6,.5,'CHURROS Y CHOCOLATE','#f0cb3c','#b5342a'),-.6,3.05,1.62);tapa({x:-75,z:-123,a:-a,w:6,d:3.2,f:1,s:9})}
+  {const v=via(33,-591,40);if(v){const a=Math.atan2(v.x-33,v.z+591),m=pon('terraza',33,-591,a,base(33,-591));hijo(m,letreroP(5.4,.5,'CAFETERÍA BAR DOÑANA','#3b4247','#f2ead0'),0,2.75,1.86);tapa({x:33,z:-591,a:-a,w:9,d:3.6,f:1,s:9})}}
   {pon('carpa',-258,-121.4,0,base(-250,-121));for(let k=0;k<5;k++)for(const s of[-1,1])solido(-263+k*5.2,-121.4+s*9.2,.3)}
   if(M.pabellon)pon('pabellon',...M.pabellon.slice(0,2),M.pabellon[2],base(...M.pabellon));
   {const x=284.6,z=231,y=base(280,228);pon('pantalan',x,z,Math.atan2(18.5,13.5),y+.55)}

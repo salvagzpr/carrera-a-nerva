@@ -14,7 +14,7 @@ const trocea=s=>{const l=[];let g=0,G=0;for(const m of s.matchAll(/([A-Za-z()])(
 const FI=CASAS.split('\n').map(s=>{const[k,mu,zo,ma,ba,al,re,ro]=s.split('|'),[x,z]=k.split(',').map(Number),[m0,pil]=mu.split('+'),[mB,mA]=m0.split('/'),R=/[RB]$/.exec(re)?.[0],c=re.replace(/[RB]$/,'');return{x,z,mB:lee(mB,MUR),mA:mA?lee(mA,MUR):0,pil:pil?lee(pil,MAR):0,zo:zo[0]=='#'?['pin',zo]:lee(zo,ZOC)||0,ma:lee(ma,MAR),ba:trocea(ba),al:al?al.split('/').map(trocea):[],re:c,R,ro:ro?{t:ro.split('@')[0],c:ro.split('@')[1].split(',')}:0}});
 for(const f of FI)for(const l of[f.ba,...f.al])for(const q of l)if(!(l==f.ba?BAJO:ALTO)[q.t]){console.warn("letra",q.t,f.x,f.z);q.t="x"}
 for(const f of FI)if(f.mA){const t=f.mB;f.mB=f.mA;f.mA=t}/* en el texto va «arriba/abajo» */
-export const BARES=/BAR|TAPAS|ESQUINA|CASA JUAN|CAFET|PEÑA/;
+export const BARES=/BAR|TAPAS|ESQUINA|CASA JUAN|CAFET|PEÑA|TABERNA/;
 export const ROTULOS=FI.filter(f=>f.ro).map(f=>f.ro);
 /* las que no se han descrito se parecen a las que sí: se sortean entre las del mismo porte */
 const TIPO={};for(const f of FI){const a=f.ba.reduce((s,q)=>s+BAJO[q.t][0]+.5,0);if(f.ba.every(q=>q.t=='x')||f.ro||f.mB?.[0]=='roto'||f.mB?.[0]=='hor'||f.mB?.[0]=='tos'||f.mB?.[0]=='pie')continue;(TIPO[Math.min(2,f.al.length)]??=[]).push({f,a})}
@@ -30,7 +30,7 @@ export const CALLES=new Set();
 export function asigna(M){const mapa=new Map();for(const f of FI){let b=null,d=9;for(const o of M.edif){const q=Math.abs(o.x-f.x)+Math.abs(o.z-f.z);if(q<d){d=q;b=o}}if(b)mapa.set(b,f)}
   let n=0;for(const o of M.edif){if(o.fr||o.s==4&&!mapa.has(o)||o.s==5||o.x<-1260&&!mapa.has(o))continue;let f=mapa.get(o);const h=mezcla(o.x*10|0,o.z*10|0,11)>>>0,P=o.p,m=P.length/2,L=i=>{const k=(i+1)%m;return Math.hypot(P[k*2]-P[i*2],P[k*2+1]-P[i*2+1])};let mj=-1,lm=0;for(let i=0;i<m;i++)if(o.fl[i]=='1'&&L(i)>lm){lm=L(i);mj=i}if(mj<0)continue;
     if(f)n++;else if(o.s==3)f=PISO[h%5==4?4:(mezcla(o.x/60|0,o.z/60|0,3)>>>0)%4];else if(o.s==6)f=PUB;else if(o.f==2&&BARRIO.some(b=>o.x>b[0]&&o.x<b[1]&&o.z>b[2]&&o.z<b[3]&&(f=b[4][h%b[4].length])));else{const l=TIPO[Math.min(2,o.f-1)];let b=1e9;for(let k=0;k<7;k++){const c=l[(h+k*7919)%l.length],q=Math.abs(c.a-lm)+k*.25;if(q<b){b=q;f=c.f}}}
-    o.fi=f;o.fiP=mj;o.fr=[];for(let i=0;i<m;i++)if(o.fl[i]=='1'&&L(i)>2)o.fr[i]=[[0,1,{rec:f,pral:i==mj||L(i)>lm*.9,exacta:mapa.has(o),W:L(i)},0,L(i)]];o.ci=mj;o.hf=4;
+    if(f.re=='A'&&o.te)o.te={...o.te,t:false,h:o.te.mi,pre:.9};/* almenas: pretil, no alero */o.fi=f;o.fiP=mj;o.fr=[];for(let i=0;i<m;i++)if(o.fl[i]=='1'&&L(i)>2)o.fr[i]=[[0,1,{rec:f,pral:i==mj||L(i)>lm*.9,exacta:mapa.has(o),W:L(i)},0,L(i)]];o.ci=mj;o.hf=4;
     /* en las esquinas, el azulejo con el nombre de la calle */const nom=o.fr.map((l,i)=>{if(!l)return'';const k=(i+1)%m;return via((P[i*2]+P[k*2])/2,(P[i*2+1]+P[k*2+1])/2,15,c=>c.nom)?.c.nom||''}),dis=new Set(nom.filter(Boolean));if(dis.size>1)nom.forEach((v,i)=>{if(v&&L(i)>3.2&&o.s<4){o.fr[i][0][2].calle=v;CALLES.add(v)}})}return n}
 const marco=m=>m?Array.isArray(m)?[...m,.14]:[m,.12]:0;
 /** Ficha de fachada (la que entiende js/muros.js) para una pared de W metros de ancho y H de alto. */
@@ -45,6 +45,6 @@ export function ficha(rc,W,H){const f=rc.rec,h=mezcla(W*100|0,H*100|0,f.ba.lengt
   for(const[y,l]of filas){const G={};for(const q of pos(l,ALTO)){const[,dy,a,bal]=ALTO[q.t],c=q.c0/W;if(q.t=='x')continue;const o={marco:ma||undefined,pc:q.c};if(q.g){const e=G[q.g]??=[1e9,-1e9];e[0]=Math.min(e[0],q.c0-q.w/2);e[1]=Math.max(e[1],q.c0+q.w/2)}
       if(q.t=='C')hu.push(['m',c,q.w,y+dy,a,{c:q.c||'#26282b'}]);else hu.push(['v',c,q.w,y+dy,a,{...o,reja:q.t=='V'?1:0,bal:bal&&!q.g?bal:undefined}])}
     for(const e of Object.values(G))hu.push(['b',(e[0]+e[1])/2/W,e[1]-e[0]+.8,y])}
-  const rc2={m:['mold'],b:['banda'],l:['lad','#bb764c'],t:['teja'],y:['banda','#d89b3e'],s:['banda','#cb875e'],r:['banda','#b25a42'],a:['rombos'],P:['lad','#bb764c']}[f.re[0]]||(f.re[0]=='#'?['banda',f.re]:undefined),oro=MAR.c;
+  const rc2={m:['mold'],b:['banda'],l:['lad','#bb764c'],t:['teja'],y:['banda','#d89b3e'],s:['banda','#cb875e'],r:['banda','#b25a42'],a:['rombos'],P:['lad','#bb764c'],A:['almena','#f4f2ea']}[f.re[0]]||(f.re[0]=='#'?['banda',f.re]:undefined),oro=MAR.c;
   if(rc2&&!rc2[1]&&rc2[0]!='teja')rc2[1]=typeof f.ma=='string'?f.ma:typeof f.mB=='string'?f.mB:'#efe6d2';
   return{h:0,muro:f.mB,franja:f.mA?[y1-.15,f.mA]:undefined,zoc:f.zo?[.82+h%4*.09,...f.zo]:undefined,hu,cor:rc2,pil:f.pil||undefined,ro:rc.pral&&f.ro||undefined,calle:rc.calle,y1}}
