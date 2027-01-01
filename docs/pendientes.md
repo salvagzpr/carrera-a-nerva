@@ -1,5 +1,6 @@
 # Pendientes
 
+- Policía y ladrones: jugarlo en los móviles y ver si la ventaja de la policía (10 %), los tres minutos y la zona están bien para cinco. Se cambian en `js/caza.js`: `VENTAJA`, `DURA` y `zona()`.
 - La Puebla: que Salvador y los de allí digan qué calles no se parecen y si los circuitos gustan, sobre todo la recta del Cruce. Lo que falta está al final de `docs/puebla.md`.
 - La Puebla ampliada en móviles reales: fluidez y memoria. En el móvil la ortofoto va a 2.048 puntos y el suelo, sin la malla más fina.
 - Objetos de las cajas: Salvador va a dar la lista de los que quiere. No cambiarlos antes.

@@ -25,3 +25,4 @@
 - **Coche aparcado más corto que el modelo:** al comprobar el hueco hay que usar los 4,4 m del modelo, no lo que mide el coche real.
 - **Gris no es verde:** para poner hierba según la ortofoto hay que pedir saturación además de verde; si no, crece en las plazas.
 - **Playwright** solo admite una ventana de prueba por proceso con `J(...)`; para otra, `b=A.b` o un proceso nuevo.
+- **Revancha:** mientras se preparaba la carrera nueva, el bucle le aplicaba el reloj de la anterior y la daba por acabada. `empieza()` pone ahora `modo='carga'` hasta que está lista.

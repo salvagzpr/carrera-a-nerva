@@ -13,6 +13,8 @@
 - **Gasolinera:** todo a 0,05 €/l. Los litros salen del depósito real de cada modelo (`dep` en `js/coche.js`) y el importe se ve al repostar y al terminar.
 - **Flecha:** sale a más de 11 m del asfalto o al ir al revés, tras un segundo.
 
+- **Policía y ladrones:** otro modo, con sus propias reglas (`docs/policia-y-ladrones.md`).
+
 ## Objetos
 
 Milano real (empuje), vaca retinta y platanito (se dejan detrás), manzanita (persigue), naranjas (tres), aceite (charco), albero (ciega a los de delante, 600 m), abanico (para un golpe), toro bravo (corre por la carretera hacia Nerva) y garrafa (un cuarto de depósito). Quien va detrás tiene más opciones de milano, toro y manzana.
@@ -23,7 +25,7 @@ Milano real (empuje), vaca retinta y platanito (se dejan detrás), manzanita (pe
 
 ## Archivos
 
-- `js/juego.js`: bucle, reglas, cámara, mandos y pantallas. `js/mapa.js`: carreteras y consultas. `js/mundo.js`: dibujo por parcelas. `js/frentes.js`: fachadas de las calles a tamaño real. `js/piezas.js`: figuras. `js/coche.js`: física, modelo y tuneo. `js/cielo.js`: hora y tiempo. `js/sonido.js`: sonido sintetizado. `js/red.js`: partida en línea. `js/texturas.js`: carga de las fotos. `js/musica.js`: SoundCloud. `js/copiloto.js`: voz.
+- `js/juego.js`: bucle, reglas, cámara, mandos y pantallas. `js/mapa.js`: carreteras y consultas. `js/mundo.js`: dibujo por parcelas. `js/frentes.js`: fachadas de las calles a tamaño real. `js/piezas.js`: figuras. `js/coche.js`: física, modelo y tuneo. `js/cielo.js`: hora y tiempo. `js/sonido.js`: sonido sintetizado. `js/red.js`: partida en línea. `js/texturas.js`: carga de las fotos. `js/musica.js`: SoundCloud. `js/copiloto.js`: voz. `js/caza.js`: policía y ladrones.
 - `fuente/`: generadores del mapa y de los modelos. No los usa la página.
 
 ## Mandos

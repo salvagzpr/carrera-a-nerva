@@ -7,6 +7,7 @@ Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Pyth
 - `node pruebas/puebla.mjs`: los seis circuitos cierran o llegan a su meta, sin edificios ni coches en medio, con su ancho mínimo y sin calles ladeadas.
 - `python3 pruebas/vueltas.py`: una carrera por circuito (dos vueltas, o una tirada en los abiertos) con piloto automático y tres rivales. Admite números: `vueltas.py 4,5`.
 - `python3 pruebas/sala-puebla.py`: dos ventanas con mapas distintos acaban en la misma sala, el mismo mapa y la misma carrera.
+- `node pruebas/caza.mjs`, `python3 pruebas/caza.py`, `sala-caza.py` y `tele-caza.py`: policía y ladrones (`docs/policia-y-ladrones.md`).
 - `node pruebas/fisica.mjs`: volante, aceleración, frenada, derrape, muros y árboles a 10, 20 y 60 imágenes por segundo, y tráfico.
 - `python3 pruebas/objetos.py`: dados, cada objeto, reserva, mirar atrás y flecha.
 - `python3 pruebas/carrera.py`: cinco carreras completas con piloto automático, una por coche.
