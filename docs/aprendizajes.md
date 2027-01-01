@@ -30,3 +30,6 @@
 - **Medir la tarjeta con la ventana tapada:** Chrome limita a una imagen por segundo, pero se puede dibujar treinta veces seguidas y leer un punto. Hay que calentar antes y alternar las variantes: la frecuencia de la tarjeta sube a mitad de prueba.
 - **Dos calles, dos mallas:** lo que descarta puntos (rejas) va en su propio material; si no, la tarjeta pinta también lo que queda tapado.
 - **Mirar una calle entera con pocas capturas:** ocho vistas de Street View en una misma página, cada una en su marco, y una sola captura.
+- **Ver a los demás con retraso no es un detalle:** por pequeño que sea, a 100 km/h son metros, y cada uno ve una carrera distinta. Hay que mandar cuándo se tomó cada posición y adelantarla.
+- **Dos campos con el mismo nombre en un objeto:** el segundo borra al primero sin avisar. Los coches dejaron de chocar porque `r` era a la vez el momento de llegada y la velocidad de giro.
+- **Probar dos móviles sin tarjeta gráfica:** a tres imágenes por segundo nada cuadra. Se anula `ren.render` y todo lo demás va a 60.

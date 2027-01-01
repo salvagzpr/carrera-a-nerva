@@ -6,3 +6,14 @@
 - **Barrancos:** entre El Castillo de las Guardas y Nerva. Tienen quitamiedos, que ceden a más de 47 km/h de frente (antes, 29).
 - **Atajos:** no pueden cruzar un barranco ni un edificio; lo comprueba `pruebas/geometria.mjs`.
 - Prueba: `node pruebas/fisica.mjs`.
+
+## Al borde de la carretera
+
+Hasta la v28, los hitos se atravesaban sin más y la punta de un quitamiedos, justo después, destrozaba el coche. Ahora responde siempre igual:
+
+- **Hitos:** salen despedidos y casi no frenan.
+- **Farolas, postes y señales:** a más de 29 km/h se tumban; quitan un 12 % de velocidad.
+- **Quitamiedos y barandas:** por la punta desvían hacia un lado. Paran el coche, pero no lo destrozan.
+- **Arbolillos de acera:** paran sin destrozar. Árboles grandes, casas y muros siguen matando por encima de 94 km/h.
+- **Platanito:** el coche colea un segundo, unos 50 grados a cada lado, sin salirse de su camino, y pierde un 18 % de velocidad. Antes se quedaba en la mitad y giraba hasta pararse.
+- Código: `tumba()` en `js/mundo.js`, `arrolla()` en `js/juego.js` y `tope` en `choca()`. Prueba: `python3 pruebas/tumba.py`.

@@ -23,3 +23,6 @@ Del 31/12/2026.
 - 31/12/2026: el derrape pasa a la mano del volante. Descartados: botón propio (tapaba y pedía un tercer dedo), pulgar del gas a la izquierda (se soltaba el gas) y acelerar solo (no gustó).
 - **Carretera hasta la Venta El Cruce**, pedida por Salvador el 31/12/2026 como recta para acelerar. La venta está en el cruce de la A-8050 con la A-8053, a casi 7 km de la glorieta de salida: carrera de una tirada, en los dos sentidos. Descartada la ida y vuelta en una sola carrera: los dos sentidos se pisan y no se sabría por cuál va cada uno.
 - **La Puebla con LiDAR, ortofoto y relieve de 50 cm**, a petición de Salvador («full detalle»). Street View, solo para mirar: sus imágenes no se pueden reutilizar.
+- **1/1/2027, derrape en una sola mano**, la que elija cada uno, pedido por Salvador. Con eso vuelve el pulgar del gas a la izquierda, descartado el 31/12: ahora no suelta el gas. Detalle en `docs/controles.md`.
+- **1/1/2027, sin logotipos reales en las pegatinas:** `docs/taller.md`.
+- **1/1/2027, dos ediciones:** la de los amigos, con todo abierto, y la de venta, con paquetes que se abren con puntos.

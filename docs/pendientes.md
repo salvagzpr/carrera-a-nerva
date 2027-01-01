@@ -1,5 +1,8 @@
 # Pendientes
 
+- **Comprobar en los móviles la v29:** que dos jugadores en el mismo wifi ven lo mismo y notan los dos los choques. En la sala sale si van en directo o por internet, y los milisegundos.
+- **Música:** pedir al autor el archivo y el permiso por escrito. Sin él, en iPhone hay que pulsar una vez el reproductor.
+- **Pegatinas:** esperar los stickers de Salvador; condiciones en `docs/taller.md`.
 - Policía y ladrones: jugarlo en los móviles y ver si la ventaja de la policía (10 %), los tres minutos y la zona están bien para cinco. Se cambian en `js/caza.js`: `VENTAJA`, `DURA` y `zona()`.
 - La Puebla: que Salvador y los de allí digan qué casas o bares no se parecen; cada uno se cambia en su línea (`docs/casas-puebla.md`). Y si los circuitos gustan, sobre todo la recta del Cruce. Lo que falta está al final de `docs/puebla.md`.
 - La Puebla con las casas nuevas, en móviles reales: fluidez y memoria.
