@@ -5,7 +5,7 @@ Normas comunes de los proyectos personales: leer antes el `CLAUDE.md` de `salvag
 Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales. Tiene un segundo mapa: La Puebla del Río entera, con carreras por vueltas.
 
 - Publicado en: https://salvagzpr.github.io/carrera-a-nerva/
-- Datos: no guarda datos en ningún servidor. Preferencias, en el navegador de cada uno.
+- Datos: preferencias, en el navegador de cada uno. Las marcas del contrarreloj (mote, coche, tiempo y recorrido) quedan en un intermediario público.
 - Visibilidad: público, porque GitHub Pages lo necesita. Aprobado por Salvador el 31/12/2026.
 
 ## Normas propias
@@ -44,6 +44,7 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - `docs/conduccion.md`: arcade y realista, física del derrape y suelo.
 - `docs/coches.md`: física y ficha de cada coche, con lo confirmado y lo aproximado.
 - `docs/red.md`: partida en línea y cómo ven todos la misma carrera.
+- `docs/contrarreloj.md`: reglas, duros, tabla común, sombra y retos.
 - `docs/rendimiento.md`: cómo se evitan los parones.
 - `docs/decisiones.md`: decisiones y descartes, con su motivo.
 - `docs/aprendizajes.md`: errores resueltos.

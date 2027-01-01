@@ -1,5 +1,12 @@
 # Novedades
 
+## 1/1/2027 · Contrarreloj
+
+- Modo nuevo, para uno solo: de La Puebla a Nerva contra el reloj. Por la Venta del Alto, más corto y con tráfico, o por Berrocal, más largo y sin un alma.
+- Se compite en tiempo, en duros cogidos y en golpes, con medallas y una clasificación común.
+- Corres contra la sombra de quien elijas, y retas a quien quieras con un enlace.
+- Veinticinco saltos y veintinueve placas de turbo más, en la carretera de Berrocal.
+
 ## 1/1/2027 · Todos en la misma carrera
 
 - En una partida, cada uno ve a los demás donde están de verdad, y un choque lo notan los dos. En la sala sale la conexión de cada uno.

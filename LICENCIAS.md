@@ -31,7 +31,7 @@ La licencia es la que declaran sus autores; no se ha comprobado que toda la obra
 
 ## Música
 
-- «Intertidal», de pmorales, se escucha desde [SoundCloud](https://soundcloud.com/user-823469233-535750242/intertidal) con su reproductor oficial. Todos los derechos son de su autor; el audio no está en este repositorio.
+- «Intertidal», de P. Morales, con su permiso, se escucha desde [SoundCloud](https://soundcloud.com/user-823469233-535750242/intertidal) con su reproductor oficial. Todos los derechos son de su autor; el audio no está en este repositorio.
 
 ## Programas y letras
 
