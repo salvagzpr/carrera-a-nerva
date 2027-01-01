@@ -1,5 +1,16 @@
 # Novedades
 
+## 1/1/2027 · Todos en la misma carrera
+
+- En una partida, cada uno ve a los demás donde están de verdad, y un choque lo notan los dos. En la sala sale la conexión de cada uno.
+- El minimapa ya no engaña: quien está lejos es una flecha en el borde.
+- Controles nuevos: se elige con qué mano se derrapa, y solo con esa. Un dibujo enseña qué hace cada dedo.
+- Taller nuevo: el coche se ve entero mientras lo tuneas.
+- Pegatinas: 53, en cinco paquetes, y tu texto. Se arrastran por la chapa y los demás las ven.
+- El platanito hace patinar; ya no frena en seco.
+- Hitos, farolas y postes se tumban, y la punta del quitamiedos desvía en vez de destrozar el coche.
+- La música suena sin reproductor a la vista.
+
 ## 1/1/2027 · La Puebla, con sus casas
 
 - Las calles de los circuitos, casa por casa: color, zócalo, rejas, balcones, puertas y cocheras de cada una, mirando cómo son. Son más de seiscientas.
