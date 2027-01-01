@@ -2,7 +2,7 @@
 
 ## 1/1/2027 · Policía y ladrones
 
-- Modo nuevo: uno es la policía y va a por los demás. A quien alcanza, queda eliminado. Tres minutos.
+- Modo nuevo: uno es la policía y va a por los demás. Para pillar a alguien hay que aguantar pegado a su coche hasta llenar la barra. Tres minutos.
 - Se juega por las calles de Nerva o de La Puebla, en sala o contra la máquina.
 - La policía cambia en cada ronda. El pillado se queda mirando a los que siguen.
 - Más fluido en La Puebla.
