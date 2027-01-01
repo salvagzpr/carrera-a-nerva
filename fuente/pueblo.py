@@ -7,9 +7,10 @@ Ejes: x = este, z = sur, y = arriba, en metros reales.
 """
 import json,os,sys,math,random,heapq
 import numpy as np
+from PIL import Image,ImageDraw
 from collections import defaultdict
 from shapely.geometry import Polygon,box,Point,LineString,MultiPolygon
-from shapely.ops import unary_union,polygonize
+from shapely.ops import unary_union,polygonize,split
 from shapely.prepared import prep
 from shapely.strtree import STRtree
 from shapely import contains_xy
@@ -222,13 +223,29 @@ for t,n in W:
     elif t.get('landuse')=='industrial':IND.append(q)
 uI,uP,uN=[unary_union(l) if l else Polygon() for l in([q for q,_ in IGL],PUB,IND)]
 ED=[];EP=[]
+_z=np.load(D+'/pueblo.npz');eT,_x,_y,_P=_z['eT'],float(_z['x0']),float(_z['z0']),float(_z['P'])
+def techado(g):
+    """Qué parte de la planta tiene tejado según la nube. None, fuera del mosaico."""
+    a,b,c_,d=g.bounds;i,j=int((a-_x)/_P),int((b-_y)/_P);w,h=int((c_-a)/_P)+2,int((d-b)/_P)+2
+    if i<0 or j<0 or i+w>eT.shape[1] or j+h>eT.shape[0]:return None
+    m=Image.new('1',(w,h));ImageDraw.Draw(m).polygon([((u-a)/_P,(v-b)/_P) for u,v in g.exterior.coords],fill=1);m=np.asarray(m);return float((eT[j:j+h,i:i+w][m]>-90).mean()) if m.any() else None
+def sin_patio(g):
+    """Una manzana con patio, partida por el patio: así queda abierto."""
+    h=[Polygon(r) for r in g.interiors if Polygon(r).area>40]
+    if not h:return [Polygon(g.exterior)]
+    k=max(h,key=lambda q:q.area).centroid;a,b,c_,d=g.bounds;l=LineString([(k.x,b-5),(k.x,d+5)]) if c_-a>d-b else LineString([(a-5,k.y),(c_+5,k.y)]);o=[]
+    for q in split(Polygon(g.exterior,[r.exterior for r in h]),l).geoms:o+=sin_patio(q)
+    return o
+fan=0
 for n,q in BR:
     c=q.representative_point();q=fuera(q)
-    for g in trozos(q):
+    for g0 in trozos(q):
+      for g in sin_patio(g0):
         g=g.simplify(.2)
-        if g.area<8 or g.area>12000 or g.length>g.area*3:continue
+        if g.is_empty or g.geom_type!='Polygon' or g.area<8 or g.area>12000 or g.length>g.area*3:continue
         g=Polygon(g.exterior)
-        st=5 if uI.contains(c) else 6 if uP.contains(c) else 4 if uN.contains(c) or(g.area>950 and n<=2) else 3 if n>=4 else 0
+        if g.area>55 and(techado(g) or 0 if techado(g) is not None else 1)<.3:fan+=1;continue  # en el Catastro consta, pero el vuelo no ve tejado: es un parque, una plaza o un solar
+        st=5 if uI.contains(c) else 6 if uP.contains(c) else 4 if uN.contains(c) or(g0.area>950 and n<=1) else 3 if n>=4 or g0.area>950 else 0
         ED.append([st,min(n,2 if st==4 else 4 if st==6 else 8),g]);EP.append(g)
 # cubierta de cada edificio, de la nube. El que no tiene ni un punto de tejado ya no existe (o es un patio) y se quita
 def fT(t,x,z):
@@ -246,7 +263,7 @@ for (st,n,q),r,su in zip(ED,CU,sue):
     h=(min(al)+(t[1] if t[0]=='p' else max(al)))/2-su;f=int(round(h/3.25));f=max(1,min(max(f,n-1),n+1)) if st not in(4,5) else n
     if h<2.1:continue
     E2.append([st,f,q]);ALT.append((t,min(al)));COL.append([int(v) for v in k])
-print('edificios sin cubierta en la nube, quitados:',len(ED)-len(E2),'; a dos aguas o a una:',sum(t[0]=='t' for t,_ in ALT),'de',len(E2));ED=E2;EP=[q for _,_,q in ED]
+print('edificios fantasma:',fan,'; sin cubierta en la nube, quitados:',len(ED)-len(E2),'; a dos aguas o a una:',sum(t[0]=='t' for t,_ in ALT),'de',len(E2));ED=E2;EP=[q for _,_,q in ED]
 TE=STRtree(EP)
 def dentro(x,z,no=-1):return [i for i in TE.query(Point(x,z),predicate='intersects') if i!=no]
 CAR=[]
