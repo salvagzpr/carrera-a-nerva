@@ -2,7 +2,9 @@
 
 - **Contrarreloj:** ajustar las medallas de tiempo con las primeras marcas reales.
 - **Edición de venta:** puerta con código, informe legal y estudio para otros municipios, hechos y fuera de este repositorio, que es público. Falta crear su repositorio privado.
-- **Casas de La Puebla:** faltan 3.482, y volver a verificar las 634 hechas con las fotos de fachada del Catastro. Street View no se usa más: sus condiciones no permiten hacer un producto con él. En su lugar, Catastro, imágenes con licencia abierta y grabaciones propias.
+- **Casas de La Puebla:** hechas todas el 1/1/2027. Falta que alguien del pueblo diga cuáles no se parecen, y mejorar las que tienen patio delante (`docs/casas-puebla.md`).
+- **Realismo:** hecho el primer paso, la luz (`docs/luz.md`). Falta medirla en móviles y llevarla a las calles de Sevilla y a Nerva. Siguiente: fachadas con fotos propias, árboles y coches aparcados mejores.
+- **La Puebla, aplicación aparte:** se monta y pasa las pruebas. Falta alojarla.
 - **Comprobar en los móviles la v29:** que dos jugadores en el mismo wifi ven lo mismo y notan los dos los choques. En la sala sale si van en directo o por internet, y los milisegundos.
 - **Música:** hay permiso del autor, según Salvador (1/1/2027), y se pueden usar otras sesiones suyas publicadas. Sale en los créditos con su nombre y su página. Falta el archivo: con él suena también en iPhone, sin reproductor.
 - **Más tipos de música** en el juego, más adelante. Por decidir cómo.

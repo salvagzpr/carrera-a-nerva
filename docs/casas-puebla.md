@@ -19,7 +19,17 @@ Cada fachada de las calles de los circuitos tiene su línea en `fuente/calles/*.
 - **Remate:** `m` cornisa, `l` ladrillo, `t` teja, `A` almenas; y al final `R` baranda de hierro o `B` balaustrada.
 - **Rótulo:** `TEXTO@fondo,letra`. Solo el nombre en letra corriente, sin logotipos.
 
-Las casas sin línea toman la de otra del mismo porte; las hileras del Cerro, Trajano y Velázquez tienen sus modelos en `BARRIO` (`js/casas.js`).
+Las pocas casas sin línea toman la de otra del mismo porte; las hileras del Cerro, Trajano y Velázquez tienen sus modelos en `BARRIO` (`js/casas.js`).
+
+## Las del resto del pueblo, con el Catastro
+
+`fuente/catastro/casas.txt`, hecho el 1/1/2027: 3.891 casas leídas por programa en las fotos de fachada del Catastro.
+
+- **Cómo:** un detector busca puertas, ventanas, cocheras, balcones, rejas y toldos. La puerta (2,15 m) da la escala, y el color sale de la pared; si es blanca, también corrige la luz de la foto.
+- **Leídas de verdad:** 3.206. Las otras 685 están tapadas por un árbol o un coche, o la foto es de otra cosa: copian a la vecina más próxima de su altura.
+- **Comprobado a ojo:** unas 120 fotos en seis hojas. El color, el zócalo y la cochera aciertan casi siempre; el número de ventanas, a menudo falla en una. Las casas con patio y tapia delante son las peores.
+- **Mandan las de `fuente/calles/`.** `node fuente/calles.mjs --catastro` deja solo las del Catastro: es lo que lleva la aplicación de venta.
+- Las fotos no están en el repositorio ni en el juego.
 
 ## Cómo se dibuja (`js/muros.js`)
 
@@ -33,6 +43,6 @@ Las casas sin línea toman la de otra del mismo porte; las hileras del Cerro, Tr
 ## Normas
 
 - Ni números de portal ni nada que señale quién vive en cada casa.
-- Street View, solo para mirar. Las texturas son de Poly Haven o dibujo propio.
+- Street View no se usa más. Las 634 primeras se miraron ahí; para la aplicación de venta valen las del Catastro. Las texturas son de Poly Haven o dibujo propio.
 - Las casas que Google muestra difuminadas se dejan sin describir.
 - Los bares son los que se ven en la calle; si alguno ha cerrado o cambiado, se corrige su línea.
