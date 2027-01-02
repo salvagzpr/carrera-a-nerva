@@ -12,9 +12,9 @@ Física propia: dos ejes con reparto de pesos, neumáticos con deriva y círculo
 
 - **Aproximado:** desarrollos del cambio, reparto de pesos, resistencia al aire y agarre. No salen de una ficha oficial.
 - El 0-100 es de la tercera versión (`node pruebas/fisica.mjs`); las puntas son de la segunda y no se han vuelto a medir.
-- **Tráfico y aparcados:** los cinco modelos en dos versiones. En el móvil, `modelos/trafico.glb`, unos 1.900 triángulos por coche. En ordenador y tele, `modelos/trafico-fino.glb`, unos 8.000, con barniz y lunas que reflejan la calle.
+- **Tráfico y aparcados:** los cinco modelos en dos finuras. De cerca, `modelos/trafico-fino.glb`, de 10.000 a 13.000 triángulos; de lejos y para la sombra, `modelos/trafico.glb`, unos 1.900. Cuál toca lo decide `js/vista.js` en cada imagen, también en el móvil (con la imagen en «Baja», solo la ligera).
 - **Las dos llevan la sombra de los rincones horneada en Blender** (`pip install bpy`; no hace falta instalar el programa). La fina: `node fuente/trafico-saca.mjs CARPETA`, `python3 fuente/trafico-blender.py CARPETA` y `node fuente/trafico.mjs CARPETA`. Si Blender se cierra de golpe, pasarle los coches de uno en uno. La del móvil parte de la de la versión 33 y solo se le añaden sombras (`fuente/trafico-ligero.py`): aligerarla en Blender la dejaba rota.
-- **Qué hace Blender con la fina:** quita lo que no se ve, aligera, devuelve a cada pieza el brillo del original, plancha la puerta abollada del 208 y saca las lunas un dedo para que no asomen los forros.
+- **Qué hace Blender con la fina:** quita lo que no se ve, aligera, devuelve a cada pieza el brillo del original, cambia la puerta abollada del 208 por una lisa con su junta, pone rojos sus pilotos y saca las lunas un dedo para que no asomen los forros.
 - **Caddy:** al elegirla, la salida cambia sola a San Juan de la Salle; se puede cambiar.
 - **Nombres:** Follovolumen (406), BluWheels (208), Tomato (Expert), BerDingo (Berlingo) y Maleducaddy (Caddy). Son los de Salvador y sus amigos. El piloto se llama como su coche: no se escribe apodo.
 - **Consumo:** 13 veces el real (antes, 22: se acababa demasiado pronto).

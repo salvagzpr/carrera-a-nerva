@@ -35,3 +35,7 @@
 - **Probar dos móviles sin tarjeta gráfica:** a tres imágenes por segundo nada cuadra. Se anula `ren.render` y todo lo demás va a 60.
 - **Un `?v=` cambiado en un solo sitio rompe el juego sin cobertura:** `hojas.webp` iba por la 2 en `sw.js` y por la 1 en `js/texturas.js`. Con red no se nota. Lo vigila `pruebas/guardado.py`.
 - **Blender se instala como un módulo de Python** (`pip install bpy`) y trabaja sin ventana. Con demasiado pocos triángulos no sirve: rompe el coche.
+- **Medir en una tarjeta de verdad quitando cosas:** se dibuja la escena veinte veces leyendo un punto al final, se oculta un grupo y se repite. Bajar la nitidez a 0,2 separa lo que cuestan los vértices de lo que cuestan los puntos. En una hora salió lo que no se veía en meses: la mitad del tiempo eran vértices repetidos.
+- **Una mejora de aspecto puede salir gratis:** los coches buenos y las hojas nuevas entraron porque antes se quitó lo que no se veía.
+- **`toNonIndexed()` triplica los puntos.** Va bien para juntar piezas, pero al final hay que volver a poner índice.
+- **Volúmenes suaves para hacer personas:** unas cuantas elipses unidas con suavidad dan una cara creíble. Si al hornear la sombra todo sale negro, las caras están del revés: el volumen con signo de la malla tiene que ser positivo.

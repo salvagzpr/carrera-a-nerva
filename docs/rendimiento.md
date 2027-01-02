@@ -16,3 +16,12 @@
 - Cuarta versión, sin tarjeta gráfica y con el procesador a una cuarta parte, comparada con la tercera en las mismas condiciones: 10 a 14 ms de juego y 19 a 23 de preparar el dibujo por imagen, casi igual. Con la calidad alta, entre un 1 % (Nerva) y un 48 % (Julio César) más de triángulos por los edificios del Catastro. Los edificios de cada parcela se levantan en tres pasos y las fachadas en cuatro, para no dar tirones. **Falta medir en móviles.**
 - Lienzo de fachadas: 2.048 × 4.096 puntos como mucho en el móvil, unos 43 MB de memoria gráfica.
 - Calidad: automática, alta, media (nitidez 1,35 y distancia 0,9) o baja.
+- **Versiones 35 y 36 (2/1/2027), medidas en el portátil de Salvador (Intel UHD, a 1.229 × 476) en la salida de Pez Martillo:** la 34 había bajado a 35 imágenes por segundo en el escalón más bajo. Con la 35, 57 en automático y en «Baja», 54 en «Media», 45 en «Alta» y 32 en «Ultra» (antes, 32, 24, 20 y 17). **La 36 y los móviles, sin medir.** Qué se encontró, por orden de peso:
+  1. **Vértices repetidos.** Casi toda la geometría iba sin índice: cada triángulo llevaba sus tres puntos aunque los compartiera. `une()`, en `js/vista.js`, los junta al cargar. Solo con eso, de 28,4 a 14,6 ms por imagen.
+  2. **Piezas a la espalda.** Árboles, coches, rejas y farolas se dibujaban en todo el círculo, y otra vez para la sombra. `antes()` deja solo las que ve la cámara y, para la sombra, las que caen en ella. El juego sigue escribiendo en `instanceMatrix` y `count` como siempre.
+  3. **El suelo.** Leía siempre todas sus texturas, con filtro de 8. Ahora, solo las que pesan en cada punto, con filtro de 4 (2 en el móvil), y se dibuja el último.
+  4. **Geometría fina solo de cerca** (`FINA`): los coches buenos, hasta 32 m en el móvil, 44 en automático, 70 en «Alta» y 120 en «Ultra». Por eso el móvil también los tiene.
+  5. Las casas de los pueblos van por cuadrantes de 64 m, no por parcelas de 128.
+- Triángulos por imagen: salida de Nerva, de 2,07 a 0,67 millones; en el móvil, de 0,4 a 0,9 en los pueblos (antes, de 1,1 a 1,4).
+- **El móvil ya tiene sombra de árboles y coches aparcados**, de «Media» para arriba y del tercer escalón en adelante: con el recorte cuesta poco.
+- **Para ver qué pesa:** `(await import('/js/vista.js')).pesa()` en la consola. `estado` dice cuántas piezas hay y cuántas se dibujan.
