@@ -4,9 +4,18 @@ import * as T from '../vendor/three.min.js';import {M,base,cubierta,lim,CAJAS} f
 const MOVIL=typeof matchMedia!='undefined'&&matchMedia('(pointer:coarse)').matches;
 /** Casco urbano: [x0, z0, ancho, alto]. Fuera de ahí, todo al sol. */
 const CA=CAJAS?CAJAS[0]:[0,0,1,1],ALT=25.5,LADO=MOVIL?300:420;
-const u={uLz:{value:0},uLzC:{value:new T.Vector4(CA[0],CA[1],1/CA[2],1/CA[3])},uLzV:{value:new T.Vector4(0,0,1/LADO,0)},tLzC:{value:null},tLzS:{value:null},tLzH:{value:null},uLzG:{value:1}};
+const u={uLz:{value:0},uLzC:{value:new T.Vector4(CA[0],CA[1],1/CA[2],1/CA[3])},uLzV:{value:new T.Vector4(0,0,1/LADO,0)},tLzC:{value:null},tLzS:{value:null},tLzH:{value:null},uLzG:{value:1},uLzP:{value:new T.Color(.6,.56,.5)}};
+/** Cuánta luz da una pared encalada a esa hora: lo que se ve reflejado en el suelo mojado. */
+export const pared=u.uLzP.value;
 // ---------- Lo que se añade a todos los materiales con luz ----------
-const CAB=`uniform float uLz,uLzG;uniform vec4 uLzC,uLzV;uniform sampler2D tLzC,tLzS,tLzH;\n`;
+const CAB=`uniform float uLz,uLzG;uniform vec3 uLzP;uniform vec4 uLzC,uLzV;uniform sampler2D tLzC,tLzS,tLzH;
+#define ALT_LZ ${ALT}
+/* lo que se ve reflejado en el agua del suelo: se sigue el rayo por el plano de alturas hasta dar con una casa; si no da con ninguna, el cielo. d: hacia arriba */
+vec3 lzReflejo(vec3 P,vec3 d,vec3 cielo,float noche){if(uLz<.5)return cielo;float l=max(length(d.xz),1e-3),ta=d.y/l,t=.7,pa=.8,a=0.;vec2 q=(P.xz-uLzC.xy)*uLzC.zw,dq=d.xz/l*uLzC.zw;bool da=false;
+  for(int i=0;i<15;i++){float h=textureLod(tLzH,q+dq*t,0.).r*ALT_LZ;if(h>t*ta+.02){da=true;break;}a=t;t+=pa;pa*=1.24;}
+  if(!da)return cielo;for(int i=0;i<4;i++){float m=(a+t)*.5;if(textureLod(tLzH,q+dq*m,0.).r*ALT_LZ>m*ta)t=m;else a=m;}
+  float y=t*ta;vec2 w=P.xz+d.xz/l*t;float u=(w.x+w.y)*.31,c=fract(sin(floor(u*.45)*12.9+floor((w.x-w.y)*.06)*4.7)*437.);vec3 p=uLzP*mix(vec3(1.),c<.3?vec3(.95,.72,.42):c<.5?vec3(.78,.55,.45):vec3(.95,.93,.88),.8)*(y<.9?.62:1.);
+  vec2 v=vec2(fract(u),fract(y/3.1));float ve=step(.28,v.x)*step(v.x,.66)*step(.27,v.y)*step(v.y,.74);p=mix(p,cielo*.22,ve);if(noche>.02&&fract(c*7.3+floor(u)*.37+floor(y/3.1)*.61)<.3)p+=ve*noche*vec3(2.4,1.5,.7);return p;}\n`;
 const MIDE=`float lzSol=1.,lzCie=1.,lzPie=1.;
 #ifdef LUZ_P
 if(uLz>.5){ vec3 lzW=(-vViewPosition)*mat3(viewMatrix)+cameraPosition;

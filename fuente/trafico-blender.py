@@ -4,7 +4,7 @@ import bpy,json,sys,struct,time
 import numpy as np
 D=sys.argv[1]
 # triángulos por pieza, color fijo (o None: el suyo) y clase (1 pintura, .5 brilla sin teñirse, 0 mate)
-PR=dict(pintura=(3600,None,1),vidrio=(1100,(.0056,.0091,.0123),.5),faro=(420,(.723,.768,.791),.5),piloto=(300,(.323,.0052,.008),.5),cromo=(260,(.552,.584,.604),.5),matricula=(4,(.888,.905,.871),0),mate=(1100,None,0),llanta=(300,(.42,.45,.47),.5),goma=(240,None,0))
+PR=dict(pintura=(7000,None,1),vidrio=(1100,(.0056,.0091,.0123),.5),faro=(420,(.723,.768,.791),.5),piloto=(300,(.323,.0052,.008),.5),cromo=(260,(.552,.584,.604),.5),matricula=(4,(.888,.905,.871),0),mate=(1500,None,0),llanta=(300,(.42,.45,.47),.5),goma=(240,None,0),junta=(999,None,0))
 RU={'406':(.683,.318,1.33,-1.515),'p208':(.735,.31,1.292,-1.262),'expert':(.79,.324,1.4,-1.42),'berlingo':(.716,.3,1.242,-1.424),'caddy':(.768,.317,1.42,-1.262)}
 def objeto(nom,p,n,c,i):
     m=bpy.data.meshes.new(nom);m.from_pydata(p.tolist(),[],i.tolist())
@@ -45,6 +45,27 @@ def alisa(vi,N,veces,cos):
     for _ in range(veces):
         k=(N[I]*N[J]).sum(1)>cos;S=np.zeros_like(N);np.add.at(S,I[k],N[J[k]]);N=S/np.maximum(np.linalg.norm(S,axis=1,keepdims=True),1e-6)
     return N
+def plancha(p,no,c,i):
+    """La puerta del 208 original trae abolladuras: se quita y se pone una chapa lisa con la misma curva, y la junta de la puerta encima."""
+    i=i.reshape(-1,3);fu=np.zeros(len(i),bool);P,N,I,J=[],[],[],[];b=len(p)
+    for s_ in(1,-1):
+        z=(p[:,0]*s_>.68)&(abs(p[:,1])<.84)&(p[:,2]>.27)&(p[:,2]<.9);y,h,x=p[z,1],p[z,2],p[z,0]*s_;A=lambda y,h:np.c_[np.ones(len(y)),y,h,y*y,h*h,y*h];w=np.ones(len(y))
+        for _ in range(25):q=np.linalg.lstsq(A(y,h)*w[:,None],x*w,rcond=None)[0];e=x-A(y,h)@q;w=np.where(e>0,1.,.25)/(1+(e/.008)**2)
+        d=(p[:,0]*s_>.68)&(abs(p[:,1])<.70)&(p[:,2]>.33)&(p[:,2]<.84);fu|=d[i].all(1);ny,nh=34,14;Y,H=np.meshgrid(np.linspace(-.85,1.05,ny),np.linspace(.285,.885,nh));Y,H=Y.ravel(),H.ravel();X=A(Y,H)@q+.0035
+        dy,dh=q[1]+2*q[3]*Y+q[5]*H,q[2]+2*q[4]*H+q[5]*Y;n_=np.c_[np.full(len(Y),s_),-dy,-dh];n_/=np.linalg.norm(n_,axis=1,keepdims=True);P.append(np.c_[X*s_,Y,H]);N.append(n_)
+        for a in range(nh-1):
+            for k in range(ny-1):
+                o=b+a*ny+k;yc,hc=Y[a*ny+k]+.027,H[a*ny+k]+.02
+                if min(np.hypot(yc+1.292,hc-.318),np.hypot(yc-1.262,hc-.318))<.365:continue
+                t=[[o,o+1,o+ny+1],[o,o+ny+1,o+ny]];I+=t if s_>0 else [v[::-1] for v in t]
+        b+=len(Y)
+        for y0 in(-.79,.37):
+            hh=np.linspace(.30,.87,12);yy=y0+.05*((hh-.6)/.3)**2*(1 if y0<0 else -1);J.append([np.c_[(A(yy+d_,hh)@q+.0055)*s_,yy+d_,hh] for d_ in(-.003,.003)])
+    V,F=[],[]
+    for l,g in J:
+        k=len(V);V+=[*l,*g]
+        for a in range(11):F.append([k+a,k+a+1,k+a+13]);F.append([k+a,k+a+13,k+a+12])
+    return(np.r_[p,np.concatenate(P)].astype('f4'),np.r_[no,np.concatenate(N)].astype('f4'),np.r_[c,np.ones((b-len(p),3))*c.mean(0)].astype('f4'),np.r_[i[~fu],np.array(I)]),(np.array(V,'f4'),np.array(F))
 def xyz(l):a=np.array(l,'f4').reshape(-1,3);return np.c_[a[:,0],-a[:,2],a[:,1]]
 for n,(rx,ry,zd,zt) in RU.items():
     if len(sys.argv)>2 and n not in sys.argv[2:]:continue
@@ -52,6 +73,8 @@ for n,(rx,ry,zd,zt) in RU.items():
     L=[]
     for q in json.load(open(f'{D}/{n}.json')):
         p,no,c,i=xyz(q['p']),xyz(q['n']) if q['n'] else None,np.array(q['c'],'f4').reshape(-1,3),np.array(q['i']).reshape(-1,3)
+        if n=='p208' and q['mat']=='pintura':
+            (p,no,c,i),(V_,F_)=plancha(p,no,c,i);F_=np.r_[F_,F_[:,::-1]];L.append(['junta',objeto('junta',V_,None,np.full((len(V_),3),.012,'f4'),F_)])
         if q['de']!='rueda':L.append([q['mat'],objeto(q['mat'],p,no,c,i)]);continue
         for z in(zd,zt):
             for s in(1,-1):
@@ -62,18 +85,10 @@ for n,(rx,ry,zd,zt) in RU.items():
         if k!='vidrio':continue
         # las lunas, un dedo hacia fuera: hay forros del interior casi pegados que asomaban a través
         m=o.data;C=np.empty(len(m.vertices)*3,'f4');m.vertices.foreach_get('co',C);C=C.reshape(-1,3);m.vertices.foreach_set('co',(C+fuera(C)*.014).ravel());m.update()
-    if n=='p208':
-        # la puerta del original trae abolladuras: se plancha con una superficie lisa que pasa por lo que más sobresale
-        m=next(o for k,o in L if k=='pintura').data;C=np.empty(len(m.vertices)*3,'f4');m.vertices.foreach_get('co',C);C=C.reshape(-1,3)
-        for s_ in(1,-1):
-            z=(C[:,0]*s_>.68)&(abs(C[:,1])<.84)&(C[:,2]>.27)&(C[:,2]<.9);y,h,x=C[z,1],C[z,2],C[z,0]*s_;A=np.c_[np.ones(len(y)),y,h,y*y,h*h,y*h,y**3,h**3];w=np.ones(len(y))
-            for _ in range(25):q=np.linalg.lstsq(A*w[:,None],x*w,rcond=None)[0];e=x-A@q;w=np.where(e>0,1.,.25)/(1+(e/.008)**2)
-            b=.06*np.clip(np.minimum((.84-abs(y))/.1,np.minimum((h-.27)/.05,(.9-h)/.05)),0,1)# hacia los bordes, cada vez menos
-            C[np.where(z)[0],0]=s_*np.where(abs(e)<.06,x-np.clip(e,-b,b),x);print(n,'puerta',len(y),'puntos, abolladura media',round(float(abs(e).mean())*1000,1),'mm')
-        m.vertices.foreach_set('co',C.ravel());m.normals_split_custom_set([(0,0,0)]*len(m.loops));m.update()
     bpy.ops.mesh.primitive_plane_add(size=12);su=bpy.context.object
     sale=[];tot=0
     for k,o in L:
+        if k=='junta':o['ve']=1;o['quita']=[];continue
         # fuera lo que no ve nadie: con las lunas opacas, casi todo el interior
         v=hornea(o,4.);m=o.data;f=np.empty(len(m.polygons)*3,'i4');m.polygons.foreach_get('vertices',f);f=f.reshape(-1,3);o['ve']=1;quita=np.where(v[f].max(1)<.012)[0]
         quita=set(quita.tolist())
@@ -112,7 +127,10 @@ for n,(rx,ry,zd,zt) in RU.items():
                 T3=vi.reshape(-1,3);su_=v.copy();nn=np.ones(len(v),'f4')
                 for a_,b_ in((0,1),(1,2),(2,0)):np.add.at(su_,T3[:,a_],v[T3[:,b_]]);np.add.at(nn,T3[:,a_],1);np.add.at(su_,T3[:,b_],v[T3[:,a_]]);np.add.at(nn,T3[:,b_],1)
                 v=np.maximum(v,su_/nn*.95)
-            v=np.maximum(v,.6);cn[lo]=alisa(vi,cn[lo],14 if n=='p208' else 2,.9)
+            v=np.maximum(v,.6);cn[lo]=alisa(vi,cn[lo],3,.9)
         ba=np.empty(len(m.vertices)*4,'f4');m.color_attributes['base'].data.foreach_get('color',ba);ba=ba.reshape(-1,4)[:,:3]
-        c=(np.broadcast_to(np.array(PR[k][1],'f4'),ba.shape) if PR[k][1] else ba)*v[:,None];P=co[vi];N=cn[lo];R.append(np.c_[P[:,0],P[:,2],-P[:,1],N[:,0],N[:,2],-N[:,1],c[vi],np.full(len(vi),PR[k][2],'f4')].astype('f4'))
+        c=np.array(np.broadcast_to(np.array(PR[k][1],'f4'),ba.shape) if PR[k][1] else ba)
+        if k=='faro':c[co[:,1]>.9]=(.30,.012,.014)
+        if k=='vidrio' and n=='p208':c[(co[:,1]>1.2)&(abs(co[:,0])>.45)&(co[:,2]<1.0)]=(.30,.012,.014)# en algunos modelos los pilotos de atrás vienen como cristal de faro
+        c=c*v[:,None];P=co[vi];N=cn[lo];R.append(np.c_[P[:,0],P[:,2],-P[:,1],N[:,0],N[:,2],-N[:,1],c[vi],np.full(len(vi),PR[k][2],'f4')].astype('f4'))
     np.concatenate(R).tofile(f'{D}/{n}.bin');print(n,tot,'triángulos',{k:sum(len(o.data.polygons) for q,o in sale if q==k) for k in dict(sale)},round(time.time()-t),'s',flush=True)
