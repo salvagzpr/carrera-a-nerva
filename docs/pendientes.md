@@ -3,8 +3,7 @@
 Lo de La Puebla está en su repositorio.
 
 - **Contrarreloj:** ajustar las medallas de tiempo con las primeras marcas reales.
-- **Medir la versión 36 en móviles:** fluidez, calor y batería, con la sombra de los árboles y los coches finos. En el portátil de Salvador está medida la 35 (`docs/rendimiento.md`).
-- Vacas y toros: el rojizo sale muy vivo.
+- **Medir la versión 37 en móviles:** fluidez, calor y batería, con la sombra de los árboles y los coches finos. En el portátil de Salvador están medidas la 35 y la 36 (`docs/rendimiento.md`).
 - **Realismo:** la luz de `docs/luz.md` solo actúa en los pueblos. Falta llevarla a las calles de Sevilla y a Nerva, y medirla en móviles.
 - **Comprobar en los móviles la v29:** que dos jugadores en el mismo wifi ven lo mismo y notan los dos los choques. En la sala sale si van en directo o por internet, y los milisegundos.
 - **Música:** hay permiso del autor, según Salvador (1/1/2027), y se pueden usar otras sesiones suyas publicadas. Sale en los créditos con su nombre y su página. Falta el archivo: con él suena también en iPhone, sin reproductor.
