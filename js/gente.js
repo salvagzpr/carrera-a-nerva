@@ -20,5 +20,7 @@ export function celdas(l){const k=new Map();for(const o of l){const c=Math.floor
 /** Los que están cerca de alguna cámara. ojos: [x, z]. */
 export function asoma(l,ojos,R=260){for(const m of l){const s=m.geometry.boundingSphere,x=m.position.x+s.center.x,z=m.position.z+s.center.z;m.visible=ojos.some(([a,b])=>Math.hypot(x-a,z-b)<R+s.radius)}}
 /** Los vecinos de la calle: se levantan al acercarse, una celda cada vez para no dar tirones, y se sueltan al alejarse. */
+/** Hasta dónde se ve a la gente de la acera: más lejos son cuatro puntos en la pantalla. */
+const LE=typeof matchMedia!='undefined'&&matchMedia('(pointer:coarse)').matches?140:200;
 export class Calle{constructor(l,G){this.G=G;this.n=l.length;this.c=new Map();for(const o of l){const k=Math.floor(o[0]/96)*4096+Math.floor(o[2]/96);let q=this.c.get(k);if(!q)this.c.set(k,q={x:(Math.floor(o[0]/96)+.5)*96,z:(Math.floor(o[2]/96)+.5)*96,l:[],m:null});q.l.push(o)}}
- asoma(ojos,todo){for(const q of this.c.values()){const d=Math.min(...ojos.map(([x,z])=>Math.hypot(q.x-x,q.z-z)));if(d<270){if(!q.m){q.m=grupo(q.l);this.G.add(q.m);if(!todo)return}q.m.visible=d<250}else if(q.m&&d>420){this.G.remove(q.m);q.m.suelta();q.m=null}else if(q.m)q.m.visible=false}}}
+ asoma(ojos,todo){for(const q of this.c.values()){const d=Math.min(...ojos.map(([x,z])=>Math.hypot(q.x-x,q.z-z)));if(d<LE+20){if(!q.m){q.m=grupo(q.l);this.G.add(q.m);if(!todo)return}q.m.visible=d<LE}else if(q.m&&d>LE+170){this.G.remove(q.m);q.m.suelta();q.m=null}else if(q.m)q.m.visible=false}}}

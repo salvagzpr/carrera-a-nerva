@@ -4,7 +4,7 @@ Hecho el 1/1/2027, a petición de Salvador: que se parezca de verdad a su pueblo
 
 ## Qué fallaba
 
-- Las sombras de las casas acababan a 26 m del coche. Más allá, todo al sol.
+- Las sombras de las casas acababan a 26 m del coche. Más allá, todo al sol. (Desde la versión 35, la cercana llega a unos 55 m por delante en ordenador y 40 en el móvil: se adelanta hacia donde mira la cámara y avanza a saltos de un punto, para que los bordes no hormigueen.)
 - Una calle de cuatro metros tenía la misma luz que la plaza.
 - La chapa reflejaba un cielo inventado, sin casas.
 

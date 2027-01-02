@@ -24,7 +24,8 @@ La licencia es la que declaran sus autores; no se ha comprobado que toda la obra
 ## Texturas
 
 - Suelos, asfalto y fachadas (`texturas/suelos.webp`, `relieve.webp`): fotografías de [Poly Haven](https://polyhaven.com/license) y [ambientCG](https://docs.ambientcg.com/license/), CC0, recortadas e igualadas de color.
-- Ramas, hojas y cortezas (`texturas/hojas.webp`): de [EZ-Tree](https://github.com/dgreenheck/ez-tree), de Daniel Greenheck, MIT. La corteza clara es bark_platanus, de [Poly Haven](https://polyhaven.com/license), CC0.
+- Naranjo, ficus, plátano, encina, olivo y jacaranda (`texturas/hojas.webp`), vecinos (`modelos/gente*.glb`) y personajes (`modelos/pilotos.glb`): hechos para el juego con Blender.
+- Pino, eucalipto y cortezas (`texturas/hojas.webp`): de [EZ-Tree](https://github.com/dgreenheck/ez-tree), de Daniel Greenheck, MIT. La corteza clara es bark_platanus, de [Poly Haven](https://polyhaven.com/license), CC0.
 
 ## Música
 

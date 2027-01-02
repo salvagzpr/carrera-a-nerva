@@ -15,7 +15,7 @@ for k,(i,j) in CEL.items():
     # el fruto no se toca: se reconoce por ser mucho más rojo que verde
     fr=(c[...,0]>c[...,1]*1.55)&(c[...,0]>.12);h=m&~fr;t=lin(np.array(TONO[k])/255);d=c[h].mean(0);l=c@np.array([.3,.59,.11]);g=t/np.maximum(d,1e-3);c2=c*g
     # algo más de contraste: las de dentro, a la sombra
-    lm=l[h].mean();c2*=np.clip((l/lm),.15,2.2)[...,None]**.22;c2=np.where(fr[...,None],c*np.array([1.05,.95,.8]),c2)
+    lm=l[h].mean();c2*=np.clip((l/lm),.15,2.2)[...,None]**.22;c2=np.where(fr[...,None],c*np.array([1.25,.80,.35]),c2)
     # el color sigue por debajo de lo transparente: sin esto, las copias reducidas sacan un borde oscuro
     ix=nd.distance_transform_edt(~(a>.6),return_distances=False,return_indices=True);c2=c2[ix[0],ix[1]]
     o=np.dstack([np.clip(srgb(c2),0,1),a]);im[j*L:j*L+L,i*L:i*L+L]=(o*255+.5).astype(np.uint8);print(k,round(m.mean(),2))
