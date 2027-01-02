@@ -25,7 +25,7 @@ Hecho el 1/1/2027, a petición de Salvador: que se parezca de verdad a su pueblo
 
 ## Límites
 
-- Solo en el casco de La Puebla. En el mapa de Nerva no hay plano de alturas: ahí solo cambian el revelado, los reflejos y el asfalto.
+- Solo en los pueblos (`M.pueblo`). En el mapa de Nerva no hay plano de alturas: ahí solo cambian el revelado, los reflejos y el asfalto.
 - Los árboles no cuentan para el cielo visible; su sombra sigue siendo la cercana.
 - Se apaga con la imagen en «Baja», elegida a mano.
 - **Medido el 1/1/2027** en el portátil de Salvador, con gráfica Intel UHD: dibujar con la luz nueva o sin ella tarda lo mismo (22,6 y 22,5 ms, con el ordenador cargado). La ventana entera de golpe costaba de 7 a 9 ms; por eso va en ocho franjas.

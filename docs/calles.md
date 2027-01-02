@@ -11,7 +11,7 @@
 - `reparte()` proyecta cada pared del Catastro sobre la calle y le pone el trozo de ficha que le toca. Si hay ficha pero no edificio (tapias, patios), levanta el muro.
 - `pinta()` dibuja las fichas al cargar, en un lienzo de 2.048 px de ancho y 4.096 de alto como mucho en el móvil; si no caben, las reduce todas por igual.
 - `geometria()` saca con volumen rejas, balcones, zócalos, cornisas, recercados, toldos y escalones.
-- El resto de casas de una y dos plantas de Nerva y La Puebla usan un surtido de 22 fichas (`SURT`), con rejas y balcones pintados.
+- El resto de casas de una y dos plantas de Nerva y de los alrededores de calle Gañanes usan un surtido de 22 fichas (`SURT`), con rejas y balcones pintados.
 - **Añadir una calle:** una entrada en `EJES`. Para ver los edificios y sus metros, proyectar `datos/mapa.json` sobre el eje.
 
 ## Alrededor de las casas

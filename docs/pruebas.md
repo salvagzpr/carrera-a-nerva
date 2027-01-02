@@ -1,12 +1,9 @@
 # Pruebas
 
-Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Python y Chrome. Servir la carpeta con `python3 -m http.server 8124`.
+Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Python y Chrome. Servir la carpeta con `python3 -m http.server 8124` (otro puerto, con `PUERTO=…` delante de la prueba).
 
 - `node pruebas/geometria.mjs`: las cinco rutas llegan, sin casas ni edificios en medio, atajos sin precipicios, y con gasolinera cada 2,8 km como mucho.
 - `node pruebas/saltos.mjs`: cada salto a tres velocidades; nadie acaba fuera de la carretera ni contra algo.
-- `node pruebas/puebla.mjs`: los seis circuitos cierran o llegan a su meta, sin edificios ni coches en medio, con su ancho mínimo y sin calles ladeadas.
-- `python3 pruebas/vueltas.py`: una carrera por circuito (dos vueltas, o una tirada en los abiertos) con piloto automático y tres rivales. Admite números: `vueltas.py 4,5`.
-- `python3 pruebas/sala-puebla.py`: dos ventanas con mapas distintos acaban en la misma sala, el mismo mapa y la misma carrera.
 - `node pruebas/caza.mjs`, `python3 pruebas/caza.py`, `sala-caza.py` y `tele-caza.py`: policía y ladrones (`docs/policia-y-ladrones.md`).
 - `node pruebas/fisica.mjs`: volante, aceleración, frenada, derrape, muros y árboles a 10, 20 y 60 imágenes por segundo, y tráfico.
 - `python3 pruebas/mandos.py`, `tumba.py`, `crono.py` y `juntos.py`, y `node pruebas/rival.mjs`: controles, borde de la carretera, contrarreloj y dos móviles viendo lo mismo.
@@ -32,3 +29,5 @@ Séptima versión, 31/12/2026: superadas geometría, física y cinco carreras (4
 Resultado del 1/1/2027, La Puebla ampliada: superadas geometría, física, saltos de los dos mapas (31 saltos y 67 placas en La Puebla), los seis circuitos sin obstáculos, una carrera por circuito con rivales (de 5,6 a 6,1 minutos las dos abiertas, con el piloto automático) y la sala con dos ventanas y mapas distintos.
 
 Resultado del 1/1/2027, versiones 29 y 30: superadas mandos, borde de la carretera, dos móviles, sala con y sin conexión directa, policía y ladrones, objetos, tele, presentación, circuitos 0 y 4, contrarreloj, física, geometría y saltos. Las pruebas de varias ventanas ya no dibujan: van diez veces más rápido.
+
+Resultado del 2/1/2027, versión 33, ya sin La Puebla: superadas mandos, borde de la carretera, contrarreloj, dos móviles, objetos, policía y ladrones solo y en sala de tres, cinco carreras, física, geometría y saltos.

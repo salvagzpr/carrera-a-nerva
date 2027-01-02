@@ -4,7 +4,7 @@ Pedido por Salvador el 1/1/2027. Uno es policía y va a por los demás; a quien 
 
 ## Reglas
 
-- **Dónde:** el casco de Nerva (radio de 470 m) o el de La Puebla (480 m), según el mapa puesto. Todas las calles abiertas: en La Puebla se quitan las talanqueras del circuito (`calles()`).
+- **Dónde:** el casco de Nerva (radio de 470 m) o, en un pueblo, la zona de `APP.zona` (`js/edicion.js`). Todas las calles abiertas: en los pueblos se quitan las talanqueras del circuito (`calles()`).
 - **Pillar:** hay que aguantar pegado al coche hasta llenar una barra: a menos de 5,5 m de parachoques a parachoques, 3,5 segundos seguidos. Dándole va algo más deprisa; si se escapa, se vacía poco a poco (`aprieta()`, con `PEGADO`, `AGUANTA` y `VACIA`). La primera versión pillaba nada más tocar, y Salvador la vio muy falsa. La barra que cuenta es la del móvil del policía, que avisa a los demás (`caza`) y lo repite hasta que el coche pillado lo confirma (bandera 64 del mensaje de posición).
 - **Eliminado:** su coche desaparece a los 1,6 s y pasa a mirar. Empieza por la policía y cambia de coche con un botón.
 - **Final:** todos pillados, tres minutos, o el policía se va. Contra la máquina, también cuando te pillan.
@@ -29,6 +29,6 @@ No lo pidió Salvador: si no gusta, se cambia.
 
 ## Pruebas
 
-- `node pruebas/caza.mjs nerva` y `puebla`: calles unidas, 300 repartos de salidas, contacto y 600 caminos.
+- `node pruebas/caza.mjs`: calles unidas, 300 repartos de salidas, contacto y 600 caminos.
 - `python3 pruebas/caza.py nerva 8`: rondas enteras contra la máquina, con piloto automático.
 - `python3 pruebas/sala-caza.py`: tres ventanas en una sala, con tres rondas. `python3 pruebas/tele-caza.py`: con la tele.
