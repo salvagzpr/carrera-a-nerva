@@ -3,6 +3,7 @@
 Lo de La Puebla está en su repositorio.
 
 - **Contrarreloj:** ajustar las medallas de tiempo con las primeras marcas reales.
+- **Medir la versión 34** en móviles y en un ordenador con tarjeta gráfica: la gente nueva, los coches aparcados y la calidad «Ultra» (`docs/revelado.md`). Solo se ha visto sin tarjeta gráfica.
 - **Realismo:** la luz de `docs/luz.md` solo actúa en los pueblos. Falta llevarla a las calles de Sevilla y a Nerva, y medirla en móviles.
 - **Comprobar en los móviles la v29:** que dos jugadores en el mismo wifi ven lo mismo y notan los dos los choques. En la sala sale si van en directo o por internet, y los milisegundos.
 - **Música:** hay permiso del autor, según Salvador (1/1/2027), y se pueden usar otras sesiones suyas publicadas. Sale en los créditos con su nombre y su página. Falta el archivo: con él suena también en iPhone, sin reproductor.

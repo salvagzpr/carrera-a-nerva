@@ -10,6 +10,7 @@ Preparación: `npm i three@0.188.0 meshoptimizer aedes ws`, Playwright para Pyth
 - `python3 pruebas/objetos.py`: dados, cada objeto, reserva, mirar atrás y flecha.
 - `python3 pruebas/carrera.py`: cinco carreras completas con piloto automático, una por coche.
 - `python3 pruebas/actualiza.py`: al publicar otra versión, el juego se pone al día antes del menú; sin red, abre con la guardada.
+- `python3 pruebas/guardado.py`: todo lo que pide el juego está en la lista de `sw.js` con la misma versión. Si no, sin cobertura no abre.
 - `python3 pruebas/cine.py`: presentación, en sala y contra la máquina.
 - `python3 pruebas/tele.py`: tele y dos móviles, con las dos vistas.
 - `node pruebas/intermediario.mjs` y `python3 pruebas/red.py` (también con `sinrtc`): sala, salida, objetos, corte de red, entrada tardía, abandono de quien organiza y mensajes basura.
@@ -31,3 +32,5 @@ Resultado del 1/1/2027, La Puebla ampliada: superadas geometría, física, salto
 Resultado del 1/1/2027, versiones 29 y 30: superadas mandos, borde de la carretera, dos móviles, sala con y sin conexión directa, policía y ladrones, objetos, tele, presentación, circuitos 0 y 4, contrarreloj, física, geometría y saltos. Las pruebas de varias ventanas ya no dibujan: van diez veces más rápido.
 
 Resultado del 2/1/2027, versión 33, ya sin La Puebla: superadas mandos, borde de la carretera, contrarreloj, dos móviles, objetos, policía y ladrones solo y en sala de tres, cinco carreras, física, geometría y saltos.
+
+Resultado del 2/1/2027, versión 34: superadas geometría, física, saltos, policía y ladrones (programa, solo y sala de tres), rival, mandos, borde de la carretera, contrarreloj, objetos, dos móviles, cinco carreras y guardado. `crono.py`, `juntos.py`, `sala-caza.py` y `red.py` necesitan `node pruebas/intermediario.mjs` en marcha; sin él fallan o se quedan esperando. **Sin medir:** fluidez de la calidad «Ultra» y de los coches nuevos en un equipo de verdad.

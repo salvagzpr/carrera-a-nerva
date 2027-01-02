@@ -30,9 +30,11 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
 - `docs/aplicaciones.md`: qué pone el motor y qué trae cada aplicación.
 - `docs/luz.md`: sombras, cielo visible, reflejos y revelado.
+- `docs/revelado.md`: la calidad «Ultra»: sombra de contacto, rayos de sol y barrido.
 - `docs/calles.md`: calle Pizarro y salidas, a tamaño real y casa por casa.
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
 - `docs/texturas.md`: fotos de suelo y fachadas, hojas y coches ligeros; cómo regenerarlas.
+- `docs/gente.md`: público y vecinos, y cómo añadir uno.
 - `docs/siniestros.md`: golpes, muerte, reaparición y precipicios.
 - `docs/presentacion.md`: los personajes que se montan en su coche.
 - `docs/musica.md`: qué suena, cuándo y cómo cambiar el minuto.

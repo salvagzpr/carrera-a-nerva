@@ -1,13 +1,13 @@
 // La luz del pueblo. Con la planta y la altura de cada edificio se sabe cuánto cielo ve cada punto y dónde da el sol, a cualquier distancia, con una sola lectura de textura por punto.
 // Sin esto, las sombras de las casas acababan a 26 m del coche y una calle estrecha tenía la misma luz que una plaza.
-import * as T from '../vendor/three.min.js';import {M,base,cubierta,lim} from './mapa.js';
+import * as T from '../vendor/three.min.js';import {M,base,cubierta,lim,CAJAS} from './mapa.js';
 const MOVIL=typeof matchMedia!='undefined'&&matchMedia('(pointer:coarse)').matches;
 /** Casco urbano: [x0, z0, ancho, alto]. Fuera de ahí, todo al sol. */
-const CA=[-1260,-1010,2270,2090],ALT=25.5,LADO=MOVIL?300:420;
-const u={uLz:{value:0},uLzC:{value:new T.Vector4(CA[0],CA[1],1/CA[2],1/CA[3])},uLzV:{value:new T.Vector4(0,0,1/LADO,0)},tLzC:{value:null},tLzS:{value:null},uLzG:{value:1}};
+const CA=CAJAS?CAJAS[0]:[0,0,1,1],ALT=25.5,LADO=MOVIL?300:420;
+const u={uLz:{value:0},uLzC:{value:new T.Vector4(CA[0],CA[1],1/CA[2],1/CA[3])},uLzV:{value:new T.Vector4(0,0,1/LADO,0)},tLzC:{value:null},tLzS:{value:null},tLzH:{value:null},uLzG:{value:1}};
 // ---------- Lo que se añade a todos los materiales con luz ----------
-const CAB=`uniform float uLz,uLzG;uniform vec4 uLzC,uLzV;uniform sampler2D tLzC,tLzS;\n`;
-const MIDE=`float lzSol=1.,lzCie=1.;
+const CAB=`uniform float uLz,uLzG;uniform vec4 uLzC,uLzV;uniform sampler2D tLzC,tLzS,tLzH;\n`;
+const MIDE=`float lzSol=1.,lzCie=1.,lzPie=1.;
 #ifdef LUZ_P
 if(uLz>.5){ vec3 lzW=(-vViewPosition)*mat3(viewMatrix)+cameraPosition;
 #ifdef FLAT_SHADED
@@ -18,16 +18,18 @@ vec3 lzN=normalize(vNormal)*mat3(viewMatrix);
 vec2 lzQ=lzW.xz+lzN.xz*1.1,lzU=(lzQ-uLzC.xy)*uLzC.zw;vec2 lzB=step(vec2(0.),lzU)*step(lzU,vec2(1.));
 if(lzB.x*lzB.y>.5){ vec4 c=texture2D(tLzC,lzU);/* r: cielo que se ve desde el suelo; g: altura media de lo que tapa; b: cota del suelo */
 float y=max(0.,lzW.y-c.b);lzCie=mix(c.r,1.,smoothstep(0.,1.,y/max(c.g*1.15,1.)));
+/* donde la pared toca el suelo se junta la sombra: en lo vertical, el primer metro; en el suelo, lo pegado a una casa */
+lzPie=abs(lzN.y)<.5?mix(.66,1.,smoothstep(-.1,1.25,y)):lzN.y>.5&&y<.6?1.-.42*clamp(texture2D(tLzH,(lzW.xz-uLzC.xy)*uLzC.zw).r*6.,0.,1.):1.;
 vec2 v=(lzQ-uLzV.xy)*uLzV.z+.5;float bo=max(abs(v.x-.5),abs(v.y-.5));
 if(bo<.5){float s=texture2D(tLzS,v).r;lzSol=mix(smoothstep(-.18,.32,lzW.y-s),1.,smoothstep(.44,.5,bo));} } }
 #endif
 `;
 const C=T.ShaderChunk,LB=C.lights_fragment_begin,AO=C.aomap_fragment;
-C.lights_fragment_begin=MIDE+LB.replace('getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );\n\t\tdirectLight.color*=lzSol;');
+C.lights_fragment_begin=MIDE+LB.replace('getDirectionalLightInfo( directionalLight, directLight );','getDirectionalLightInfo( directionalLight, directLight );\n\t\tdirectLight.color*=lzSol*mix(1.,lzPie,.35);');
 /* la luz del cielo baja donde no se ve cielo, pero en una calle encalada rebota: de ahí el suelo de 0,3 y el tono algo cálido */
 C.aomap_fragment=AO+`
 #ifdef LUZ_P
-{ float k=mix(.34,1.,lzCie)*uLzG;vec3 kc=vec3(k)*mix(vec3(1.05,1.,.93),vec3(1.),lzCie);reflectedLight.indirectDiffuse*=kc;
+{ float k=mix(.34,1.,lzCie)*uLzG;vec3 kc=vec3(k*lzPie)*mix(vec3(1.05,1.,.93),vec3(1.),lzCie);reflectedLight.indirectDiffuse*=kc;
 #ifdef STANDARD
 reflectedLight.indirectSpecular*=mix(.3,1.,lzCie);
 #endif
@@ -50,7 +52,7 @@ const pasa=(ren,m,rt)=>{const a=ren.getRenderTarget(),ac=ren.autoClear,sh=ren.sh
 export function prepara(ren){if(!M.pueblo||!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))return;
   const W=MOVIL?2048:4096,H=Math.round(W*CA[3]/CA[2]),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),e=W/CA[2];g.fillStyle='#000';g.fillRect(0,0,W,H);
   for(const o of M.edif){if(o.bb[2]<CA[0]||o.bb[0]>CA[0]+CA[2]||o.bb[3]<CA[1]||o.bb[1]>CA[1]+CA[3])continue;const s=base(o.x,o.z),h=lim((o.te?cubierta(o,o.x,o.z)-s+(o.te.pre||0):(o.f||1)*3.1),0,ALT),v=Math.round(h/ALT*255);g.fillStyle=`rgb(${v},${v},${v})`;g.beginPath();for(let i=0;i<o.p.length;i+=2)g[i?'lineTo':'moveTo']((o.p[i]-CA[0])*e,(o.p[i+1]-CA[1])*e);g.closePath();g.fill()}
-  const tH=new T.CanvasTexture(c);tH.flipY=false;tH.colorSpace=T.NoColorSpace;tH.generateMipmaps=false;tH.minFilter=tH.magFilter=T.LinearFilter;
+  const tH=new T.CanvasTexture(c);tH.flipY=false;tH.colorSpace=T.NoColorSpace;tH.generateMipmaps=false;tH.minFilter=tH.magFilter=T.LinearFilter;u.tLzH.value=tH;
   const n=8,gx=Math.ceil(CA[2]/n)+1,gz=Math.ceil(CA[3]/n)+1,B=new Uint16Array(gx*gz);for(let j=0;j<gz;j++)for(let i=0;i<gx;i++)B[j*gx+i]=T.DataUtils.toHalfFloat(base(CA[0]+(i+.5)*CA[2]/gx,CA[1]+(j+.5)*CA[3]/gz));
   const tB=new T.DataTexture(B,gx,gz,T.RedFormat,T.HalfFloatType);tB.minFilter=tB.magFilter=T.LinearFilter;tB.needsUpdate=true;
   plano=new T.Mesh(new T.PlaneGeometry(2,2));plano.frustumCulled=false;esc1=new T.Scene();esc1.add(plano);cam1=new T.OrthographicCamera(-1,1,1,-1,0,1);const comun={tH:{value:tH},tB:{value:tB},uC:u.uLzC},op={depthTest:false,depthWrite:false};

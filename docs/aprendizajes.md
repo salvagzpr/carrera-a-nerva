@@ -33,3 +33,5 @@
 - **Ver a los demás con retraso no es un detalle:** por pequeño que sea, a 100 km/h son metros, y cada uno ve una carrera distinta. Hay que mandar cuándo se tomó cada posición y adelantarla.
 - **Dos campos con el mismo nombre en un objeto:** el segundo borra al primero sin avisar. Los coches dejaron de chocar porque `r` era a la vez el momento de llegada y la velocidad de giro.
 - **Probar dos móviles sin tarjeta gráfica:** a tres imágenes por segundo nada cuadra. Se anula `ren.render` y todo lo demás va a 60.
+- **Un `?v=` cambiado en un solo sitio rompe el juego sin cobertura:** `hojas.webp` iba por la 2 en `sw.js` y por la 1 en `js/texturas.js`. Con red no se nota. Lo vigila `pruebas/guardado.py`.
+- **Blender se instala como un módulo de Python** (`pip install bpy`) y trabaja sin ventana. Con demasiado pocos triángulos no sirve: rompe el coche.
