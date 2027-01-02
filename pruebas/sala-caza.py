@@ -1,10 +1,10 @@
 """Policía y ladrones en una sala: tres ventanas, turnos, eliminación, mirar a otro, resultado y revancha. Necesita node pruebas/intermediario.mjs"""
 from base import *
 I="window.__BROKERS=['ws://localhost:9001/mqtt'];localStorage.setItem('nerva-ajustes','{\"cal\":\"baja\",\"mudo\":1}');"
-mapa=sys.argv[1] if len(sys.argv)>1 else 'nerva';mal=0
+mal=0
 def ok(b,t):
     global mal;mal+=not b;print('bien ' if b else 'MAL  ',t,flush=True)
-A=J(420,200,pinta=False,init=I,q='?tactil&mapa='+mapa);V=[A]+[J(420,200,pinta=False,init=I,q='?tactil&mapa='+mapa,b=A.b) for _ in range(2)]
+A=J(420,200,pinta=False,init=I,q='?tactil');V=[A]+[J(420,200,pinta=False,init=I,q='?tactil',b=A.b) for _ in range(2)]
 for v,c in zip(V,['406','caddy','p208']):v.js("c=>{JUEGO.yo.coche=c;JUEGO.entraSala('CAZA')}",c);time.sleep(2)
 for v in V:v.g.wait_for_function("JUEGO.pil.size==2",timeout=120000)
 n=0
@@ -37,6 +37,6 @@ for v in V:v.g.wait_for_function("JUEGO.carr.finC>0&&!document.querySelector('#f
 ok(V[l[0]].js("document.querySelector('#fin h2').textContent")=='¡Te has escapado!' and 'Se escapan 2' in V[p].js("document.querySelector('#fin h2').textContent"),'al acabarse el tiempo, se escapan')
 # tercera: uno se sale de la zona y el policía se va
 p,l,d=ronda(2);ok(len(set(yafue))==3,'a la tercera, ya han sido policía los tres')
-V[l[0]].js("()=>{const m=JUEGO.mio;JUEGO.carr.fz=7.9;m.x+=0;const o=JUEGO.M.pueblo?[-80,-60]:JUEGO.M.cen[0];const v=JUEGO.via(o[0]+560,o[1]+120,400)||JUEGO.via(o[0]-600,o[1]+300,500);m.coloca(v.x,v.z,0);JUEGO.pone()}");V[l[0]].g.wait_for_function("JUEGO.carr.yo.preso>0",timeout=60000);time.sleep(3);ok(V[p].js("id=>JUEGO.pil.get(id).preso>0",d[l[0]][1]),'quien se va de la zona queda eliminado para todos')
+V[l[0]].js("()=>{const m=JUEGO.mio;JUEGO.carr.fz=7.9;m.x+=0;const o=JUEGO.M.pueblo?[-80,-60]:JUEGO.M.cen[0],c=JUEGO.M.cam.find(c=>{const d=Math.hypot(c.p[0]-o[0],c.p[1]-o[1]);return d>620&&d<1500});m.coloca(c.p[0],c.p[1],0);JUEGO.pone()}");V[l[0]].g.wait_for_function("JUEGO.carr.yo.preso>0",timeout=60000);time.sleep(3);ok(V[p].js("id=>JUEGO.pil.get(id).preso>0",d[l[0]][1]),'quien se va de la zona queda eliminado para todos')
 V[p].js("JUEGO.sala.cierra()");V[l[1]].g.wait_for_function("JUEGO.carr.finC>0",timeout=90000);time.sleep(4);ok(V[l[1]].js("document.querySelector('#fin h2').textContent")=='El policía se ha ido','si el policía se va, acaba')
 E=[e for v in V for e in v.err if not any(k in e for k in('TUNNEL','404','Access is denied'))];print('errores',E[:4]);sys.exit(1 if mal or E else 0)
