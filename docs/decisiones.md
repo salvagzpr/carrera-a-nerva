@@ -28,6 +28,7 @@ Del 31/12/2026.
 - **1/1/2027, dos ediciones:** la de los amigos, con todo abierto, y la de venta, con paquetes que se abren con puntos.
 - **1/1/2027, contrarreloj con dos caminos** y tres clasificaciones, pedido por Salvador. Aznalcóllar se descartó: en el mapa esa carretera no sigue hasta Nerva.
 - **1/1/2027, dos aplicaciones separadas**, pedido por Salvador: «Carrera a Nerva» queda para los amigos y como banco de pruebas; La Puebla pasa a ser otra, la que se quiere vender, y más adelante Coria del Río con el mismo método. El motor de conducción es común. Hasta que la nueva funcione, La Puebla sigue también aquí.
+- **2/1/2027, La Puebla sale de este repositorio**, pedido por Salvador. Se van sus datos, casas, texturas, edificios, fuentes y pruebas. El motor los pide solo si la aplicación es un pueblo (`docs/aplicaciones.md`). Nerva pesa la mitad en el móvil. El historial público conserva lo anterior: borrarlo exigiría rehacer el repositorio.
 - **1/1/2027, Street View no se usa más.** Las 634 casas ya hechas se quedan; para la aplicación de venta se comprueban una a una con el Catastro y con grabaciones propias.
 - **1/1/2027, el realismo del pueblo es lo primero**, pedido por Salvador: lo que hará que guste es que se reconozca. La conducción, arcade, realista o con opciones, se decide después.
 - **Motor en Unreal: descartado.** Da más imagen, pero no abre en un móvil con un enlace y pesa varios gigas. Se sigue en el navegador.

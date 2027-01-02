@@ -1,5 +1,5 @@
 // Paisaje: hojas de los árboles, campos de cultivo, arrozales, mina en bancales, hierba, quitamiedos, tendidos, cortijos, puentes y pueblos.
-import * as T from '../vendor/three.min.js';import {MAPA_,CAJAS,M,base,zona,via,borde,alto,azar,mezcla,lim,suave,tapa,lejania,mina} from './mapa.js';import {FIG,Pieza,HITO} from './piezas.js';import {TX,GLSL} from './texturas.js';
+import * as T from '../vendor/three.min.js';import {PUEBLO_,CAJAS,M,base,zona,via,borde,alto,azar,mezcla,lim,suave,tapa,lejania,mina} from './mapa.js';import {FIG,Pieza,HITO} from './piezas.js';import {TX,GLSL} from './texturas.js';
 const PI=Math.PI,P=()=>new Pieza();
 export const UP={t:{value:0},cielo:{value:new T.Color(.6,.7,.8)},viento:{value:1}};
 // ---------- Atlas de hojas: manojos de ramas fotografiadas, palma, hierba, girasoles y cortezas ----------
@@ -31,7 +31,7 @@ export const ARBOL={
   olivo:()=>A().ramas(1.05,.3,3,abanico(5,.55,1.05,2.05),{x:.1,tx:-.1,tz:.12,col:'#cfc4b4'}).copa(OLI,[0,2.35,0],[1.7,1.2,1.62],22,.92,'#ffffff').geo(),
   pino:()=>A().ramas(5.7,.25,1,abanico(6,.9,1.9,6.6),{tx:.28,col:'#ffffff'}).copa(PIN,[.2,6.9,0],[2.75,.95,2.65],26,1.22,'#ffffff').geo(),
   eucalipto:()=>A().ramas(6.6,.24,2,abanico(6,.6,1.15,7.4,.35),{tx:.22,col:'#f3e7d6'}).copa(EUC,[.2,7.7,0],[1.5,2.3,1.5],20,1.2,'#ffffff',{gi:PI}).copa(EUC,[-.5,5.2,.3],[1.25,1.1,1.25],8,.95,'#ececec',{gi:PI}).geo(),
-  naranjo:()=>{const a=A().ramas(1.5,.09,3,abanico(4,.85,.6,2.2),{col:MAPA_=='puebla'?'#f2efe6':'#a89a8a'}).copa(NAR,[0,2.4,0],[1.15,1.08,1.15],18,.74,'#ffffff');const p=P();for(let i=0;i<16;i++){const q=i*2.4,y=-.75+i*.095;if(!i&&MAPA_=='puebla')p.cil(.075,.1,1.3,'#f6f4ee',{p:[0,.66,0],n:8});p.bola(.043,'#ffa63a',{n:1,p:[Math.cos(q)*1.04*Math.sqrt(1-y*y*.6),2.4+y,Math.sin(q)*1.04*Math.sqrt(1-y*y*.6)]})}return a.malla(p.geo()).geo()},
+  naranjo:()=>{const a=A().ramas(1.5,.09,3,abanico(4,.85,.6,2.2),{col:PUEBLO_?'#f2efe6':'#a89a8a'}).copa(NAR,[0,2.4,0],[1.15,1.08,1.15],18,.74,'#ffffff');const p=P();for(let i=0;i<16;i++){const q=i*2.4,y=-.75+i*.095;if(!i&&PUEBLO_)p.cil(.075,.1,1.3,'#f6f4ee',{p:[0,.66,0],n:8});p.bola(.043,'#ffa63a',{n:1,p:[Math.cos(q)*1.04*Math.sqrt(1-y*y*.6),2.4+y,Math.sin(q)*1.04*Math.sqrt(1-y*y*.6)]})}return a.malla(p.geo()).geo()},
   platanero:()=>A().ramas(3,.26,2,abanico(7,.7,2,5.2),{tx:.15,col:'#e6dfce'}).copa(ANC,[0,5.9,0],[2.7,2.5,2.65],34,1.42,'#ffffff').geo(),
   jacaranda:()=>A().ramas(2.2,.19,3,abanico(6,.7,1.9,4.1),{tx:.3,tz:.2,col:'#b8ab9b'}).copa(EUC,[.1,4.5,0],[2.5,1.35,2.45],24,1.12,'#f2f7c8').geo(),jacarandaflor:()=>{const g=ARBOL.jacaranda(),c=g.attributes.color,m=g.attributes.mece,p=g.attributes.position;for(let i=0;i<c.count;i+=6){if(!(m.getX(i)>0)||(i/6*7|0)%5==0)continue;for(let k=i;k<i+6;k++)c.setXYZ(k,c.getX(k)*1.75,c.getY(k)*.98,c.getZ(k)*4.6)}return g},
   ficus:()=>A().ramas(1.9,.5,3,abanico(8,.4,2.4,4.4),{col:'#c2bab0'}).copa(NAR,[0,4.9,0],[3.4,2.2,3.35],38,1.55,'#dfe8d8').geo(),
@@ -84,7 +84,7 @@ Object.assign(FIG,{
 const NC=64,campo=new Uint8Array(NC*NC*4);{const r=azar(99);for(let i=0;i<NC*NC;i++)campo.set([r()*256,r()*256,r()*256,255],i*4)}
 const CA=Math.cos(.45),SA=Math.sin(.45),FX=78,FZ=52;
 export function cultivo(x,z){const u=(x*CA+z*SA)/FX,v=(-x*SA+z*CA)/FZ,i=Math.floor(u),j=Math.floor(v),t=campo[((j%NC+NC)%NC*NC+(i%NC+NC)%NC)*4]/255;return{t:t<.2?0:t<.42?1:t<.62?2:t<.8?3:4,bu:Math.min(u-i,1-u+i)*FX,bv:Math.min(v-j,1-v+j)*FZ,v:(v-j)*FZ}}
-/** Suelo de La Puebla: el color sale de la ortofoto (solo el suelo, sin casas, copas ni coches) y el grano, de las texturas de siempre según sea hierba, tierra o solería. */
+/** Suelo de los pueblos: el color sale de la ortofoto (solo el suelo, sin casas, copas ni coches) y el grano, de las texturas de siempre según sea hierba, tierra o solería. */
 function visteFoto(m,U){const te=M.fotos.map(b=>{const t=new T.Texture(b);t.colorSpace=T.SRGBColorSpace;t.flipY=false;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=T.LinearMipmapLinearFilter;t.needsUpdate=true;return t}),ca=CAJAS.map(c=>new T.Vector4(...c));M.texFotos=te;
   m.onBeforeCompile=s=>{Object.assign(s.uniforms,{mojado:U.mojado,tCas:{value:te[0]},tLej:{value:te[1]},cCas:{value:ca[0]},cLej:{value:ca[1]},tSue:TX.tSue,tRel:TX.tRel});s.vertexShader='varying vec3 vP;varying vec3 vN;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvP=position;vN=normal;');
   s.fragmentShader=`uniform float mojado;uniform sampler2D tCas,tLej;uniform vec4 cCas,cLej;varying vec3 vP;varying vec3 vN;${GLSL}

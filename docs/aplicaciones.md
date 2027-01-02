@@ -1,18 +1,24 @@
 # Dos aplicaciones, un motor
 
-Decidido por Salvador el 1/1/2027.
+Decidido por Salvador el 1/1/2027; separadas del todo el 2/1/2027.
 
-- **Carrera a Nerva** (este repositorio, público): para los amigos, y banco de pruebas. Conserva los dos mapas.
-- **La Puebla** (repositorio privado): la que se quiere vender, con código de acceso. Después, Coria del Río.
+- **Carrera a Nerva** (este repositorio, público): para los amigos, y motor común.
+- **La Puebla** (`salvagzpr/la-puebla`, privado): la que se quiere vender. Después, Coria del Río.
 
-## Cómo se hace
+## Qué trae cada aplicación
 
-`node fuente/aplica.mjs puebla <carpeta> [--venta]` monta una aplicación aparte con un solo mapa: cambia nombre, icono del móvil, canal de las salas y lo que se guarda en el móvil, y deja fuera los datos del otro mapa.
+`js/edicion.js` dice cuál es: nombre, título, mapa, datos, canal de las salas y principio de lo que guarda en el móvil. Aquí va la de Nerva; cada aplicación pone la suya encima.
 
-- Lo que distingue a una aplicación de otra está en `js/edicion.js` (`APP`, `GUARDA`, `VENTA`).
-- **Nunca se corrige nada en la aplicación montada:** se corrige aquí y se vuelve a montar.
-- El nombre «La Puebla a fondo» es provisional.
+- **`APP.mapa` es `'nerva'`:** carretera, con etapas, gasolina, tráfico y contrarreloj.
+- **Cualquier otro nombre:** un pueblo a tamaño real, con circuitos. El motor pide entonces tres archivos que aquí no están, y solo entonces:
+  - `js/pueblo.js`: casas, calles, farolas, señales y quitamiedos de ese pueblo.
+  - `js/muros.js`: paredes con foto y piezas de fachada.
+  - `js/lugares-pueblo.js`: los edificios que se reconocen.
 
-## Otro municipio
+En el motor no queda ningún nombre de calle ni coordenada de La Puebla, salvo la salida de calle Gañanes, que es de la carrera a Nerva.
 
-Una entrada más en `APPS` (`fuente/aplica.mjs`) y sus datos. Falta que el motor deje de dar por hecho que el segundo mapa es La Puebla: `MAPA_=='puebla'` sale en `mapa.js`, `mundo.js`, `paisaje.js` y `lugares.js`.
+## Normas
+
+- El motor se corrige aquí, se prueba aquí y después se sube la versión en `motor.txt` de la otra.
+- No quitar del motor lo que aquí parezca sin uso (circuitos, suelo con ortofoto, `js/luz.js`) sin mirar antes si lo usan los pueblos: `PUEBLO_` y `M.pueblo`.
+- Dos aplicaciones no coinciden en una sala: cada una tiene su canal. Si pasara, el juego se sale y avisa.

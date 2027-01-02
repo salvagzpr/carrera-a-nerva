@@ -1,7 +1,7 @@
 """Policía y ladrones en la tele: pantalla partida y retransmisión, con dos móviles. Necesita node pruebas/intermediario.mjs"""
 from base import *
 I="window.__BROKERS=['ws://localhost:9001/mqtt'];localStorage.setItem('nerva-ajustes','{\"cal\":\"baja\",\"mudo\":1}');"
-T=J(640,360,pinta=False,init=I,q='?tele&sala=TVCA&mapa=nerva');V=[J(320,180,pinta=False,init=I,q='?tactil&mapa=nerva',b=T.b) for _ in range(2)]
+T=J(640,360,pinta=False,init=I,q='?tele&sala=TVCA');V=[J(320,180,pinta=False,init=I,q='?tactil',b=T.b) for _ in range(2)]
 for v,c in zip(V,['caddy','406']):v.js("c=>{JUEGO.yo.coche=c;JUEGO.entraSala('TVCA')}",c);time.sleep(2)
 for v in V:v.g.wait_for_function("JUEGO.pil.size==1&&JUEGO.sala.tele",timeout=120000)
 A=V[0]

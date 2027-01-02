@@ -1,19 +1,15 @@
 # Pendientes
 
+Lo de La Puebla está en su repositorio.
+
 - **Contrarreloj:** ajustar las medallas de tiempo con las primeras marcas reales.
-- **Edición de venta:** puerta con código, informe legal y estudio para otros municipios, hechos y fuera de este repositorio, que es público. Falta crear su repositorio privado.
-- **Casas de La Puebla:** hechas todas el 1/1/2027. Falta que alguien del pueblo diga cuáles no se parecen, y mejorar las que tienen patio delante (`docs/casas-puebla.md`).
-- **Realismo:** hecho el primer paso, la luz (`docs/luz.md`). Falta medirla en móviles y llevarla a las calles de Sevilla y a Nerva. Siguiente: fachadas con fotos propias, árboles y coches aparcados mejores.
-- **La Puebla, aplicación aparte:** se monta y pasa las pruebas. Falta alojarla.
+- **Realismo:** la luz de `docs/luz.md` solo actúa en los pueblos. Falta llevarla a las calles de Sevilla y a Nerva, y medirla en móviles.
 - **Comprobar en los móviles la v29:** que dos jugadores en el mismo wifi ven lo mismo y notan los dos los choques. En la sala sale si van en directo o por internet, y los milisegundos.
 - **Música:** hay permiso del autor, según Salvador (1/1/2027), y se pueden usar otras sesiones suyas publicadas. Sale en los créditos con su nombre y su página. Falta el archivo: con él suena también en iPhone, sin reproductor.
 - **Más tipos de música** en el juego, más adelante. Por decidir cómo.
 - **Voces:** pedir permiso al amigo que puso la suya para la edición de venta. Salvador añadirá más, probablemente suyas.
 - **Pegatinas:** esperar los stickers de Salvador; condiciones en `docs/taller.md`.
 - Policía y ladrones: jugarlo en los móviles y ver si la ventaja de la policía (10 %), los tres minutos y la zona están bien para cinco. Se cambian en `js/caza.js`: `VENTAJA`, `DURA` y `zona()`.
-- La Puebla: que Salvador y los de allí digan qué casas o bares no se parecen; cada uno se cambia en su línea (`docs/casas-puebla.md`). Y si los circuitos gustan, sobre todo la recta del Cruce. Lo que falta está al final de `docs/puebla.md`.
-- La Puebla con las casas nuevas, en móviles reales: fluidez y memoria.
-- La Puebla ampliada en móviles reales: fluidez y memoria. En el móvil la ortofoto va a 2.048 puntos y el suelo, sin la malla más fina.
 - Objetos de las cajas: Salvador va a dar la lista de los que quiere. No cambiarlos antes.
 - Gritos de salida con voz, si el amigo que puso la suya los graba.
 - Probar la tele con una real, y la foto y las repeticiones en el móvil.
@@ -23,6 +19,6 @@
 - Música: que Salvador o el autor digan si prefieren otros minutos (`docs/musica.md`).
 - Probar en los móviles reales: fluidez, sensibilidad del volante y conexión entre redes distintas.
 - Valorar con lo que digan tras jugar: dureza de los rivales de la máquina, consumo y cantidad de objetos.
-- `js/calles.js` y `datos/puebla.bin` ya no se usan: se pueden borrar.
+- `js/calles.js` ya no se usa: se puede borrar.
 - Un móvil no tenía ni motor ni música: confirmar con «Probar sonido» si queda arreglado y qué móvil es.
 - Oír en varios móviles reales si la música va a la vez.
