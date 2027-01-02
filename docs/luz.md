@@ -34,3 +34,9 @@ Hecho el 1/1/2027, a petición de Salvador: que se parezca de verdad a su pueblo
 ## Para mirar
 
 `window.__HORA=20` antes de cargar deja fija la hora (segundos del ciclo de seis minutos).
+## La noche (versión 37)
+
+- **Las farolas alumbran.** Hasta entonces solo brillaban. Un mapa visto desde arriba, de 360 m de lado, guarda cuánto alumbran entre todas las de alrededor (`farolas()`, en `js/luz.js`). Cada material lo lee una vez, así que cuesta lo mismo con diez que con novecientas. Hacia dónde crece la luz en ese mapa dice de qué lado viene, y por eso se ilumina la cara buena de cada pared. Se rehace solo al cambiar de parcela.
+- Donde no llega ninguna, en los pueblos queda un resplandor bajo.
+- **Faros:** caen con la distancia. Antes quemaban las casas a 60 m y el suelo de delante quedaba a oscuras.
+- **Al probar, no anular `ren.render` mientras se mueve el coche:** el mapa se dibuja en ese momento y se queda vacío.
