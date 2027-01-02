@@ -1,12 +1,12 @@
 // Policía y ladrones: zona de juego, sitios de salida, cuándo se pilla a alguien y por dónde van los coches de la máquina. Sin pantalla, para probarlo con Node (pruebas/caza.mjs).
-import {M,via,lim,azar,dentro,casasCerca} from './mapa.js';
+import {M,via,lim,azar,dentro,casasCerca} from './mapa.js';import {APP} from './edicion.js';
 /** Segundos que dura, segundos para volver a la zona y ventaja de velocidad de la policía. */
 export const DURA=180,VUELVE=8,VENTAJA=1.1;
 /** Para pillar hay que aguantar pegado: metros entre los dos coches, segundos seguidos y segundos que tarda en vaciarse la barra al escaparse. */
 export const PEGADO=5.5,AGUANTA=3.5,VACIA=4.5;
 let Z,R;
-/** El casco de Nerva o el de La Puebla. Fuera de aquí, la persecución sería una recta sin fin. */
-export const zona=()=>Z??=M.pueblo?{x:-80,z:-60,r:480,n:'La Puebla'}:{x:M.cen[0][0],z:M.cen[0][1],r:470,n:'Nerva'};
+/** El casco de Nerva o el del pueblo (js/edicion.js). Fuera de aquí, la persecución sería una recta sin fin. */
+export const zona=()=>Z??=APP.zona?APP.zona:{x:M.cen[0][0],z:M.cen[0][1],r:470,n:'Nerva'};
 /** Metros que alguien se ha salido; negativo, dentro. */
 export const fuera=(x,z)=>{const o=zona();return Math.hypot(x-o.x,z-o.z)-o.r};
 /** ¿Cabe aquí un coche? r: lo que tiene que haber libre alrededor. */

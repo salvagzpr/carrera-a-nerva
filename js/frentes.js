@@ -1,12 +1,11 @@
 // Fachadas una a una de la calle de la meta y del arranque de cada salida, a tamaño real.
 // La planta y las alturas vienen del Catastro; el dibujo es propio, hecho mirando cómo es cada calle. Sin números de portal ni nada que señale una casa.
 import * as T from '../vendor/three.min.js';
-import {asigna} from './casas.js';import {obra} from './obra.js';
 /* Un frente es [desde, hasta, ficha], en metros a lo largo de la calle desde el punto de salida o de meta.
    Ficha de casa:   h alto; muro color; zoc [alto,tipo,color,color2]; lin color; hu huecos; cor remate; teja; tapia; bar barandilla.
    Ficha de bloque: rep ancho que se repite; hb y ht altos del bajo y de las demás plantas; b y a dibujan cada una.
    Hueco: [tipo, centro (0 a 1 de izquierda a derecha), ancho, base, alto, opciones]. v ventana, p puerta, g cochera. */
-const RJ={reja:1},v=(x,w=1,y=1,a=1.4,o=RJ)=>['v',x,w,y,a,o],p=(x,c='#4a2c1a',w=.95,a=2.25,o={})=>['p',x,w,0,a,{c,...o}],g=(x,w,c='#8d9295',a=2.35)=>['g',x,w,0,a,{c}];
+export const RJ={reja:1},v=(x,w=1,y=1,a=1.4,o=RJ)=>['v',x,w,y,a,o],p=(x,c='#4a2c1a',w=.95,a=2.25,o={})=>['p',x,w,0,a,{c,...o}],g=(x,w,c='#8d9295',a=2.35)=>['g',x,w,0,a,{c}];
 const lisa=(zc='#a4533c',pc='#4b2b1c',o={})=>({h:3.6,zoc:[.95,'pin',zc],hu:[v(.2),p(.5,pc),v(.8)],teja:1,...o});
 const dos=(zc,ma,o={})=>({h:6.7,zoc:[.8,'pin',zc],hu:[v(.24,1,.95,1.5,{reja:1,marco:ma}),p(.62,'#3b2417',1.05,2.4,{marco:ma}),v(.27,1,3.55,2.1,{bal:1.9,marco:ma}),v(.73,1,3.55,2.1,{bal:1.9,marco:ma})],cor:['mold',ma[0]],...o});
 const LV='#c99a63',N='#1b1d1f';
@@ -59,7 +58,7 @@ const GAN_O=[
  [35,45,dos('#a4623f',AB)],[45,55,dos('#8f8b86',LD)],[71,83,dos('#b9a27a',AL)]];
 /* Pez Martillo: dúplex blancos de los ochenta tras su jardín, y tapias blancas de los patios enfrente */
 const DUP={h:6.1,muro:'#f4f4f1',zoc:[.3,'pin','#d4d3cd'],hu:[p(.25,'#9a5530',.95,2.15),v(.68,1.7,.95,1.25,{car:'#f1f1ee'}),v(.25,.8,3.7,1.1,{car:'#f1f1ee'}),v(.68,1.5,3.6,1.2,{car:'#f1f1ee'})],cor:['banda','#e4e3dd']},DUPB={...DUP,lin:'#2f5fa8',cor:['banda','#3a6db5']},TAP={h:2.45,muro:'#f0eee8',zoc:[.34,'pin','#a35f45'],hu:[],tapia:1};
-/* Casas del resto de Nerva y de La Puebla: un surtido con las maneras de la zona, repartido por casa. Con rejas y balcones pintados, sin volumen, que son muchas. */
+/* Casas del resto de Nerva y de los alrededores de calle Gañanes: un surtido con las maneras de la zona, repartido por casa. Con rejas y balcones pintados, sin volumen, que son muchas. */
 const Vn=(x,o={})=>v(x,1,1,1.4,{reja:1,...o}),SUR1=[
  [['pin','#a4533c'],0],[['lad','#c0763f'],0],[['pin','#8c9296'],0,'#2d4a8c'],[['azu','#b4562a','#8c3d1c',.25],0],[['pie','#cdab80'],0],[['pin','#c98f3c'],0],[['pin','#3f5f8a'],0,'#22406a'],[['azu','#b9b2aa','#a39c95',.25],'#fbf4e2'],[['lad','#a5603c'],'#f3dfb4'],[['pin','#7a3a2c'],'#f7f1e6'],[['pin','#4c6b58'],0,'#2f5b43'],[['gra','#9b8f86'],'#efe3cc']];
 const PTA=['#4b2b1c','#2f5b43','#6d3f22','#2a2c2e','#5a2f1c','#3a2418'],MAR=[null,['#a4533c',.1],null,['#cf8b30',.11],['lad','#b98a5e'],null,['#8c9296',.1],null];
@@ -67,20 +66,6 @@ const surtido=(i,f)=>{const[z,m,l]=SUR1[i%SUR1.length],P=PTA[i%6],M=MAR[(i*5+f)%
  const bajo=t==0?[Vn(.2,mk),p(.5,P,.95,2.25,mk),Vn(.8,mk)]:t==1?[p(.24,P,.95,2.25,mk),Vn(.68,mk)]:t==2?[g(.28,2.3,i%2?'#8d9295':'#6d4a30',2.4),p(.62,P,.9,2.2,mk),Vn(.86,mk)]:[Vn(.3,mk),p(.74,P,.95,2.25,mk)];
  if(f==3)return{h:9.7,hu:[...bajo,...(i%2?[v(.26,1,3.5,2.1,{bal:1.8,...mk}),v(.74,1,3.5,2.1,{bal:1.8,...mk}),v(.26,1,6.95,1.35,mk),v(.74,1,6.95,1.35,mk)]:[v(.24,.95,3.9,1.35,mk),v(.76,1,3.5,2.1,{bal:1.8,...mk}),v(.24,.95,6.95,1.35,mk),v(.76,1,6.6,2.1,{bal:1.8,...mk})])],...b};return f==1?{h:3.6,hu:bajo,...b}:{h:6.6,hu:[...bajo,...(i%2?[v(.26,1,3.5,2.1,{bal:1.8,...mk}),v(.74,1,3.5,2.1,{bal:1.8,...mk})]:[v(.24,.95,3.9,1.35,mk),v(.76,1,3.5,2.1,{bal:1.8,...mk})])],...b}};
 const SURT={1:[...Array(12).keys()].map(i=>surtido(i,1)),2:[...Array(10).keys()].map(i=>surtido(i+3,2)),3:[...Array(6).keys()].map(i=>surtido(i+5,3))};
-/* La Puebla del Río: sus maneras, vistas calle a calle. Blanco y crema casi a partes iguales, recercados de albero o de ladrillo, zócalos de granito, terrazo o barro, rejas grandes, balcones de forja y cocheras; y algo de ladrillo visto y de placado de piedra. */
-const MUP=['#f7efe0','#ffffff','#f3e6cf','#fbf7ee',['lad','#c98a62'],'#ffffff','#efdcb8','#fdfaf3','#f4e2c0',['azu','#dccfb8','#c9bba0',.45],'#ffffff','#f3d79c','#fbf3e2','#e6c8a2','#ffffff','#f0e2cc'],
- ZOP=[['pin','#b9683f'],['gra','#9a9691'],['pie','#b8946a'],['lad','#c07a50'],['pin','#cf9a45'],['azu','#8b9196','#757b80',.22],['gra','#6b696c'],['pin','#a5472f'],['azu','#c98a5a','#b0703f',.28],['pin','#a9a49b'],['lad','#b9764c']],
- MKP=['#d39a45',0,'#dcb98c','#c0714a',['lad','#c98a5a'],0,'#e0c49a','#b9683f',0,'#c9a06a','#f0e6d2'],PTP=['#4b2b1c','#6d3f22','#2a1d16','#5a2f1c','#7a4a28','#2b3f36','#3a2418','#1d1f22'],CHP=['#8d9295','#6d4a30','#5a3a26','#a3a8aa','#7a2f26','#3f4448','#d9dbd8'];
-const casaP=(i,f,pl)=>{const m=MUP[(i*7+f)%16],z=ZOP[(i*3+f)%11],k=MKP[(i*5+f*2)%11],P=PTP[(i*3+1)%8],G=CHP[(i*2+f)%7],mk=k?{marco:Array.isArray(k)?k:[k,.12]}:{},t=i%7,q=(i*5+f)%6,H=[0,3.7,6.8,9.8][f],R1={reja:1,...mk},cl=k&&!Array.isArray(k)?k:'#e6d3b0';
- const hu=[[v(.23,1.35,.8,1.6,R1),p(.62,P,1.05,2.35,mk),v(.87,.7,1.1,1.2,R1)],[p(.22,P,1.05,2.4,mk),v(.66,1.75,.75,1.65,R1)],[g(.3,2.7,G,2.45),p(.68,P,.95,2.25,mk),v(.88,.8,1,1.35,R1)],[v(.18,1.1,.85,1.55,R1),p(.5,P,1.1,2.4,mk),v(.82,1.1,.85,1.55,R1)],[p(.16,P,.95,2.25,mk),g(.6,3.1,G,2.5)],[v(.28,1.9,.7,1.7,R1),p(.76,P,1.05,2.35,mk)],[g(.24,2.5,G,2.4),v(.66,1.4,.85,1.5,R1),p(.9,P,.9,2.2,mk)]][t];
- const alta=y=>[[v(.27,1.05,y,2.15,mk),v(.73,1.05,y,2.15,mk),['b',.5,5.6,y]],[v(.24,1,y,2.1,{bal:1.9,...mk}),v(.74,1,y,2.1,{bal:1.9,...mk})],[v(.25,1.2,y+.7,1.4,R1),v(.7,1.1,y,2.1,{bal:2.4,...mk})],[v(.22,1.1,y+.75,1.3,mk),v(.5,1.1,y+.75,1.3,mk),v(.8,1.1,y+.75,1.3,mk)],[v(.3,1.5,y,2.1,{bal:2.6,...mk}),v(.78,1.1,y+.75,1.3,mk)],[v(.5,1.9,y,2.15,{bal:3.4,...mk}),v(.12,.7,y+.8,1.2,mk),v(.88,.7,y+.8,1.2,mk)]][q];
- if(f>1)hu.push(...alta(3.55));if(f>2)hu.push(...(i%2?alta(6.6):[v(.25,1.1,7.3,1.3,mk),v(.75,1.1,7.3,1.3,mk)]));
- return{h:H,muro:m,zoc:[.75+i%4*.13,...z],hu,cor:[['mold',cl],['banda',cl],0,['mold','#f3ead8'],['lad','#c58a5c'],['banda','#d9b27a']][(i*4+f)%6]||undefined,...(pl?{plano:1}:{})}};
-/* Del Cerro para arriba son hileras de casas iguales: recercado de ladrillo, cancela negra y cubierta de teja */
-const casaC=(i,pl,su)=>{/* su: Cerro Cantares y Esparragueros, blancas con albero; más arriba (Trajano, Séneca, Alfonso X) cada una de un color */const m=su?'#ffffff':['#ffffff','#f6ecd8','#c9714f','#f3dfb0','#f0d9b8','#a9c3de'][i%6],z=su?[['lad','#b9764c'],['pin','#b9683f'],['lad','#c58a5c'],['pin','#d79a3c']][i%4]:[['lad','#b9764c'],['pie','#a98660'],['lad','#c58a5c'],['pin','#e0c9a4']][i%4],mk={marco:su&&i%2?['#d79a3c',.13]:['lad','#c58a5c']};return{h:6.7,muro:m,zoc:[1.05,...z],hu:i%3==0?[p(.2,'#1d1f22',1.7,2.6,{hierro:1,...mk}),v(.68,1.5,1,1.35,{reja:1,...mk}),v(.26,1.1,3.7,2.1,{bal:2,...mk}),v(.72,1.3,4.2,1.35,mk)]:i%3==1?[g(.28,2.6,'#c9ccc9',2.4),p(.72,'#5a2f1c',1,2.25,mk),v(.3,1.3,4.2,1.35,mk),v(.74,1.1,3.6,2.1,{bal:2.1,...mk})]:[v(.3,1.6,.95,1.4,{reja:1,...mk}),p(.77,'#2b3f36',1.05,2.3,mk),v(.3,1.5,4.1,1.4,mk),v(.77,1,4.1,1.4,mk)],cor:['banda',i%2?'#c58a5c':'#efe2c8'],...(pl?{plano:1}:{})}};
-const SURP={1:[...Array(16).keys()],2:[...Array(22).keys()],3:[...Array(8).keys()]},CASP={},pide=(b,f,i,pl)=>CASP[[b,f,i,pl]]??=b?casaC(i,pl,b==2):casaP(i,f,pl);
-/** Ayuntamiento: nave larga de ladrillo con ventanas altas y cuerpo central. */
-const AYT={h:8.8,muro:['lad','#d8a578'],zoc:[.95,'lad','#bb7c4e'],hu:[.05,.115,.18,.245,.31,.37,.63,.69,.755,.82,.885,.95].flatMap(x=>[v(x,.95,1.35,2.5,{car:'#5b3a24',marco:['lad','#c58a5c']}),v(x,.95,5,2.5,{car:'#5b3a24',marco:['lad','#c58a5c']})]),cor:['mold','#e2c49c'],tapia:1};
 /* Bloques */
 const corrido=(m,an,o={})=>({rep:14,hb:3.7,ht:3,muro:m,ant:an,tipo:'corrido',...o}),huecos=(m,o={})=>({rep:12,hb:3.7,ht:3,muro:m,tipo:'huecos',...o}),clas=(m,ma,o={})=>({rep:9,hb:4.3,ht:3.5,muro:m,ma,tipo:'clasico',...o});
 const SAL_LAD=huecos(['lad','#cfa274'],{tienda:['#b3261e','#26282b'],toldo:'#a92a22',bal:1}),SAL_ROJ=corrido(['lad','#a9593c'],'hierro',{tienda:['#e9e6dc','#2f4f7a'],filo:'#7d2a22'}),SAL_ROS=huecos('#e0a883',{tienda:['#d9cdb0','#7a3b26'],aire:1}),SAL_MOD={rep:9.6,hb:3.7,ht:3,muro:'#f4f3f0',tipo:'moderno'},CRE=corrido('#ead9b6','#f3e8cf',{tienda:['#a92a22','#2a3f66'],toldo:'#a92a22',filo:'#c98f45'}),
@@ -133,36 +118,10 @@ export function reparte(M,h){const r=h.azar(5959);M.extra=[];M.tinte=new Map();M
     for(let s=3;s<c.L-3;s+=1){while(i<c.s.length-2&&c.s[i+1]<s)i++;const t=(s-c.s[i])/(c.s[i+1]-c.s[i]||1),ax=p[i*2+2]-p[i*2],az=p[i*2+3]-p[i*2+1],l=Math.hypot(ax,az)||1,x=p[i*2]+ax*t,z=p[i*2+1]+az*t,q=(o,sg)=>[x-az/l*sg*(c.w+o),z+ax/l*sg*(c.w+o)];
       if(ba&&s%2<1)for(const sg of[1,-1]){const a=q(.22,sg);if(h.borde(...a,4)>.15&&!h.dentro(...a)&&s>8&&s<c.L-8&&(s/9|0)%4!=3){M.extra.push(['barandagris',a[0],a[1],Math.atan2(-az,ax),1,1,0]);h.tapa({x:a[0],z:a[1],a:Math.atan2(az,ax),w:2,d:.14,f:1,s:9})}}
       if(s%25==12){const a=q(1.5,1);if(h.borde(...a,4)>1&&!h.dentro(...a))M.extra.push(['poste',a[0],a[1],Math.atan2(ax,az),.85,1,.14]);const k=q(1.5,1);if(s+13<c.L)M.extra.push(['cable',k[0]+ax/l*12.5,k[1]+az/l*12.5,Math.atan2(ax,az),1,1,0])}}}}
-  viste.M=M;viste.h=h;if(M.pueblo){senala(M,ficha);asigna(M)}
+  const PB=M.pueblo;if(PB)PB.antes(M,h,ficha);
   // el resto del pueblo
-  const pu=M.pueblo?[[0,0,1e9]]:[[M.meta,430],[M.sal.gan,235]].map(([i,R])=>[M.nod[i*3],M.nod[i*3+1],R]);for(const o of M.edif){if(o.s||o.fr||o.f>(M.pueblo?3:2)||!pu.some(([x,z,R])=>Math.hypot(o.x-x,o.z-z)<R))continue;if(M.pueblo){if(o.te)viste(o,ficha);continue}const P=o.p,m=P.length/2,l=SURT[o.f],f=l[Math.abs(Math.imul(o.x*10|0,73856093)^Math.imul(o.z*10|0,19349663))%l.length];let mj=0;for(let i=0;i<m;i++){if(o.fl[i]!='1')continue;const k=(i+1)%m,L=Math.hypot(P[k*2]-P[i*2],P[k*2+1]-P[i*2+1]);if(L<3.4||L>14)continue;const c=ficha(f,L<9?7:10.5,.5);(o.fr??=[])[i]=[[0,1,c,0,c.W]];if(L>mj){mj=L;o.ci=i}}if(mj&&o.te){o.hf=f.h;n++;continue}if(mj){o.alto=f.h;let cv=true;for(let i=0;i<m&&cv;i++){const a=i*2,b=(i+1)%m*2,d=(i+2)%m*2;if((P[b]-P[a])*(P[d+1]-P[b+1])-(P[b+1]-P[a+1])*(P[d]-P[b])<-.6)cv=false}o.fich=cv||m<9&&(o.x*7|0)%3?TEJ(f):f;n++}}
-  if(M.pueblo){for(const o of M.edif)if(o.te&&o.alto){o.hf=o.alto;o.alto=null}pueblo(M,h,r)}return n}
-// ---------- La Puebla del Río: lo que hay en cada calle, mirado calle a calle ----------
-const ADOQ=[2.1,1.94,1.72];/* adoquín claro: el dibujo lo pone el asfalto cuando ve este tinte */
-/** Naranjos de alineación: [calle, desde, hasta (z del mapa, norte negativo), cada cuántos metros, especie]. */
-const HILERAS=[[/^Calle Larga$/,-460,40,11,'naranjo',.95],[/^Calle Practicante Antonio Montero$/,-520,-60,24,'palmera',1],[/^Avenida de los Tartesos$/,-600,-120,13,'platanero',.85],[/^Avenida del Pozo Concejo$/,-40,360,22,'palmera',.9],[/^Avenida de Al-Mutámid$/,-900,-200,16,'jacaranda',.9]];
-function pueblo(M,h,r){const usa=(c,f,paso,ini=3)=>{let i=0;const p=c.p;for(let s=ini;s<c.L-ini;s+=paso){while(i<c.s.length-2&&c.s[i+1]<s)i++;const t=(s-c.s[i])/(c.s[i+1]-c.s[i]||1),ax=p[i*2+2]-p[i*2],az=p[i*2+3]-p[i*2+1],l=Math.hypot(ax,az)||1,x=p[i*2]+ax*t,z=p[i*2+1]+az*t;f(s,(o,g)=>[x-az/l*g*o,z+ax/l*g*o],Math.atan2(ax,az),x,z)}};
-  const ocu=new Set(),libre=(x,z,R=1.6)=>{const k=Math.round(x/R)+','+Math.round(z/R);if(ocu.has(k))return false;ocu.add(k);return true};for(let i=0;i<(M.arb||[]).length;i+=3)libre(M.arb[i+1]/10,M.arb[i+2]/10,3);
-  const TC=['m406','mp208','mberlingo','mexpert','mcaddy'],lin=v=>v<.04045?v/12.92:((v+.055)/1.055)**2.4;
-  // coches aparcados donde los vio el vuelo LiDAR; y los pasos de cebra
-  const C=M.coc||[];for(let i=0;i<C.length;i+=5){const x=C[i+2]/10,z=C[i+3]/10,a=C[i+4]/100;M.extra.push([TC[C[i]],x,z,Math.PI/2-a,1,2+C[i+1],0]);h.tapa({x,z,a,w:4.1,d:1.65,f:1,s:8})}
-  const Z=M.ceb||[];for(let i=0;i<Z.length;i+=4)M.extra.push(['cebra',Z[i]/10,Z[i+1]/10,Z[i+2]/100,Z[i+3]/35,1,0]);
-  for(const c of M.cam)if(c.co){const q=[c.co>>8,c.co>>4&15,c.co&15].map(v=>lin(v/15)*.62/.125),m=(q[0]+q[1]+q[2])/3,k=q.map(v=>Math.min(2,Math.max(.85,m+(v-m)*.3)));k[2]=Math.min(k[2],1.55);M.tinte.set(c.id,k)}/* el color medio de cada calle visto desde arriba, casi sin tinte: va cuantizado y si no saldrían calles moradas */
-  for(const c of M.cam){const n=c.nom||'';if(/^(Calle Larga|Calle Huerta|Plaza de Blas Infante|Calle Guadalquivir|Calle Palmillas|Plaza de la Constitución)$/.test(n))M.tinte.set(c.id,ADOQ);else if(/^Calle Gañanes$/.test(n))M.tinte.set(c.id,[1.3,1.28,1.22]);if(c.anillo)continue;const casco=/^(Calle (Larga|Betis|Huerta|Guadalquivir|Palmillas|La Santa María|Colón|Manuel García Soriano)|Plaza)/.test(n);
-    if(!M.HF)/* con la nube LiDAR los árboles de calle ya vienen uno a uno */for(const[q,z0,z1,d,t,es]of HILERAS)if(q.test(n))for(const g of[1,-1])usa(c,(s,at,a,x,z)=>{if(z<z0||z>z1)return;const[X,Z]=at(c.w+.62,g);if(h.borde(X,Z,4)>.4&&!h.dentro(...at(c.w+1,g))&&libre(X,Z,3))M.extra.push([t,X,Z,r()*6.28,es*(.88+r()*.24),.88+r()*.16,.22])},d,4+(g>0?0:d/2)%c.L);
-    // farolas de fundición en el casco y barandilla donde la acera se asoma a la cornisa del río
-    if(casco)for(const g of[1,-1])usa(c,(s,at,a)=>{const[X,Z]=at(c.w+.5,g);if(h.borde(X,Z,4)>.3&&!h.dentro(X,Z)&&libre(X,Z,3))M.extra.push(['farolaf',X,Z,a,1,1,.12])},26,g>0?7:20);
-    if(c.c<=7)for(const g of[1,-1])usa(c,(s,at,a)=>{const P=at(c.w+1.7,g),q=at(c.w+8,g);if(h.base(...P)-h.base(...q)<1.7||h.dentro(...P)||h.dentro(...at(c.w+4,g))||h.borde(...P,5)<1.3||h.borde(...q,5)<2||n=='Calle Betis')return;M.extra.push(['barandagris',P[0],P[1],a-Math.PI/2,1,1,0]);h.tapa({x:P[0],z:P[1],a:Math.PI/2-a,w:2,d:.16,f:1,s:9})},2,1);
-  }obra(M,h)}
-/** Fachadas de una casa de La Puebla: cada pared que da a la calle lleva su ficha; con volumen en las calles de los circuitos y pintada en las demás. */
-let enCir=null;function viste(o,ficha){enCir??=new Set((viste.M.cir||[]).flatMap(c=>c.r.map(q=>Math.abs(q)-1)));const P=o.p,m=P.length/2,h=Math.abs(Math.imul(o.x*10|0,73856093)^Math.imul(o.z*10|0,19349663)),ce=o.x<-185&&o.z>-720&&o.z<440&&o.f==2,i0=ce?(Math.imul(Math.floor(o.x/45)+99,31)^Math.imul(Math.floor(o.z/70)+99,17))%9*2+h%2:h%SURP[o.f].length;let mj=0;
-  for(let i=0;i<m;i++){if(o.fl[i]!='1')continue;const k=(i+1)%m,L=Math.hypot(P[k*2]-P[i*2],P[k*2+1]-P[i*2+1]);if(L<3.2||L>30)continue;const v=viste.h.via((P[i*2]+P[k*2])/2,(P[i*2+1]+P[k*2+1])/2,15),vol=v&&enCir.has(v.c.id)&&v.c.c>=3,n=L>13?Math.round(L/8.5):1,l=[];/* un paño muy largo son varias casas */for(let q=0;q<n;q++){const f=pide(ce?o.z>-80?2:1:0,o.f,ce?i0%18:SURP[o.f][(i0+q*5)%SURP[o.f].length],!vol),c=ficha(f,L/n<6?5.5:L/n<9?7:10.5,.5);l.push([q/n,(q+1)/n,c,0,c.W])}(o.fr??=[])[i]=l;if(L>mj){mj=L;o.ci=i}}
-  if(mj)o.hf=[0,3.7,6.8,9.8][o.f]}
-/** Lo que se reconoce: ladrillo de la iglesia y del Ayuntamiento, y la torre, que va aparte (js/lugares.js). */
-function senala(M,ficha){const cerca=(x,z,R)=>M.edif.filter(o=>Math.hypot(o.x-x,o.z-z)<R);
-  for(const o of cerca(239,-280,26))if(o.s==5){o.col='#dcc8a2';o.sinV=1}for(const o of cerca(159,-508,16))if(o.s==5){o.col='#fdfbf5';o.sinV=1}
-  for(const o of cerca(171,-560,5))o.oculto=1;for(const o of cerca(-7164,3881,30))o.oculto=1;
-  for(const o of cerca(83,-115,20))if(o.s==6&&o.f>1){o.col='#d8a578';o.lad=1;const P=o.p,m=P.length/2;for(let i=0;i<m;i++){const k=(i+1)%m,L=Math.hypot(P[k*2]-P[i*2],P[k*2+1]-P[i*2+1]);if(L>40&&(P[i*2+1]+P[k*2+1])/2>o.z){const c=ficha(AYT,45.5,.5);(o.fr??=[])[i]=[[0,1,c,0,c.W]];o.ci=i;o.hf=8.8}}}}
+  const pu=M.pueblo?[[0,0,1e9]]:[[M.meta,430],[M.sal.gan,235]].map(([i,R])=>[M.nod[i*3],M.nod[i*3+1],R]);for(const o of M.edif){if(o.s||o.fr||o.f>(M.pueblo?3:2)||!pu.some(([x,z,R])=>Math.hypot(o.x-x,o.z-z)<R))continue;if(PB){if(o.te)PB.viste(o,ficha);continue}const P=o.p,m=P.length/2,l=SURT[o.f],f=l[Math.abs(Math.imul(o.x*10|0,73856093)^Math.imul(o.z*10|0,19349663))%l.length];let mj=0;for(let i=0;i<m;i++){if(o.fl[i]!='1')continue;const k=(i+1)%m,L=Math.hypot(P[k*2]-P[i*2],P[k*2+1]-P[i*2+1]);if(L<3.4||L>14)continue;const c=ficha(f,L<9?7:10.5,.5);(o.fr??=[])[i]=[[0,1,c,0,c.W]];if(L>mj){mj=L;o.ci=i}}if(mj&&o.te){o.hf=f.h;n++;continue}if(mj){o.alto=f.h;let cv=true;for(let i=0;i<m&&cv;i++){const a=i*2,b=(i+1)%m*2,d=(i+2)%m*2;if((P[b]-P[a])*(P[d+1]-P[b+1])-(P[b+1]-P[a+1])*(P[d]-P[b])<-.6)cv=false}o.fich=cv||m<9&&(o.x*7|0)%3?TEJ(f):f;n++}}
+  if(PB){for(const o of M.edif)if(o.te&&o.alto){o.hf=o.alto;o.alto=null}PB.despues(M,h,r)}return n}
 const teja_=new Map(),TEJ=f=>{let o=teja_.get(f);if(!o)teja_.set(f,o={...f,teja:1});return o};
 
 // ---------- Dibujo ----------
