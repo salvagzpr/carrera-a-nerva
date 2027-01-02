@@ -2,7 +2,7 @@
 
 Normas comunes de los proyectos personales: leer antes el `CLAUDE.md` de `salvagzpr/ops` (privado). Si hay conflicto, prevalecen las de este archivo.
 
-Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales. Tiene un segundo mapa: La Puebla del Río entera, con carreras por vueltas.
+Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles de Sevilla y La Puebla del Río a Nerva, por carreteras reales. La Puebla del Río entera, con carreras por vueltas, es otra aplicación desde el 2/1/2027: repositorio privado `salvagzpr/la-puebla`, que usa este motor.
 
 - Publicado en: https://salvagzpr.github.io/carrera-a-nerva/
 - Datos: preferencias, en el navegador de cada uno. Las marcas del contrarreloj (mote, coche, tiempo y recorrido) quedan en un intermediario público.
@@ -15,6 +15,7 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - Sin números de portal en el juego, el código ni los documentos.
 - La música es de su autor: se reproduce con el reproductor oficial de SoundCloud. No descargar ni copiar el audio al repositorio.
 - Todo gratis y sin servidor propio. Lo que llega por la red se comprueba antes de usarlo.
+- **Este repositorio es también el motor de La Puebla.** Lo que se corrija aquí no le llega hasta que allí se cambie `motor.txt`. Nada de La Puebla vuelve a entrar aquí, salvo la salida de calle Gañanes.
 - La fluidez va antes que la imagen: nada pesado en un solo fotograma. Véase `docs/rendimiento.md`.
 - La rotonda de la Venta del Alto se conserva, con su control de policía: es un requisito.
 - Conservar `LICENCIAS.md` y los créditos de Ajustes. `datos/` deriva de OpenStreetMap (ODbL), del Catastro y del IGN (CC-BY 4.0).
@@ -27,11 +28,8 @@ Juego 3D de carreras para cinco amigos, cada uno en su móvil: de cinco calles d
 - `docs/pendientes.md`: punto de retorno. Leerlo primero.
 - `docs/funcionamiento.md`: reglas, objetos y archivos.
 - `docs/mapa.md`: de dónde salen las carreteras y cómo se reduce la escala.
-- `docs/puebla.md`: el segundo mapa, sus circuitos y lo mirado en cada calle.
-- `docs/casas-puebla.md`: las casas de La Puebla una a una, sus bares y cómo cambiar cualquiera.
-- `docs/aplicaciones.md`: cómo sale de aquí la aplicación de La Puebla, y qué falta para otros pueblos.
-- `docs/luz.md`: sombras de todo el pueblo, cielo visible, reflejos y revelado.
-- `docs/puebla-datos.md`: LiDAR, relieve y ortofoto de La Puebla, y cómo se regenera.
+- `docs/aplicaciones.md`: qué pone el motor y qué trae cada aplicación.
+- `docs/luz.md`: sombras, cielo visible, reflejos y revelado.
 - `docs/calles.md`: calle Pizarro y salidas, a tamaño real y casa por casa.
 - `docs/paisaje.md`: zonas, árboles, suelo, clima y sonido.
 - `docs/texturas.md`: fotos de suelo y fachadas, hojas y coches ligeros; cómo regenerarlas.

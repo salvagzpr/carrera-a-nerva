@@ -2,15 +2,13 @@
 
 ## Mapa
 
-`datos/mapa.json`, `datos/suelo.bin`, `datos/puebla.json`, `datos/puebla.bin` y `datos/puebla-suelo.txt` son una base de datos derivada de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, y se ofrecen con la misma licencia: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se generan con `fuente/mapa.py` y `fuente/pueblo.py`.
+`datos/mapa.json` y `datos/suelo.bin` son una base de datos derivada de [OpenStreetMap](https://www.openstreetmap.org/copyright), © colaboradores de OpenStreetMap, y se ofrecen con la misma licencia: [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Se generan con `fuente/mapa.py`.
 
-La planta y las alturas de los edificios de las salidas, de Nerva y de La Puebla del Río proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. El color, los huecos y los remates de las fachadas de La Puebla se han leído en las fotos de fachada de su sede electrónica (enero de 2027): es información transformada, y las fotos no se incluyen ni se publican. No tienen valor oficial.
+La planta y las alturas de los edificios de las salidas y de Nerva proceden de los servicios INSPIRE de la [Dirección General del Catastro](https://www.catastro.hacienda.gob.es/webinspire/index.html), transformadas para el juego. No tienen valor oficial.
 
 El relieve de las salidas y de Nerva deriva del Modelo Digital del Terreno de 5 m del [Instituto Geográfico Nacional](https://www.ign.es) (CC BY 4.0, scne.es), transformado para el juego.
 
-La Puebla del Río y su carretera, con relieve, cubiertas, árboles, coches aparcados y color del suelo (`datos/puebla-*.webp`), son obra derivada de MDT50cm-cob3 2022-2025, PNOA-LiDAR 3.ª cobertura 2024, MDT05 y PNOA máxima actualidad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) scne.es, del Instituto Geográfico Nacional.
-
-El relieve procede de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), de Mapzen y Tilezen, con los [créditos de sus fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
+El relieve del camino procede de [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), de Mapzen y Tilezen, con los [créditos de sus fuentes](https://github.com/tilezen/joerd/blob/master/docs/attribution.md).
 
 ## Coches
 
@@ -26,7 +24,6 @@ La licencia es la que declaran sus autores; no se ha comprobado que toda la obra
 ## Texturas
 
 - Suelos, asfalto y fachadas (`texturas/suelos.webp`, `relieve.webp`): fotografías de [Poly Haven](https://polyhaven.com/license) y [ambientCG](https://docs.ambientcg.com/license/), CC0, recortadas e igualadas de color.
-- Paredes de La Puebla (`texturas/muros.webp` y `piezas.webp`, con su relieve): fotografías de [Poly Haven](https://polyhaven.com/license), CC0: box_profile_metal_sheet, brown_floor_tiles, brown_planks_03, clay_roof_tiles_02, concrete_wall_008, coral_stone_wall, damaged_plaster, dark_wood, granite_tile_03, granular_concrete, large_red_bricks, marble_01, oak_veneer_01, painted_plaster_wall y patterned_clay_plaster. El ladrillo visto, los azulejos y las puertas, ventanas y rejas son dibujo propio.
 - Ramas, hojas y cortezas (`texturas/hojas.webp`): de [EZ-Tree](https://github.com/dgreenheck/ez-tree), de Daniel Greenheck, MIT.
 
 ## Música

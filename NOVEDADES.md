@@ -1,5 +1,10 @@
 # Novedades
 
+## 2/1/2027 · La Puebla se muda
+
+- Las carreras por las calles de La Puebla tienen ya su propia aplicación. Aquí queda la carrera a Nerva, con la salida de calle Gañanes donde siempre.
+- Se descarga en la mitad de tiempo y ocupa la mitad en el móvil.
+
 ## 1/1/2027 · La Puebla, con otra luz
 
 - Las casas dan sombra en todo el pueblo, no solo cerca del coche, y las calles estrechas están en penumbra.
